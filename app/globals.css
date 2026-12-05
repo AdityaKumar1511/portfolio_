@@ -58,17 +58,6 @@ main {
   overflow: hidden;
 }
 
-.drafting-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(212, 206, 199, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 206, 199, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
-}
-
 .drafting-grain {
   position: absolute;
   inset: 0;
@@ -87,10 +76,6 @@ main {
 }
 
 @media (max-width: 768px) {
-  .drafting-grid {
-    background-size: 48px 48px;
-  }
-
   .drafting-grain {
     opacity: 0.035;
   }
