@@ -1,6 +1,7 @@
 'use client'
 import items from '@/data/experience.json'
 import FadeIn from './FadeIn'
+import { ArrowUpRight } from './ArrowIcon'
 
 export default function Experience() {
   return (
@@ -17,7 +18,7 @@ export default function Experience() {
             </FadeIn>
             <FadeIn delay={0.1}>
             <h2 className="experience-heading">
-              Where I&apos;ve shown.
+              Track record.
             </h2>
             </FadeIn>
           </div>
@@ -28,21 +29,45 @@ export default function Experience() {
         {/* Right Column (List of Experience Rows) */}
         <FadeIn delay={0.2}>
         <div className="experience-list">
-          {items.map((item, i) => (
-            <div key={i} className="experience-row">
-              {/* Number */}
-              <span className="experience-num">{item.num}</span>
-              
-              {/* Role Title */}
-              <h3 className="experience-role">{item.role}</h3>
-              
-              {/* Organization */}
-              <span className="experience-org">{item.org}</span>
-              
-              {/* Period */}
-              <span className="experience-period">{item.period}</span>
-            </div>
-          ))}
+          {items.map((item, i) => {
+            const content = (
+              <>
+                {/* Number */}
+                <span className="experience-num">{item.num}</span>
+
+                {/* Role Title + Evidence */}
+                <div className="experience-main">
+                  <h3 className="experience-role">
+                    {item.role}
+                    {item.href ? <ArrowUpRight size={14} className="experience-arrow" /> : null}
+                  </h3>
+                  {item.detail ? <p className="experience-detail">{item.detail}</p> : null}
+                </div>
+
+                {/* Organization */}
+                <span className="experience-org">{item.org}</span>
+
+                {/* Period */}
+                <span className="experience-period">{item.period}</span>
+              </>
+            )
+
+            return item.href ? (
+              <a
+                key={i}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                className="experience-row experience-row--link"
+              >
+                {content}
+              </a>
+            ) : (
+              <div key={i} className="experience-row">
+                {content}
+              </div>
+            )
+          })}
         </div>
         </FadeIn>
       </div>
@@ -139,6 +164,15 @@ export default function Experience() {
           border-color: rgba(212, 206, 199, 0.24);
         }
 
+        .experience-row--link {
+          text-decoration: none;
+          color: inherit;
+        }
+
+        .experience-main {
+          min-width: 0;
+        }
+
         .experience-num {
           font-family: var(--font-mono), monospace;
           font-size: 13px;
@@ -147,12 +181,34 @@ export default function Experience() {
         }
 
         .experience-role {
+          display: flex;
+          align-items: center;
+          gap: 8px;
           font-size: clamp(1.5rem, 3vw, 2.5rem);
           font-weight: 500;
           color: var(--text);
           margin: 0;
           line-height: 1.15;
           letter-spacing: -0.02em;
+        }
+
+        .experience-arrow {
+          flex-shrink: 0;
+          color: #fa5f34;
+          transition: transform 180ms ease;
+        }
+
+        .experience-row--link:hover .experience-arrow {
+          transform: translate(2px, -2px);
+        }
+
+        .experience-detail {
+          font-family: var(--font-mono), monospace;
+          font-size: 11.5px;
+          line-height: 1.65;
+          color: var(--text-muted);
+          margin: 8px 0 0;
+          max-width: 56ch;
         }
 
         .experience-org {

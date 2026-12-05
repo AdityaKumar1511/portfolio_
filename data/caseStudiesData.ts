@@ -65,7 +65,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     statusLabel: 'Live',
     liveUrl: 'https://arbitrage-henna.vercel.app',
     repoUrl: 'https://github.com/AdityaKumar1511/arbitrage',
-    thumbnail: '/projects/arb.webp',
+    thumbnail: null,
     overview:
       'Arbitrage is a real-time crypto price intelligence and monitoring platform designed to eliminate the latency bottleneck in spotting cross-exchange spreads. By running lightweight edge cron workers and scraping 50+ digital assets across top decentralized and centralized exchanges, Arbitrage flags price anomalies and dispatches instant push notifications and emails before margins decay.',
     stats: [
@@ -169,7 +169,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     statusLabel: 'Shipped',
     liveUrl: 'https://nexusforce.vercel.app',
     repoUrl: 'https://github.com/AdityaKumar1511/nexusforce',
-    thumbnail: '/projects/nex.webp',
+    thumbnail: null,
     overview:
       'NexusForce is a Web3 trustless escrow platform that resolves freelance, peer-to-peer commerce, and digital asset transaction disputes without centralized gatekeepers. By utilizing Solidity smart contracts, Chainlink Verifiable Random Function (VRF) for tamper-proof jury selection, and IPFS for immutable evidence anchoring, NexusForce ensures funds are only released upon cryptographic consensus.',
     stats: [

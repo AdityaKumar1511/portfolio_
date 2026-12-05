@@ -6,23 +6,15 @@ import projectsData from '@/data/projects.json'
 import theme from '@/data/theme.json'
 import FadeIn from './FadeIn'
 import { ArrowUpRight } from './ArrowIcon'
-import { MacBookMockup, NonLiveProjectShowcase } from './DeviceMockups'
+import ProjectPreview from './ProjectPreview'
 
-const projects = projectsData.map(p => ({
-  ...p,
-  status: p.status as 'live' | 'finalist' | 'wip' | 'shipped',
-}))
-
-type ProjectStatus = 'live' | 'finalist' | 'wip' | 'shipped'
+const projects = projectsData
+const projectCount = String(projects.length).padStart(2, '0')
 
 const cardBg: string[] = theme.projectCardBg.length > 0 ? theme.projectCardBg : ['#0e0e0e']
-const statusColors = theme.projectStatusColors as Record<ProjectStatus, { color: string; bg: string; border: string }>
-const fallbackStatus = statusColors.shipped
+const CARD_ACCENT = '#fa5f34'
 
 const NAV_OFFSET = 0
-
-// Dot colors corresponding to the reference image (Green, Orange, Cyan)
-const METRIC_DOT_COLORS = ['#4ade80', '#fa5f34', '#38bdf8']
 
 export default function Projects() {
   return (
@@ -36,7 +28,6 @@ export default function Projects() {
 
       <div className="projects-stack">
         {projects.map((project, i) => {
-          const sc = statusColors[project.status] ?? fallbackStatus
           const metricStats = project.impactStats || [
             { value: 'LIVE', label: 'STATUS' },
             { value: '100%', label: 'QUALITY' }
@@ -51,65 +42,48 @@ export default function Projects() {
                 zIndex: i + 1,
               }}
             >
-              {/* Top Folder Tab Ear */}
-              <div
-                className="project-tab-ear"
-                style={{
-                  width: `calc(100% / ${projects.length})`,
-                  marginLeft: `calc(100% / ${projects.length} * ${i})`,
-                  background: cardBg[i % cardBg.length],
-                }}
-              >
-                <span className="ear-number">0{i + 1}</span>
-                <span className="ear-dot" style={{ background: sc.color }} />
-                <span className="ear-name">{project.name}</span>
-              </div>
-
               {/* Main Card Body */}
               <div
                 className="project-card-body"
-                style={{ background: cardBg[i % cardBg.length] }}
+                style={{
+                  background: cardBg[i % cardBg.length],
+                  '--card-accent': CARD_ACCENT,
+                } as React.CSSProperties}
               >
                 <div className="project-card-texture" aria-hidden="true" />
+                <div className="project-card-accent" aria-hidden="true" />
 
-                {/* ── TOP HEADER ROW: Title & Metadata ── */}
+                {/* ── HEADER BAND ── */}
                 <FadeIn delay={i * 0.1} className="card-header-fade">
-                  <div className="card-top-header">
-                    {/* Big Bold Condensed Title */}
-                    <h3 className="card-big-title">
-                      {project.name}
-                    </h3>
+                  <div className="card-header-band">
+                    <div className="card-eyebrow">
+                      <span className="card-index-num">{`0${i + 1} / ${projectCount}`}</span>
+                      <span className="card-eyebrow-label">Selected project</span>
+                    </div>
 
-                    {/* Right-Side Meta Block */}
-                    <div className="card-header-meta">
-                      {/* Sub-Category Breadcrumb */}
-                      <div className="card-meta-category">
-                        {project.category.toUpperCase()} / {metricStats[0]?.label.toUpperCase() || 'ENGINEERING'}
-                      </div>
+                    <div className="card-top-header">
+                      <h3 className="card-big-title">{project.name}</h3>
 
-                      {/* Tech & Highlight Badges */}
-                      <div className="card-meta-pills">
-                        {project.tech.slice(0, 3).map((t) => (
-                          <span key={t} className="card-tech-pill">
-                            {t}
-                          </span>
-                        ))}
-                        {metricStats[0] && (
-                          <span className="card-tech-pill card-tech-pill--accent">
-                            {metricStats[0].value} {metricStats[0].label}
-                          </span>
-                        )}
+                      <div className="card-header-meta">
+                        <div className="card-meta-category">
+                          {project.category.toUpperCase()}
+                        </div>
+
+                        <div className="card-meta-pills">
+                          {project.tech.slice(0, 3).map((t) => (
+                            <span key={t} className="card-tech-pill">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
                 </FadeIn>
 
-                {/* Subtle Dashed Separator Line */}
-                <div className="card-dashed-divider" />
-
                 {/* ── 3-COLUMN SHOWCASE BODY ── */}
                 <FadeIn delay={i * 0.1 + 0.08} className="card-content-fade">
-                  <div className={`card-content-grid ${project.liveUrl ? 'card-content-grid--mockups' : 'card-content-grid--no-mockup'}`}>
+                  <div className="card-content-grid">
                     {/* 1. Left Column: Description, Metric Rows, Action Buttons */}
                     <div className="col-left-info">
                       {/* Description */}
@@ -117,24 +91,20 @@ export default function Projects() {
                         {project.description.toUpperCase()}
                       </p>
 
-                      {/* Dot-Led Metric Rows */}
-                      <div className="metric-rows-container">
-                        {metricStats.slice(0, 3).map((stat, statIdx) => (
-                          <div key={statIdx} className="metric-row-item">
-                            <div className="metric-row-left">
-                              <span
-                                className="metric-dot"
-                                style={{ background: METRIC_DOT_COLORS[statIdx % METRIC_DOT_COLORS.length] }}
-                              />
-                              <span className="metric-label">
-                                {stat.label.toUpperCase()}
-                              </span>
+                      {/* Grouped stats block */}
+                      <div className="card-stats-block">
+                        <div className="card-stats-head">
+                          <span className="card-stats-title">At a glance</span>
+                          <span className="card-stats-rule" />
+                        </div>
+                        <div className="card-stats-list">
+                          {metricStats.slice(0, 3).map((stat, statIdx) => (
+                            <div key={statIdx} className="card-stat-row">
+                              <span className="card-stat-label">{stat.label}</span>
+                              <span className="card-stat-value">{stat.value}</span>
                             </div>
-                            <span className="metric-value-tag">
-                              {stat.value.toUpperCase()}
-                            </span>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
 
                       {/* Action Buttons Row */}
@@ -170,16 +140,18 @@ export default function Projects() {
                       </div>
                     </div>
 
-                    {/* 2. Single Device Mockup (only if liveUrl exists) OR Non-Live Architecture Showcase */}
-                    {project.liveUrl ? (
-                      <div className="col-center-macbook">
-                        <MacBookMockup project={project} />
+                    {/* 2. Preview stage */}
+                    <div className="col-preview">
+                      <div className="preview-stage">
+                        <div className="preview-stage-head">
+                          <span className="preview-stage-title">Preview</span>
+                          <span className="preview-stage-device">Laptop</span>
+                        </div>
+                        <div className="preview-stage-body">
+                          <ProjectPreview project={project} device="laptop" />
+                        </div>
                       </div>
-                    ) : (
-                      <div className="col-non-live-showcase">
-                        <NonLiveProjectShowcase project={project} />
-                      </div>
-                    )}
+                    </div>
                   </div>
                 </FadeIn>
               </div>
@@ -240,45 +212,37 @@ export default function Projects() {
           margin-bottom: 0;
         }
 
-        /* ── FOLDER TAB EAR ── */
-        .project-tab-ear {
-          height: 42px;
-          clip-path: polygon(0 0, 84% 0, 100% 100%, 0 100%);
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 0 16px;
-          position: relative;
-          z-index: 2;
-          flex-shrink: 0;
-          filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.85));
-          transition: background 200ms ease;
+        .card-header-band {
+          padding-bottom: clamp(0.9rem, 1.6vw, 1.3rem);
+          margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+          border-bottom: 1px dashed rgba(250, 95, 52, 0.28);
         }
 
-        .ear-number {
+        .card-eyebrow {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: clamp(0.65rem, 1.2vw, 0.9rem);
+        }
+
+        .card-index-num {
           font-family: var(--font-mono), monospace;
           font-size: 10px;
           font-weight: 700;
-          color: #fa5f34;
-          letter-spacing: 0.06em;
-          flex-shrink: 0;
-        }
-
-        .ear-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          flex-shrink: 0;
-        }
-
-        .ear-name {
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          color: #d4cec7;
-          letter-spacing: 0.05em;
+          color: var(--card-accent, #fa5f34);
+          letter-spacing: 0.08em;
           white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+        }
+
+        .card-eyebrow-label {
+          font-family: var(--font-mono), monospace;
+          font-size: 9px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.16em;
+          color: var(--card-accent, #fa5f34);
+          opacity: 0.7;
+          white-space: nowrap;
         }
 
         /* ── CARD BODY CONTAINER ── */
@@ -296,7 +260,7 @@ export default function Projects() {
           box-shadow:
             0 -1px 0 rgba(255, 255, 255, 0.08),
             inset 0 0 0 1px rgba(0, 0, 0, 0.5);
-          border: 1px solid rgba(212, 206, 199, 0.12);
+          border: 1px solid rgba(250, 95, 52, 0.24);
           border-radius: 4px;
         }
 
@@ -314,7 +278,19 @@ export default function Projects() {
           mix-blend-mode: soft-light;
         }
 
-        .project-card-body > *:not(.project-card-texture) {
+        .project-card-accent {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          z-index: 2;
+          background: var(--card-accent, #fa5f34);
+          opacity: 0.9;
+          border-radius: 4px 4px 0 0;
+        }
+
+        .project-card-body > *:not(.project-card-texture):not(.project-card-accent) {
           position: relative;
           z-index: 1;
         }
@@ -335,7 +311,6 @@ export default function Projects() {
           align-items: flex-end;
           justify-content: space-between;
           gap: 2rem;
-          margin-bottom: clamp(1.5rem, 2.4vw, 2rem);
           flex-wrap: wrap;
           width: 100%;
           max-width: 1800px;
@@ -395,20 +370,6 @@ export default function Projects() {
           font-weight: 600;
         }
 
-        .card-tech-pill--accent {
-          color: #fa5f34;
-          border-color: rgba(250, 95, 52, 0.3);
-          background: rgba(250, 95, 52, 0.06);
-        }
-
-        /* ── DASHED SEPARATOR LINE ── */
-        .card-dashed-divider {
-          width: 100%;
-          height: 1px;
-          border-top: 1px dashed rgba(212, 206, 199, 0.16);
-          margin-bottom: clamp(1.75rem, 2.8vw, 2.5rem);
-        }
-
         /* ── TWO-COLUMN CONTENT GRID ── */
         .card-content-grid {
           display: grid;
@@ -446,59 +407,76 @@ export default function Projects() {
           overflow: hidden;
         }
 
-        /* Metric Rows with Indicator Dots */
-        .metric-rows-container {
+        /* ── Grouped stats block ── */
+        .card-stats-block {
+          padding: 12px 14px 10px;
+          background: rgba(0, 0, 0, 0.2);
+          border: 1px solid rgba(255, 255, 255, 0.07);
+          border-left: 2px solid var(--card-accent, #fa5f34);
+          border-radius: 3px;
+        }
+
+        .card-stats-head {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 6px;
+        }
+
+        .card-stats-title {
+          font-family: var(--font-mono), monospace;
+          font-size: 9px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.16em;
+          color: var(--card-accent, #fa5f34);
+          white-space: nowrap;
+        }
+
+        .card-stats-rule {
+          flex: 1;
+          height: 1px;
+          background: rgba(255, 255, 255, 0.07);
+        }
+
+        .card-stats-list {
           display: flex;
           flex-direction: column;
-          gap: 10px;
         }
 
-        .metric-row-item {
+        .card-stat-row {
           display: flex;
-          align-items: center;
+          align-items: baseline;
           justify-content: space-between;
           gap: 12px;
-          padding: 9px 12px;
-          background: rgba(15, 16, 20, 0.5);
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          border-radius: 4px;
+          padding: 6px 0;
+          border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
         }
 
-        .metric-row-left {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          min-width: 0;
+        .card-stat-row:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
         }
 
-        .metric-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          flex-shrink: 0;
-        }
-
-        .metric-label {
+        .card-stat-label {
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          color: rgba(212, 206, 199, 0.75);
-          white-space: nowrap;
+          font-size: 9.5px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          color: rgba(212, 206, 199, 0.6);
+          min-width: 0;
           overflow: hidden;
           text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
-        .metric-value-tag {
+        .card-stat-value {
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
+          font-size: 11px;
           font-weight: 800;
-          letter-spacing: 0.08em;
-          color: #f3eee8;
-          background: rgba(255, 255, 255, 0.06);
-          padding: 2px 8px;
-          border-radius: 3px;
-          border: 1px solid rgba(255, 255, 255, 0.08);
+          letter-spacing: 0.06em;
+          color: var(--card-accent, #fa5f34);
           white-space: nowrap;
         }
 
@@ -522,18 +500,18 @@ export default function Projects() {
           justify-content: center;
           gap: 6px;
           text-decoration: none;
-          background: #fa5f34;
+          background: var(--card-accent, #fa5f34);
           color: #0a0a0a;
           padding: 8px 18px;
           border-radius: 2px;
           box-shadow: 3px 3px 0 #000;
-          transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+          transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
           white-space: nowrap;
         }
 
         .btn-live-pill:hover {
           transform: translate(-2px, -2px);
-          background: #ff7049;
+          filter: brightness(1.08);
           box-shadow: 5px 5px 0 #000;
         }
 
@@ -553,12 +531,12 @@ export default function Projects() {
         }
 
         .btn-case-study:hover {
-          color: #fa5f34;
+          color: var(--card-accent, #fa5f34);
           transform: translateX(3px);
         }
 
-        /* ── Mockup Columns & Architecture Showcase ── */
-        .col-center-macbook {
+        /* ── Preview Column ── */
+        .col-preview {
           width: 100%;
           height: 100%;
           min-width: 0;
@@ -566,13 +544,50 @@ export default function Projects() {
           flex-direction: column;
         }
 
-        .col-non-live-showcase {
-          grid-column: 2 / -1;
+        .preview-stage {
           width: 100%;
           height: 100%;
-          min-width: 0;
+          min-height: 0;
           display: flex;
           flex-direction: column;
+          gap: 12px;
+          padding: clamp(12px, 1.4vw, 18px);
+          box-sizing: border-box;
+          background: rgba(0, 0, 0, 0.16);
+          border: 1px solid rgba(255, 255, 255, 0.07);
+          border-radius: 4px;
+        }
+
+        .preview-stage-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-shrink: 0;
+        }
+
+        .preview-stage-title {
+          font-family: var(--font-mono), monospace;
+          font-size: 9px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.16em;
+          color: rgba(212, 206, 199, 0.5);
+        }
+
+        .preview-stage-device {
+          font-family: var(--font-mono), monospace;
+          font-size: 9px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          color: var(--card-accent, #fa5f34);
+        }
+
+        .preview-stage-body {
+          flex: 1;
+          min-height: 0;
+          display: flex;
         }
 
         /* ── RESPONSIVE BREAKPOINTS ── */
@@ -586,11 +601,7 @@ export default function Projects() {
             grid-column: auto;
           }
 
-          .col-center-macbook {
-            grid-column: auto;
-          }
-
-          .col-non-live-showcase {
+          .col-preview {
             grid-column: auto;
           }
         }
@@ -611,7 +622,7 @@ export default function Projects() {
             justify-content: flex-start;
           }
 
-          .card-tech-pill:not(.card-tech-pill--accent) {
+          .card-tech-pill:nth-child(n + 3) {
             display: none;
           }
 
@@ -627,12 +638,8 @@ export default function Projects() {
             gap: 0.85rem;
           }
 
-          .col-center-macbook {
+          .col-preview {
             grid-column: auto;
-            min-height: 0;
-          }
-
-          .col-center-macbook .macbook-chassis {
             min-height: 0;
           }
 
@@ -640,12 +647,16 @@ export default function Projects() {
             -webkit-line-clamp: 3;
           }
 
-          .metric-rows-container {
-            gap: 5px;
+          .card-stats-block {
+            padding: 10px 12px 8px;
           }
 
-          .metric-row-item {
-            padding: 4px 8px;
+          .card-stat-row {
+            padding: 5px 0;
+          }
+
+          .preview-stage {
+            min-height: 220px;
           }
         }
 
@@ -666,6 +677,10 @@ export default function Projects() {
             font-size: 10px;
           }
 
+          .card-eyebrow-label {
+            display: none;
+          }
+
           .project-description-text {
             -webkit-line-clamp: 2;
           }
@@ -682,14 +697,6 @@ export default function Projects() {
             padding: 7px 14px;
             font-size: 10px;
           }
-
-          .project-tab-ear {
-            padding: 0 12px;
-          }
-
-          .ear-name {
-            display: none;
-          }
         }
 
         /* ── SHORT VIEWPORTS ── */
@@ -702,8 +709,9 @@ export default function Projects() {
             margin-bottom: 0.75rem;
           }
 
-          .card-dashed-divider {
+          .card-header-band {
             margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
           }
 
           .project-card-body {
@@ -719,31 +727,18 @@ export default function Projects() {
             -webkit-line-clamp: 3;
           }
 
-          .metric-rows-container {
-            gap: 5px;
+          .card-stats-block {
+            padding: 8px 10px 6px;
           }
 
-          .metric-row-item {
-            padding: 4px 8px;
-          }
-
-          .col-center-macbook .macbook-chassis {
-            min-height: 0;
+          .card-stat-row {
+            padding: 4px 0;
           }
         }
 
         @media (max-height: 560px) {
-          .col-non-live-showcase,
           .project-description-text {
             display: none;
-          }
-
-          .card-content-grid--no-mockup {
-            grid-template-columns: 1fr;
-          }
-
-          .card-content-grid--no-mockup .col-left-info {
-            grid-column: 1 / -1;
           }
 
           .col-left-info {
@@ -757,21 +752,13 @@ export default function Projects() {
         }
 
         @media (min-width: 861px) and (max-height: 560px) {
-          .card-content-grid--mockups {
+          .card-content-grid {
             grid-template-columns: 34fr 66fr;
-          }
-
-          .card-content-grid--mockups .col-left-info {
-            grid-column: 1 / 2;
-          }
-
-          .card-content-grid--mockups .col-center-macbook {
-            grid-column: 2 / 3;
           }
         }
 
         @media (max-height: 480px) {
-          .col-center-macbook {
+          .col-preview {
             display: none;
           }
 
@@ -789,7 +776,7 @@ export default function Projects() {
         }
 
         @media (max-height: 400px) {
-          .metric-rows-container {
+          .card-stats-block {
             display: none;
           }
 

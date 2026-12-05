@@ -17,7 +17,7 @@
     ],
     "liveUrl": "https://arbitrage-henna.vercel.app",
     "repoUrl": "https://github.com/AdityaKumar1511/arbitrage",
-    "thumbnail": "/projects/arb.webp",
+    "thumbnail": null,
     "featured": true,
     "heroDescription": "Live crypto tracker with automated email alerts",
     "heroTech": ["Next.js", "Supabase", "Resend"]
@@ -40,7 +40,7 @@
     ],
     "liveUrl": "https://nexusforce.vercel.app",
     "repoUrl": "https://github.com/AdityaKumar1511/nexusforce",
-    "thumbnail": "/projects/nex.webp",
+    "thumbnail": null,
     "featured": false
   },
   {

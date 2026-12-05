@@ -58,11 +58,6 @@ export default function Contact() {
           box-sizing: border-box;
           position: relative;
           overflow: hidden;
-          background-image: repeating-linear-gradient(
-            135deg,
-            rgba(212, 206, 199, 0.035) 0 1px,
-            transparent 1px 10px
-          );
         }
 
         .contact-label-container {

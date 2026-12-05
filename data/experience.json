@@ -1,9 +1,34 @@
 [
-  { "num": "01", "role": "Open Source Contributor", "org": "GSSoC", "period": "2024 — Present" },
-  { "num": "02", "role": "Hackathon Lead (CodeBlooded)", "org": "ISRO BAH 2026", "period": "2026" },
-  { "num": "03", "role": "Competitive Programmer", "org": "Codeforces + LeetCode", "period": "2023 — Present" },
-  { "num": "04", "role": "Project Lead", "org": "NIT Patna", "period": "2025 — Present" },
-  { "num": "05", "role": "Campus Ambassador", "org": "GeeksforGeeks", "period": "2025 — Present" },
-  { "num": "06", "role": "Technical Head", "org": "ACM Chapter, NIT Patna", "period": "2025 — 2026" },
-  { "num": "07", "role": "Freelance Developer", "org": "Various Clients", "period": "2024 — Present" }
+  {
+    "num": "01",
+    "role": "Competitive Programmer",
+    "org": "Codeforces + LeetCode",
+    "period": "2025 — Present",
+    "detail": "LeetCode: 434 solved, 1485 contest rating · Codeforces: 1027 rating, 8 contests.",
+    "href": "https://codolio.com/profile/adi321"
+  },
+  {
+    "num": "02",
+    "role": "Open Source Contributor",
+    "org": "9 merged PRs · 4 repositories",
+    "period": "2026 — Present",
+    "detail": "Merged pull requests to the NIT Patna Coding Club website, WnC-NITP, and community projects.",
+    "href": "https://github.com/search?q=is%3Apr+is%3Amerged+author%3AAdityaKumar1511+-user%3AAdityaKumar1511&type=pullrequests"
+  },
+  {
+    "num": "03",
+    "role": "DSA Team Lead — Runtime",
+    "org": "Web & Coding Club, NIT Patna",
+    "period": "2026 — Present",
+    "detail": "Lead the Runtime DSA team.",
+    "href": ""
+  },
+  {
+    "num": "04",
+    "role": "B.Tech — Computer Science & Engineering",
+    "org": "NIT Patna",
+    "period": "CGPA 8.5 / 10",
+    "detail": "",
+    "href": ""
+  }
 ]

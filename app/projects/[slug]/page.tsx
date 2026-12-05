@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { caseStudies } from '@/data/caseStudiesData'
 import projectsData from '@/data/projects.json'
-import { MacBookMockup, IPhoneMockup, NonLiveProjectShowcase } from '@/components/DeviceMockups'
+import ProjectPreview from '@/components/ProjectPreview'
 import { ArrowUpRight, ArrowRight, ArrowLeft } from '@/components/ArrowIcon'
 
 interface PageProps {
@@ -169,42 +169,24 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* ── SHOWCASE SECTION: Device Mockups (for live projects) OR Architecture Showcase ── */}
+      {/* ── SHOWCASE SECTION: Minimal preview ── */}
       <section className="device-showcase-section">
-        {study.liveUrl ? (
-          <>
-            <div className="device-showcase-header">
-              <span className="section-label-chip">00 // INTERFACE ARCHITECTURE</span>
-              <h2 className="section-title">Responsive Design & Layout</h2>
-              <p className="section-intro">
-                High-fidelity view of the user experience optimized for desktop productivity and mobile execution.
-              </p>
-            </div>
+        <div className="device-showcase-header">
+          <span className="section-label-chip">00 // INTERFACE PREVIEW</span>
+          <h2 className="section-title">System Overview</h2>
+          <p className="section-intro">
+            A quiet look at the core flow — from input, through processing, to output.
+          </p>
+        </div>
 
-            <div className="dual-device-grid">
-              <div className="dual-device-macbook">
-                <MacBookMockup project={rawProject} />
-              </div>
-              <div className="dual-device-iphone">
-                <IPhoneMockup project={rawProject} />
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="device-showcase-header">
-              <span className="section-label-chip">00 // TECHNICAL ARCHITECTURE</span>
-              <h2 className="section-title">System Blueprint & Verification</h2>
-              <p className="section-intro">
-                Engineering telemetry, compilation pipelines, and mathematical model validation metrics.
-              </p>
-            </div>
-
-            <div className="w-full max-w-[1100px] mx-auto">
-              <NonLiveProjectShowcase project={rawProject} />
-            </div>
-          </>
-        )}
+        <div className="dual-device-grid">
+          <div className="dual-device-macbook">
+            <ProjectPreview project={rawProject} device="laptop" />
+          </div>
+          <div className="dual-device-iphone">
+            <ProjectPreview project={rawProject} device="phone" />
+          </div>
+        </div>
       </section>
 
       {/* ── MAIN DEEP DIVE ARTICLE ── */}
@@ -681,26 +663,29 @@ export default async function CaseStudyPage({ params }: PageProps) {
         }
 
         .dual-device-grid {
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
           display: grid;
-          grid-template-columns: 65fr 35fr;
-          gap: 2.5rem;
+          grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+          gap: clamp(1.5rem, 3vw, 2.5rem);
           align-items: stretch;
         }
 
         .dual-device-macbook {
-          width: 100%;
-          height: 100%;
+          min-width: 0;
+          height: clamp(320px, 38vw, 500px);
           display: flex;
           flex-direction: column;
         }
 
         .dual-device-iphone {
+          min-width: 0;
+          height: clamp(320px, 38vw, 500px);
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          width: 100%;
-          height: 100%;
         }
 
         /* ── Content Container ── */
@@ -1109,6 +1094,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
           .dual-device-grid {
             grid-template-columns: 1fr;
             gap: 2rem;
+          }
+
+          .dual-device-macbook {
+            height: clamp(240px, 55vw, 380px);
+          }
+
+          .dual-device-iphone {
+            height: 400px;
           }
 
           .content-block-grid {

@@ -591,24 +591,6 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           box-sizing: border-box;
         }
 
-        .heatmap-side::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          background-image: repeating-linear-gradient(
-            135deg,
-            rgba(212, 206, 199, 0.055) 0 1px,
-            transparent 1px 9px
-          );
-          opacity: 0.4;
-        }
-
-        .heatmap-side > * {
-          position: relative;
-          z-index: 1;
-        }
-
         .stats-grid-2x2 {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
