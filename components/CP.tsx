@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useId, useMemo, useRef, useState, useSyn
 import meta from '@/data/meta.json'
 import cpDefaults from '@/data/cpDefaults.json'
 import FadeIn from './FadeIn'
+import { SplitReveal } from './SplitReveal'
 import { ArrowUpRight } from './ArrowIcon'
 import {
   setSolvedCounts,
@@ -25,11 +26,11 @@ export { useSolvedCounts, setSolvedCounts, getSolvedCounts, DEFAULT_SOLVED_COUNT
 const LEETCODE_USERNAME = meta.leetcodeUsername
 const CODEFORCES_USERNAME = meta.codeforcesUsername
 
-const AMBER = '#ffa116'
-const ELECTRIC = '#00a3ff'
-const ORANGE = '#fa5f34'
-const PAPER = '#f3eee8'
-const INK = '#070708'
+const AMBER = '#f8a351'
+const ELECTRIC = '#5cc2e6'
+const ORANGE = '#f85e34'
+const PAPER = '#eee3d1'
+const INK = '#020202'
 
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -662,11 +663,12 @@ export default function CP({ initialData }: { initialData?: CPData }) {
 
   return (
     <section id="leetcode" className="cp-section">
+      <div className="cp-shell">
       <FadeIn>
         <div className="cp-header">
           <div className="cp-label-container">
             <span className="cp-label-line" />
-            <span className="cp-label-text">{cpDefaults.sectionLabel}</span>
+            <span className="cp-label-text">05 // {cpDefaults.sectionLabel}</span>
           </div>
           <div className="cp-header-meta">
             <div className="cp-sync">
@@ -677,11 +679,13 @@ export default function CP({ initialData }: { initialData?: CPData }) {
         </div>
       </FadeIn>
 
-      <FadeIn delay={0.08}>
-        <div className="cp-heading-row">
-          <h2 className="cp-heading">{cpDefaults.sectionHeading}</h2>
-        </div>
-      </FadeIn>
+      <div className="cp-heading-row">
+        <SplitReveal
+          as="h2"
+          lines={[cpDefaults.sectionHeading.toUpperCase()]}
+          className="cp-heading"
+        />
+      </div>
 
       <PlatformRow
         rowRef={lcSectionRef}
@@ -764,6 +768,7 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           </>
         }
       />
+      </div>
 
       <style>{`
         .cp-section {
@@ -773,13 +778,17 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           --cp-paper: ${PAPER};
           --cp-ink: ${INK};
           position: relative;
-          padding: clamp(3.75rem, 8.5vw, 7.5rem) var(--pad-x);
-          border-top: 1px solid var(--border);
-          max-width: 1400px;
-          margin: 0 auto;
+          padding: clamp(5rem, 11vh, 9rem) var(--box-padding);
+          background: var(--black);
+          color: var(--aths-special);
           width: 100%;
           box-sizing: border-box;
           overflow-x: clip;
+        }
+
+        .cp-shell {
+          max-width: 1640px;
+          margin: 0 auto;
         }
 
         .cp-header {
@@ -853,12 +862,11 @@ export default function CP({ initialData }: { initialData?: CPData }) {
 
         .cp-heading {
           font-family: var(--font-display), sans-serif;
-          font-size: clamp(2rem, 4.5vw, 3.5rem);
+          font-size: clamp(3rem, 7vw, 6.25rem);
           font-weight: 700;
-          font-stretch: 92%;
-          letter-spacing: -0.03em;
+          letter-spacing: -0.025em;
           color: var(--cp-paper);
-          line-height: 1.1;
+          line-height: 0.88;
           margin: 0;
           text-wrap: balance;
         }
@@ -1609,25 +1617,24 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 8px 18px;
-          border-radius: 9999px;
+          padding: 9px 18px;
           background: var(--row-accent);
-          color: #0a0a0a;
+          color: #020202;
           font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 0.1em;
+          font-size: 10.5px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
           text-transform: uppercase;
           text-decoration: none;
           white-space: nowrap;
-          box-shadow: 3px 3px 0 #000;
-          transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+          clip-path: polygon(0% 4%, 34% 0%, 70% 3%, 100% 0%, 98% 95%, 66% 100%, 28% 96%, 1% 100%);
+          transition: transform 280ms var(--easing-spring), clip-path 320ms var(--easing-spring), filter 180ms ease;
         }
 
         .cp-platform-link:hover {
-          transform: translate(-2px, -2px);
-          box-shadow: 5px 5px 0 #000;
-          filter: brightness(1.08);
+          transform: translateY(-2px) scale(1.02);
+          clip-path: polygon(2% 0%, 38% 4%, 72% 0%, 99% 4%, 100% 100%, 62% 95%, 30% 100%, 0% 96%);
+          filter: brightness(1.06);
         }
 
         .cp-platform-grid {
@@ -1655,20 +1662,25 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           flex-direction: column;
           justify-content: center;
           gap: 8px;
-          padding: 1.15rem;
+          padding: 1.25rem;
           min-width: 0;
-          border: 1px solid rgba(243, 238, 232, 0.16);
-          background: rgba(255, 255, 255, 0.015);
-          box-shadow: 3px 3px 0 #000;
+          border: 1px solid rgba(238, 227, 209, 0.16);
+          background: rgba(238, 227, 209, 0.025);
+          clip-path: polygon(0% 0%, 98% 2%, 100% 100%, 2% 98%);
           box-sizing: border-box;
+          transition: border-color 220ms ease, transform 240ms var(--easing-monument);
+        }
+
+        .cp-stat-plate:hover {
+          border-color: var(--row-accent);
+          transform: translateY(-2px);
         }
 
         .cp-stat-plate-value {
           font-family: var(--font-display), sans-serif;
-          font-size: clamp(2rem, 3.2vw, 3rem);
-          font-weight: 800;
-          font-stretch: 90%;
-          line-height: 1;
+          font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+          font-weight: 700;
+          line-height: 0.94;
           letter-spacing: -0.02em;
           color: var(--cp-paper);
           font-variant-numeric: tabular-nums;
@@ -1745,10 +1757,10 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           display: flex;
           flex-direction: column;
           height: 100%;
-          padding: 1.15rem;
-          border: 1px solid rgba(243, 238, 232, 0.16);
-          background: rgba(255, 255, 255, 0.015);
-          box-shadow: 4px 4px 0 #000;
+          padding: 1.25rem;
+          border: 1px solid rgba(238, 227, 209, 0.16);
+          background: rgba(238, 227, 209, 0.025);
+          clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 97% 100%, 0% 100%);
           box-sizing: border-box;
         }
 

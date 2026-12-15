@@ -5,6 +5,8 @@ import meta from '@/data/meta.json'
 import githubDefaults from '@/data/githubDefaults.json'
 import theme from '@/data/theme.json'
 import FadeIn from './FadeIn'
+import { SplitReveal } from './SplitReveal'
+import VectorGrid from './VectorGrid'
 import { ArrowUpRight, ArrowRight } from './ArrowIcon'
 import { GithubData } from '@/lib/githubTypes'
 import useCountUp from '@/hooks/useCountUp'
@@ -241,12 +243,14 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
 
   return (
     <section id="github" ref={sectionRef} className="github-redesign-section">
+      <VectorGrid color="rgba(238, 227, 209, 0.14)" breaks={3} xGap={32} interactive />
+      <div className="github-shell">
       {/* Upper header segment */}
       <FadeIn>
         <div className="section-header">
           <div className="section-label-container">
             <span className="section-label-line" />
-            <span className="section-label-text">{githubDefaults.sectionLabel}</span>
+            <span className="section-label-text">04 // {githubDefaults.sectionLabel}</span>
           </div>
 
           {/* Right-aligned meta details */}
@@ -267,18 +271,22 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
               href={`https://github.com/${USERNAME}`}
               target="_blank"
               rel="noreferrer"
-              className="meta-link"
+              className="rect-btn rect-btn--cream"
+              data-cursor="GITHUB"
             >
-              @{USERNAME.toUpperCase()} <ArrowUpRight size={12} />
+              <span>@{USERNAME.toUpperCase()}</span>
+              <ArrowUpRight size={12} />
             </a>
           </div>
         </div>
       </FadeIn>
 
       {/* Main header title */}
-      <FadeIn delay={0.1}>
-        <h2 className="main-heading">{githubDefaults.sectionHeading}</h2>
-      </FadeIn>
+      <SplitReveal
+        as="h2"
+        lines={[githubDefaults.sectionHeading.toUpperCase()]}
+        className="main-heading"
+      />
 
       {/* Content grid containing stats on left and heatmap on right */}
       <div className="github-content-grid">
@@ -427,17 +435,25 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           </div>
         </FadeIn>
       </div>
+      </div>
 
       {/* CSS Styles */}
       <style>{`
         .github-redesign-section {
-          padding: clamp(4rem, 10vw, 8rem) var(--pad-x);
-          border-top: 1px solid var(--border);
-          max-width: 1400px;
-          margin: 0 auto;
+          position: relative;
+          padding: clamp(5rem, 11vh, 9rem) var(--box-padding);
+          background: var(--ming);
+          color: var(--aths-special);
           width: 100%;
           box-sizing: border-box;
-          overflow-x: hidden;
+          overflow: hidden;
+        }
+
+        .github-shell {
+          position: relative;
+          z-index: 2;
+          max-width: 1640px;
+          margin: 0 auto;
         }
 
         .section-header {
@@ -445,7 +461,9 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           justify-content: space-between;
           align-items: flex-start;
           gap: 1rem;
-          margin-bottom: 1.5rem;
+          padding-bottom: 16px;
+          border-bottom: 1px solid rgba(238, 227, 209, 0.24);
+          margin-bottom: 2rem;
         }
 
         .section-label-container {
@@ -455,17 +473,17 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
         }
 
         .section-label-line {
-          width: 24px;
-          height: 1px;
-          background: #fa5f34;
+          width: 28px;
+          height: 2px;
+          background: var(--tan-hide);
         }
 
         .section-label-text {
           font-family: var(--font-mono), monospace;
-          font-size: 11px;
+          font-size: 10.5px;
           text-transform: uppercase;
-          letter-spacing: 0.15em;
-          color: #fa5f34;
+          letter-spacing: 0.16em;
+          color: var(--tan-hide);
           font-weight: 700;
         }
 
@@ -473,7 +491,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           display: flex;
           flex-direction: column;
           align-items: flex-end;
-          gap: 6px;
+          gap: 8px;
         }
 
         .meta-sync {
@@ -481,15 +499,15 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           align-items: center;
           gap: 6px;
           font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          color: var(--text-muted);
+          font-size: 10px;
+          color: rgba(238, 227, 209, 0.84);
         }
 
         .meta-sync-dot {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #fa5f34;
+          background: var(--tan-hide);
           display: inline-block;
         }
 
@@ -497,72 +515,43 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #71717a;
+          background: rgba(238, 227, 209, 0.5);
           display: inline-block;
         }
 
         .meta-offline-tag {
           font-size: 9px;
           letter-spacing: 0.08em;
-          color: #fa5f34;
-          border: 1px solid rgba(250, 95, 52, 0.4);
-          padding: 1px 5px;
-          border-radius: 2px;
+          color: var(--tan-hide);
+          border: 1px solid rgba(248, 163, 81, 0.45);
+          padding: 1px 6px;
           margin-left: 4px;
         }
 
         .meta-unavailable-tag {
           font-size: 9px;
           letter-spacing: 0.08em;
-          color: #71717a;
-          border: 1px solid rgba(113, 113, 122, 0.4);
+          color: rgba(238, 227, 209, 0.7);
+          border: 1px solid rgba(238, 227, 209, 0.3);
           padding: 1px 5px;
-          border-radius: 2px;
-        }
-
-        .meta-link {
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          font-weight: 800;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          background: #fa5f34;
-          color: #0a0a0a;
-          text-decoration: none;
-          padding: 8px 18px;
-          border-radius: 9999px;
-          box-shadow: 3px 3px 0 #000;
-          white-space: nowrap;
-          transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-        }
-
-        .meta-link:hover {
-          background: #ff7049;
-          color: #0a0a0a;
-          transform: translate(-2px, -2px);
-          box-shadow: 5px 5px 0 #000;
         }
 
         .main-heading {
           font-family: var(--font-display), sans-serif;
-          font-size: clamp(2rem, 5vw, 4rem);
+          font-size: clamp(3rem, 7vw, 6.5rem);
           font-weight: 700;
-          font-stretch: 92%;
-          letter-spacing: -0.03em;
-          color: var(--text);
-          line-height: 1.1;
-          margin: 0 0 4rem 0;
+          letter-spacing: -0.025em;
+          color: var(--aths-special);
+          line-height: 0.88;
+          margin: 0 0 3.5rem 0;
         }
 
         .github-content-grid {
           display: grid;
           grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.65fr);
-          gap: clamp(1.5rem, 4vw, 4rem);
+          gap: clamp(1.5rem, 4vw, 3.5rem);
           align-items: stretch;
-          margin-bottom: 2rem;
+          margin-bottom: 1rem;
           min-width: 0;
         }
 
@@ -578,12 +567,10 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
         .heatmap-side {
           position: relative;
           height: 100%;
-          padding: 1.25rem;
-          border: 1px solid var(--rule);
-          background: rgba(255, 255, 255, 0.015);
-          box-shadow:
-            inset 0 0 0 1px rgba(0, 0, 0, 0.45),
-            4px 4px 0 #000;
+          padding: 1.5rem;
+          border: 1px solid rgba(238, 227, 209, 0.2);
+          background: rgba(8, 24, 31, 0.82);
+          clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 96% 100%, 0% 100%);
           display: flex;
           flex-direction: column;
           justify-content: center;
@@ -602,36 +589,42 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
         .stat-col {
           display: flex;
           flex-direction: column;
+          justify-content: center;
           gap: 8px;
-          padding: 1.15rem;
-          border: 1px solid var(--rule);
-          background: rgba(255, 255, 255, 0.015);
-          box-shadow: 3px 3px 0 #000;
+          padding: 1.25rem;
+          border: 1px solid rgba(238, 227, 209, 0.2);
+          background: rgba(8, 24, 31, 0.82);
+          clip-path: polygon(0% 0%, 98% 2%, 100% 100%, 2% 98%);
           min-width: 0;
           box-sizing: border-box;
+          transition: transform 240ms var(--easing-monument), border-color 220ms ease;
+        }
+
+        .stat-col:hover {
+          transform: translateY(-3px);
+          border-color: var(--tan-hide);
         }
 
         .stat-val {
           font-family: var(--font-display), sans-serif;
-          font-size: clamp(2rem, 4vw, 3.5rem);
-          font-weight: 800;
-          font-stretch: 90%;
-          color: var(--text);
-          line-height: 1;
+          font-size: clamp(2.5rem, 4.5vw, 4rem);
+          font-weight: 700;
+          color: var(--aths-special);
+          line-height: 0.92;
           font-variant-numeric: tabular-nums;
         }
 
         .accent-val {
-          color: #fa5f34;
+          color: var(--tan-hide);
         }
 
         .stat-lbl {
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
+          font-size: 9.5px;
           text-transform: uppercase;
           letter-spacing: 0.1em;
-          color: var(--text-muted);
-          line-height: 1.3;
+          color: rgba(238, 227, 209, 0.72);
+          line-height: 1.35;
         }
 
         .heatmap-side {

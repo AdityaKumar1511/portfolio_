@@ -14,11 +14,27 @@ interface ProjectPreviewProps {
   device?: 'laptop' | 'phone'
 }
 
-const FLOWS: Record<string, string[]> = {
-  arbitrage: ['Exchange feeds', 'Supabase', 'Resend alerts'],
-  nexusforce: ['Escrow contract', 'Chainlink VRF tribunal', 'Multi-sig release'],
-  skylens: ['Sentinel-5P', 'XGBoost / FastAPI', 'Leaflet map'],
-  cipherkit: ['Cipher API', 'C++17 library', 'CMake consumer'],
+const FLOWS: Record<string, { title: string; detail: string }[]> = {
+  arbitrage: [
+    { title: 'Exchange Feeds', detail: '50+ order books' },
+    { title: 'Spread Engine', detail: 'Fee-adjusted delta' },
+    { title: 'Supabase + Resend', detail: '<1s edge alerts' },
+  ],
+  nexusforce: [
+    { title: 'Escrow Vault', detail: 'Multi-sig lock' },
+    { title: 'Chainlink VRF', detail: 'Unbiased tribunal' },
+    { title: 'IPFS + Payout', detail: 'Verifiable settlement' },
+  ],
+  skylens: [
+    { title: 'Sentinel-5P', detail: 'TROPOMI L2 rasters' },
+    { title: 'XGBoost / FastAPI', detail: '94% R2 inference' },
+    { title: 'Leaflet Choropleth', detail: '10k+ sq km map' },
+  ],
+  cipherkit: [
+    { title: 'Constexpr Tables', detail: 'Compile-time LUT' },
+    { title: 'C++17 Core', detail: 'Zero-alloc spans' },
+    { title: 'CMake + Matrix CI', detail: 'GCC · Clang · MSVC' },
+  ],
 }
 
 function PreviewContent({
@@ -28,22 +44,35 @@ function PreviewContent({
   project: PreviewProject
   compact?: boolean
 }) {
-  const flow = FLOWS[project.slug] ?? project.tech?.slice(0, 3) ?? ['Input', 'Process', 'Output']
+  const flow =
+    FLOWS[project.slug] ??
+    (project.tech?.slice(0, 3).map((t) => ({ title: t, detail: 'Active stage' })) || [
+      { title: 'Input', detail: 'Ingestion' },
+      { title: 'Process', detail: 'Core engine' },
+      { title: 'Output', detail: 'Delivery' },
+    ])
 
   return (
     <div className={`pp-body${compact ? ' pp-body--compact' : ''}`}>
-      <span className="pp-eyebrow">System flow</span>
+      <div className="pp-head-row">
+        <span className="pp-eyebrow">EXECUTION PIPELINE</span>
+        {project.statusLabel ? <span className="pp-status">{project.statusLabel}</span> : null}
+      </div>
 
       <div className="pp-flow">
         {flow.map((node, index) => (
-          <span className="pp-step" key={`${node}-${index}`}>
+          <div className="pp-step" key={`${node.title}-${index}`}>
             {index > 0 ? (
               <span className="pp-arrow" aria-hidden="true">
                 {compact ? '↓' : '→'}
               </span>
             ) : null}
-            <span className="pp-node">{node}</span>
-          </span>
+            <div className="pp-node">
+              <span className="pp-node-idx">0{index + 1}</span>
+              <span className="pp-node-title">{node.title}</span>
+              <span className="pp-node-detail">{node.detail}</span>
+            </div>
+          </div>
         ))}
       </div>
 
@@ -57,7 +86,7 @@ function PreviewContent({
 function LaptopFrame({ project }: { project: PreviewProject }) {
   const url = project.liveUrl
     ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
-    : `/${project.slug}`
+    : `github.com/adityakumar1511/${project.slug}`
 
   return (
     <div className="pp pp--laptop">
@@ -65,7 +94,7 @@ function LaptopFrame({ project }: { project: PreviewProject }) {
         <div className="pp-screen">
           <div className="pp-chrome">
             <span className="pp-dots" aria-hidden="true">
-              <span className="pp-dot" />
+              <span className="pp-dot pp-dot--accent" />
               <span className="pp-dot" />
               <span className="pp-dot" />
             </span>
@@ -108,7 +137,8 @@ function PreviewStyles() {
   return (
     <style>{`
       .pp {
-        --pp-accent: #fa5f34;
+        --pp-accent: #f85e34;
+        --pp-amber: #f8a351;
         width: 100%;
         height: 100%;
         min-height: 0;
@@ -136,23 +166,21 @@ function PreviewStyles() {
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        background: #0b0c0e;
-        border: 1px solid rgba(212, 206, 199, 0.16);
-        border-radius: 10px 10px 3px 3px;
-        box-shadow:
-          0 22px 44px rgba(0, 0, 0, 0.4),
-          inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+        background: #070709;
+        border: 1px solid rgba(238, 227, 209, 0.18);
+        clip-path: polygon(0% 0%, calc(100% - 18px) 0%, 100% 18px, 100% 100%, 0% 100%);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
       }
 
       .pp-chrome {
-        height: 32px;
+        height: 34px;
         flex-shrink: 0;
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 0 12px;
-        background: #111215;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 0 14px;
+        background: #0f1014;
+        border-bottom: 1px solid rgba(238, 227, 209, 0.12);
       }
 
       .pp-dots {
@@ -165,8 +193,11 @@ function PreviewStyles() {
       .pp-dot {
         width: 6px;
         height: 6px;
-        border-radius: 50%;
-        background: #3a3c40;
+        background: rgba(238, 227, 209, 0.28);
+      }
+
+      .pp-dot--accent {
+        background: var(--pp-accent);
       }
 
       .pp-url {
@@ -174,7 +205,7 @@ function PreviewStyles() {
         font-size: 9px;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #7a756f;
+        color: rgba(238, 227, 209, 0.6);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -186,18 +217,21 @@ function PreviewStyles() {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: clamp(16px, 2.6vw, 30px);
+        padding: clamp(16px, 2.6vw, 28px);
         box-sizing: border-box;
+        background-image:
+          linear-gradient(to right, rgba(238, 227, 209, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(238, 227, 209, 0.03) 1px, transparent 1px);
+        background-size: 28px 28px;
       }
 
       .pp-base {
         width: 100%;
-        height: 9px;
+        height: 8px;
         flex-shrink: 0;
-        border: 1px solid rgba(212, 206, 199, 0.12);
+        border: 1px solid rgba(238, 227, 209, 0.14);
         border-top: none;
-        border-radius: 0 0 8px 8px;
-        background: linear-gradient(180deg, #26272b, #15161a 55%, #0d0e10);
+        background: linear-gradient(180deg, #1f2026, #0d0e11);
         position: relative;
       }
 
@@ -207,10 +241,10 @@ function PreviewStyles() {
         top: 0;
         left: 50%;
         transform: translateX(-50%);
-        width: 54px;
+        width: 56px;
         height: 3px;
-        border-radius: 0 0 4px 4px;
-        background: rgba(0, 0, 0, 0.5);
+        background: var(--pp-accent);
+        opacity: 0.7;
       }
 
       /* ── Phone ── */
@@ -220,30 +254,28 @@ function PreviewStyles() {
 
       .pp-phone {
         position: relative;
-        width: min(196px, 100%);
+        width: min(214px, 100%);
         height: 100%;
         min-height: 300px;
         max-height: 420px;
-        padding: 7px;
+        padding: 8px;
         box-sizing: border-box;
-        border: 1px solid rgba(212, 206, 199, 0.18);
-        border-radius: 32px;
-        background: #0b0c0e;
-        box-shadow:
-          0 20px 40px rgba(0, 0, 0, 0.4),
-          inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(238, 227, 209, 0.22);
+        border-radius: 26px;
+        background: #070709;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
       }
 
       .pp-notch {
         position: absolute;
-        top: 13px;
+        top: 14px;
         left: 50%;
         transform: translateX(-50%);
-        width: 54px;
-        height: 13px;
+        width: 52px;
+        height: 12px;
         border-radius: 9999px;
-        background: #050607;
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: #020202;
+        border: 1px solid rgba(238, 227, 209, 0.12);
         z-index: 2;
       }
 
@@ -254,10 +286,10 @@ function PreviewStyles() {
         flex-direction: column;
         justify-content: center;
         overflow: hidden;
-        border-radius: 25px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 20px;
+        border: 1px solid rgba(238, 227, 209, 0.1);
         background: #0b0c0e;
-        padding: 26px 12px 18px;
+        padding: 28px 12px 16px;
         box-sizing: border-box;
       }
 
@@ -269,43 +301,82 @@ function PreviewStyles() {
         gap: clamp(14px, 2vw, 22px);
       }
 
+      .pp-head-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
       .pp-eyebrow {
         font-family: var(--font-mono), monospace;
-        font-size: 8.5px;
+        font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #7a756f;
+        color: var(--pp-amber);
+      }
+
+      .pp-status {
+        font-family: var(--font-mono), monospace;
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #eee3d1;
+        padding: 2px 7px;
+        border: 1px solid rgba(238, 227, 209, 0.2);
       }
 
       .pp-flow {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
+        align-items: stretch;
+        gap: 10px;
       }
 
       .pp-step {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
       }
 
       .pp-node {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 10px 13px;
+        border: 1px solid rgba(238, 227, 209, 0.14);
+        border-left: 2px solid var(--pp-accent);
+        background: rgba(238, 227, 209, 0.03);
+      }
+
+      .pp-node-idx {
         font-family: var(--font-mono), monospace;
-        font-size: 10px;
-        line-height: 1.35;
-        letter-spacing: 0.03em;
-        color: #d4cec7;
-        padding: 7px 10px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 3px;
-        background: rgba(255, 255, 255, 0.02);
+        font-size: 8px;
+        font-weight: 700;
+        color: var(--pp-accent);
+        letter-spacing: 0.12em;
+      }
+
+      .pp-node-title {
+        font-family: var(--font-mono), monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #eee3d1;
+        line-height: 1.3;
+      }
+
+      .pp-node-detail {
+        font-family: var(--font-sans), sans-serif;
+        font-size: 11px;
+        color: rgba(238, 227, 209, 0.6);
       }
 
       .pp-arrow {
         flex-shrink: 0;
-        font-size: 11px;
+        font-size: 13px;
+        font-weight: 700;
         line-height: 1;
         color: var(--pp-accent);
       }
@@ -313,19 +384,22 @@ function PreviewStyles() {
       .pp-tech {
         font-family: var(--font-mono), monospace;
         font-size: 9px;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #6f6a65;
+        color: rgba(238, 227, 209, 0.52);
       }
 
       /* ── Compact / phone content ── */
       .pp-body--compact {
-        gap: 14px;
+        gap: 12px;
       }
 
-      .pp-body--compact .pp-eyebrow {
-        line-height: 1.4;
-        text-align: center;
+      .pp-body--compact .pp-head-row {
+        justify-content: center;
+      }
+
+      .pp-body--compact .pp-status {
+        display: none;
       }
 
       .pp-body--compact .pp-flow {
@@ -338,13 +412,20 @@ function PreviewStyles() {
       .pp-body--compact .pp-step {
         flex-direction: column;
         align-items: stretch;
-        gap: 5px;
+        gap: 4px;
       }
 
       .pp-body--compact .pp-node {
         text-align: center;
-        font-size: 9px;
-        padding: 6px 4px;
+        padding: 7px 6px;
+      }
+
+      .pp-body--compact .pp-node-title {
+        font-size: 9.5px;
+      }
+
+      .pp-body--compact .pp-node-detail {
+        font-size: 10px;
       }
 
       .pp-body--compact .pp-arrow {
@@ -354,18 +435,7 @@ function PreviewStyles() {
 
       .pp-body--compact .pp-tech {
         text-align: center;
-        line-height: 1.6;
-      }
-
-      @media (max-width: 600px) {
-        .pp-url {
-          font-size: 8px;
-        }
-
-        .pp-node {
-          font-size: 9px;
-          padding: 6px 8px;
-        }
+        line-height: 1.5;
       }
     `}</style>
   )

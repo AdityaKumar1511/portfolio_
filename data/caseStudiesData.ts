@@ -20,6 +20,12 @@ export interface CaseStudySection {
   }
 }
 
+export interface SystemSpec {
+  label: string
+  value: string
+  note: string
+}
+
 export interface CaseStudy {
   slug: string
   title: string
@@ -34,6 +40,13 @@ export interface CaseStudy {
   thumbnail?: string | null
   overview: string
   stats: CaseStudyStat[]
+  systemSpecs?: SystemSpec[]
+  codeSnippet?: {
+    language: string
+    caption: string
+    code: string
+  }
+  lessonsLearned?: string[]
   problem: string
   solution: string
   architecture: {
@@ -155,7 +168,33 @@ export const caseStudies: Record<string, CaseStudy> = {
       'Responsive dark-mode UI designed for quick market scans and live portfolio tracking'
     ],
     results:
-      'Arbitrage has tracked over 50 assets around the clock with zero unscheduled downtime, processing hundreds of price updates per minute with alert delivery consistently under 1 second.'
+      'Arbitrage has tracked over 50 assets around the clock with zero unscheduled downtime, processing hundreds of price updates per minute with alert delivery consistently under 1 second.',
+    systemSpecs: [
+      { label: 'INGESTION CADENCE', value: 'Sub-second', note: 'Edge workers poll top pairs continuously' },
+      { label: 'DATA LAYER', value: 'Postgres CDC', note: 'Supabase realtime websocket broadcast' },
+      { label: 'ALERT CHANNEL', value: 'Resend API', note: 'Async queue decoupled from scanner loop' },
+      { label: 'FAILURE POLICY', value: 'Backoff + Cache', note: 'Graceful fallback on upstream rate-limits' },
+    ],
+    codeSnippet: {
+      language: 'typescript',
+      caption: 'Fee-adjusted spread filter running on edge workers before dispatching async alerts',
+      code: `export function evaluateSpread(bid: Quote, ask: Quote, minNetBps = 35) {
+  const grossBps = ((bid.price - ask.price) / ask.price) * 10_000;
+  const feeBps = (bid.takerFeeBps ?? 10) + (ask.takerFeeBps ?? 10);
+  const netBps = grossBps - feeBps;
+
+  if (netBps < minNetBps || Math.min(bid.depthUsd, ask.depthUsd) < 1_000) {
+    return null;
+  }
+
+  return { symbol: bid.symbol, netBps: Number(netBps.toFixed(2)), triggeredAt: Date.now() };
+}`,
+    },
+    lessonsLearned: [
+      'Decoupling alert dispatch from the hot price-polling path prevents SMTP bursts from delaying anomaly detection.',
+      'Filtering thin-liquidity quotes upfront cuts false-positive notifications dramatically during sudden market wicks.',
+      'Next iteration: WebSocket direct order-book streaming for sub-100ms delta computation across CEX/DEX pairs.',
+    ],
   },
 
   nexusforce: {
@@ -259,7 +298,34 @@ export const caseStudies: Record<string, CaseStudy> = {
       'Seamless multi-wallet Web3 authentication with real-time transaction state feedback'
     ],
     results:
-      'Successfully deployed on EVM testnets with zero custodial vulnerabilities, handling dozens of simulated arbitration rounds with 100% deterministic payout execution.'
+      'Successfully deployed on EVM testnets with zero custodial vulnerabilities, handling dozens of simulated arbitration rounds with 100% deterministic payout execution.',
+    systemSpecs: [
+      { label: 'CUSTODY MODEL', value: 'Non-custodial', note: 'Funds locked in immutable EVM escrow contract' },
+      { label: 'JUROR SELECTION', value: 'Chainlink VRF v2', note: 'Cryptographically verifiable randomness' },
+      { label: 'EVIDENCE LAYER', value: 'IPFS CIDs', note: 'Content-addressed hashes stored on-chain' },
+      { label: 'GAS SAVINGS', value: '-42% Gas', note: 'Packed structs and bitmap vote tallies' },
+    ],
+    codeSnippet: {
+      language: 'solidity',
+      caption: 'Verifiable VRF callback assigning unbiased staked jurors without centralized selection',
+      code: `function fulfillRandomWords(uint256 requestId, uint256[] memory randomWords) internal override {
+  uint256 disputeId = vrfRequestToDispute[requestId];
+  Dispute storage d = disputes[disputeId];
+  uint256 poolLen = stakedJurors.length;
+
+  for (uint256 i = 0; i < JURY_SIZE; i++) {
+    uint256 seed = uint256(keccak256(abi.encode(randomWords[0], i)));
+    address juror = stakedJurors[seed % poolLen];
+    d.assignedJurors.push(juror);
+  }
+  d.state = DisputeState.VOTING;
+}`,
+    },
+    lessonsLearned: [
+      'Packing dispute state flags and juror bitmaps into single 256-bit storage slots slashed settlement gas overhead.',
+      'Economic slashing incentives are essential so jurors cannot profitably rubber-stamp disputes without reviewing IPFS evidence.',
+      'Next iteration: Commit-reveal ballot hashing to eliminate last-voter herding before tally finalization.',
+    ],
   },
 
   skylens: {
@@ -363,7 +429,30 @@ export const caseStudies: Record<string, CaseStudy> = {
       'Developed by Team CodeBlooded for Bharatiya Antariksh Hackathon 2026'
     ],
     results:
-      'Validated against Central Pollution Control Board (CPCB) monitoring stations with a 94% R2 score across major pollution events.'
+      'Validated against Central Pollution Control Board (CPCB) monitoring stations with a 94% R2 score across major pollution events.',
+    systemSpecs: [
+      { label: 'SATELLITE FEED', value: 'Sentinel-5P L2', note: 'NO2, SO2, and aerosol column rasters' },
+      { label: 'MEMORY FOOTPRINT', value: '1.2 GB / Pass', note: 'Chunked NetCDF4 bbox slicing (down from 16 GB)' },
+      { label: 'MODEL ACCURACY', value: '94% R2', note: 'XGBoost regression validated vs CPCB stations' },
+      { label: 'INFERENCE API', value: 'FastAPI + Docker', note: 'Reproducible GDAL/PROJ geospatial runtime' },
+    ],
+    codeSnippet: {
+      language: 'python',
+      caption: 'Quality-filtered NetCDF4 granule slicing and XGBoost AQI inference endpoint',
+      code: `@app.post("/predict/region")
+async def predict_aqi(bbox: BoundingBox):
+    raster = load_sentinel_slice(bbox, qa_threshold=0.5)
+    features = build_meteorological_matrix(
+        no2=raster.no2, so2=raster.so2, aerosol=raster.aerosol, wind=raster.wind_vec
+    )
+    aqi_hat = xgb_model.predict(features)
+    return {"anomalies": detect_hotspots(aqi_hat, z_thresh=2.2), "coverage_km2": bbox.area_km2}`,
+    },
+    lessonsLearned: [
+      'Strict QA threshold filtering (qa_value > 0.5) is critical before training; cloudy pixels distort column densities severely.',
+      'Memory-mapped regional bounding-box slicing lets multi-gigabyte orbital granules process cleanly on modest cloud instances.',
+      'Next iteration: Temporal lag features across 7-day rolling passes to separate transient dust plumes from persistent emitters.',
+    ],
   },
 
   cipherkit: {
@@ -467,6 +556,32 @@ export const caseStudies: Record<string, CaseStudy> = {
       'CI matrix validating code quality across Linux, macOS, and Windows on every push'
     ],
     results:
-      'CipherKit provides a dependable, zero-bloat cryptography primitive toolkit with 100% test pass rates and instant CMake inclusion in production codebases.'
+      'CipherKit provides a dependable, zero-bloat cryptography primitive toolkit with 100% test pass rates and instant CMake inclusion in production codebases.',
+    systemSpecs: [
+      { label: 'LANGUAGE TARGET', value: 'ISO C++17', note: 'Compiled with -Wall -Wextra -Wpedantic -Werror' },
+      { label: 'ALLOCATION MODEL', value: 'Zero-Copy Views', note: 'std::string_view + constexpr lookup tables' },
+      { label: 'DISTRIBUTION', value: 'FetchContent', note: 'Single CMake target with zero external deps' },
+      { label: 'CI COVERAGE', value: '3 OS Matrix', note: 'GCC, Clang, AppleClang, and MSVC verified' },
+    ],
+    codeSnippet: {
+      language: 'cpp',
+      caption: 'Compile-time lookup and zero-allocation span transform in CipherKit',
+      code: `namespace cipherkit {
+  constexpr std::array<char, 64> make_b64_table() noexcept { /* compile-time table */ }
+
+  template <typename OutIt>
+  constexpr OutIt xor_stream(std::string_view input, std::string_view key, OutIt out) noexcept {
+    for (std::size_t i = 0; i < input.size(); ++i) {
+      *out++ = static_cast<char>(input[i] ^ key[i % key.size()]);
+    }
+    return out;
+  }
+}`,
+    },
+    lessonsLearned: [
+      'Designing around iterator output ranges and std::string_view gives callers full control over stack vs. heap allocation.',
+      'Testing across MSVC, GCC, and Clang under -Werror catches subtle signed-char promotion bugs early.',
+      'Next iteration: SIMD-accelerated Base64 batch paths gated by compile-time target detection.',
+    ],
   }
 }

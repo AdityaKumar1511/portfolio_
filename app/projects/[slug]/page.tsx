@@ -5,6 +5,9 @@ import type { Metadata } from 'next'
 import { caseStudies } from '@/data/caseStudiesData'
 import projectsData from '@/data/projects.json'
 import ProjectPreview from '@/components/ProjectPreview'
+import VectorGrid from '@/components/VectorGrid'
+import { SplitReveal, ClipReveal } from '@/components/SplitReveal'
+import FadeIn from '@/components/FadeIn'
 import { ArrowUpRight, ArrowRight, ArrowLeft } from '@/components/ArrowIcon'
 
 interface PageProps {
@@ -26,8 +29,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description: study.subtitle,
     alternates: {
-      // The /case-study/[slug] route re-exports this page, so both URL shapes
-      // intentionally point search engines at the canonical /projects URL.
       canonical: `/projects/${slug}`,
     },
     openGraph: {
@@ -52,7 +53,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
     notFound()
   }
 
-  // Find previous and next project for bottom navigation
   const slugs = Object.keys(caseStudies)
   const currentIndex = slugs.indexOf(slug)
   const prevSlug = slugs[(currentIndex - 1 + slugs.length) % slugs.length]
@@ -71,1058 +71,1144 @@ export default async function CaseStudyPage({ params }: PageProps) {
   }
 
   return (
-    <div className="case-study-root" id="main-content">
-      {/* ── TOP NAV BAR ── */}
-      <nav className="case-study-nav">
-        <div className="nav-container">
-          <Link href="/#projects" className="back-link">
-            <ArrowLeft size={14} />
-            <span>BACK TO PROJECTS</span>
+    <div className="cs-root" id="main-content">
+      {/* ── TOP STICKY BAR ── */}
+      <nav className="cs-nav" aria-label="Case study navigation">
+        <div className="cs-nav-inner">
+          <Link href="/#projects" className="cs-back-link underline-sweep">
+            <ArrowLeft size={13} />
+            <span>ALL PROJECTS</span>
           </Link>
 
-          <div className="nav-center-badge">
-            <span className="dot-live" />
+          <div className="cs-nav-badge">
+            <span className="cs-dot-live" aria-hidden="true" />
             <span>CASE STUDY // {study.title.toUpperCase()}</span>
           </div>
 
-          <div className="nav-actions">
-            {study.liveUrl && (
+          <div className="cs-nav-actions">
+            {study.liveUrl ? (
               <a
                 href={study.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="nav-btn-live"
+                className="cs-nav-btn cs-nav-btn--live"
+                data-cursor="LIVE"
               >
                 LIVE SITE <ArrowUpRight size={11} />
               </a>
-            )}
-            {study.repoUrl && (
+            ) : null}
+            {study.repoUrl ? (
               <a
                 href={study.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="nav-btn-code"
+                className="cs-nav-btn cs-nav-btn--repo"
+                data-cursor="GITHUB"
               >
                 GITHUB <ArrowUpRight size={11} />
               </a>
-            )}
+            ) : null}
           </div>
         </div>
       </nav>
 
-      {/* ── HERO HEADER SECTION ── */}
-      <header className="case-hero-section">
-        <div className="case-hero-container">
-          {/* Breadcrumb & Year */}
-          <div className="case-hero-meta-row">
-            <span className="meta-category-tag">{study.category}</span>
-            <span className="meta-divider">/</span>
-            <span className="meta-year-tag">{study.year}</span>
-            <span className="meta-divider">/</span>
-            <span className="meta-status-pill">{study.statusLabel}</span>
+      {/* ── ACT 1: HERO (INK BLACK) ── */}
+      <header className="cs-hero">
+        <VectorGrid color="rgba(248, 94, 52, 0.22)" breaks={3} xGap={28} interactive />
+        <div className="cs-shell cs-hero-inner">
+          <div className="cs-hero-meta">
+            <span className="cs-meta-cat">{study.category}</span>
+            <span className="cs-meta-sep">/</span>
+            <span className="cs-meta-year">{study.year}</span>
+            <span className="cs-meta-sep">/</span>
+            <span className="cs-meta-status">{study.statusLabel}</span>
           </div>
 
-          {/* Huge Main Title */}
-          <h1 className="case-main-title">{study.title}</h1>
+          <SplitReveal
+            as="h1"
+            lines={[study.title.toUpperCase()]}
+            className="cs-title"
+            triggerOnMount
+          />
 
-          {/* Tagline */}
-          <p className="case-tagline-text">{study.tagline}</p>
+          <p className="cs-tagline">{study.tagline}</p>
+          <p className="cs-subtitle">{study.subtitle}</p>
 
-          {/* Executive Subtitle */}
-          <p className="case-subtitle-text">{study.subtitle}</p>
-
-          {/* Action Links */}
-          <div className="case-hero-cta-row">
-            {study.liveUrl && (
+          <div className="cs-hero-actions">
+            {study.liveUrl ? (
               <a
                 href={study.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hero-live-button"
+                className="rect-btn"
+                data-cursor="LIVE"
               >
-                VISIT PRODUCTION APP <ArrowUpRight size={12} />
+                <span>LIVE SITE</span>
+                <ArrowUpRight size={12} />
               </a>
-            )}
-            {study.repoUrl && (
+            ) : null}
+            {study.repoUrl ? (
               <a
                 href={study.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hero-repo-button"
+                className="rect-btn rect-btn--cream"
+                data-cursor="GITHUB"
               >
-                SOURCE CODE REPOSITORY <ArrowUpRight size={12} />
+                <span>SOURCE REPOSITORY</span>
+                <ArrowUpRight size={12} />
               </a>
-            )}
+            ) : null}
+            <a href="#cs-architecture" className="cta-text underline-sweep">
+              <span>SYSTEM ARCHITECTURE</span>
+              <ArrowRight size={12} />
+            </a>
+          </div>
+
+          <div className="cs-stats-ribbon">
+            {study.stats.map((stat, i) => (
+              <div key={i} className="cs-stat-cell">
+                <span className="cs-stat-val">{stat.value}</span>
+                <span className="cs-stat-lbl">{stat.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </header>
 
-      {/* ── KEY METRICS / IMPACT STATS RIBBON ── */}
-      <section className="stats-ribbon-section">
-        <div className="stats-ribbon-grid">
-          {study.stats.map((stat, i) => (
-            <div key={i} className="stat-card">
-              <span className="stat-number">{stat.value}</span>
-              <span className="stat-title">{stat.label}</span>
+      {/* ── ACT 2: OVERVIEW & INTERFACE PREVIEW (WARM BONE) ── */}
+      <section className="cs-act cs-act--bone">
+        <div className="cs-shell">
+          <div className="cs-overview-grid">
+            <div className="cs-overview-copy">
+              <span className="cs-section-tag cs-section-tag--dark">01 // EXECUTIVE SUMMARY</span>
+              <SplitReveal
+                as="h2"
+                lines={['PROJECT', 'OVERVIEW.']}
+                className="cs-act-heading cs-act-heading--dark"
+                stagger={0.07}
+              />
+              <p className="cs-prose cs-prose--dark">{study.overview}</p>
             </div>
-          ))}
+
+            <ClipReveal delay={0.08} className="cs-overview-stage">
+              <div className="cs-dual-grid">
+                <div className="cs-dual-laptop">
+                  <ProjectPreview project={rawProject} device="laptop" />
+                </div>
+                <div className="cs-dual-phone">
+                  <ProjectPreview project={rawProject} device="phone" />
+                </div>
+              </div>
+            </ClipReveal>
+          </div>
         </div>
       </section>
 
-      {/* ── SHOWCASE SECTION: Minimal preview ── */}
-      <section className="device-showcase-section">
-        <div className="device-showcase-header">
-          <span className="section-label-chip">00 // INTERFACE PREVIEW</span>
-          <h2 className="section-title">System Overview</h2>
-          <p className="section-intro">
-            A quiet look at the core flow — from input, through processing, to output.
-          </p>
-        </div>
-
-        <div className="dual-device-grid">
-          <div className="dual-device-macbook">
-            <ProjectPreview project={rawProject} device="laptop" />
+      {/* ── ACT 3: PROBLEM & SOLUTION SPLIT (INK BLACK) ── */}
+      <section className="cs-act cs-act--ink">
+        <div className="cs-shell">
+          <div className="cs-act-head">
+            <span className="cs-section-tag">02 // PROBLEM &amp; RESOLUTION</span>
+            <SplitReveal
+              as="h2"
+              lines={['WHY IT WAS BUILT.']}
+              className="cs-act-heading"
+            />
           </div>
-          <div className="dual-device-iphone">
-            <ProjectPreview project={rawProject} device="phone" />
+
+          <div className="cs-ps-grid">
+            <ClipReveal className="cs-ps-card cs-ps-card--problem">
+              <span className="cs-ps-eyebrow">01 / THE BOTTLENECK</span>
+              <h3 className="cs-ps-title">System Friction &amp; Constraints</h3>
+              <p className="cs-prose">{study.problem}</p>
+            </ClipReveal>
+
+            <ClipReveal delay={0.1} className="cs-ps-card cs-ps-card--solution">
+              <span className="cs-ps-eyebrow cs-ps-eyebrow--accent">02 / THE ARCHITECTURE</span>
+              <h3 className="cs-ps-title">Engineering Solution</h3>
+              <p className="cs-prose">{study.solution}</p>
+            </ClipReveal>
           </div>
         </div>
       </section>
 
-      {/* ── MAIN DEEP DIVE ARTICLE ── */}
-      <main className="case-study-content-container">
-        {/* 01: Executive Overview */}
-        <section className="content-block">
-          <div className="block-meta">
-            <span className="block-num">01</span>
-            <span className="block-chip">EXECUTIVE SUMMARY</span>
-          </div>
-          <h2 className="block-heading">Project Overview</h2>
-          <p className="block-paragraph">{study.overview}</p>
-        </section>
-
-        {/* 02: Problem & Solution Split */}
-        <section className="content-block-grid">
-          <div className="problem-box">
-            <div className="box-header text-amber-400">
-              <span className="box-icon">⚠️</span>
-              <span className="box-tag">THE PROBLEM</span>
-            </div>
-            <h3 className="box-title">System Inefficiencies & Bottlenecks</h3>
-            <p className="box-paragraph">{study.problem}</p>
+      {/* ── ACT 4: ARCHITECTURE, SYSTEM SPECS & CODE (SLATE TEAL) ── */}
+      <section id="cs-architecture" className="cs-act cs-act--teal">
+        <VectorGrid color="rgba(238, 227, 209, 0.14)" breaks={3} xGap={34} interactive />
+        <div className="cs-shell cs-shell--z">
+          <div className="cs-act-head">
+            <span className="cs-section-tag cs-section-tag--amber">03 // SYSTEM ARCHITECTURE</span>
+            <SplitReveal
+              as="h2"
+              lines={['EXECUTION PIPELINE.']}
+              className="cs-act-heading"
+            />
+            <p className="cs-prose cs-prose--narrow">{study.architecture.overview}</p>
           </div>
 
-          <div className="solution-box">
-            <div className="box-header text-emerald-400">
-              <span className="box-icon">💡</span>
-              <span className="box-tag">THE SOLUTION</span>
-            </div>
-            <h3 className="box-title">Engineering Architecture</h3>
-            <p className="box-paragraph">{study.solution}</p>
-          </div>
-        </section>
-
-        {/* 03: Architecture & Pipeline */}
-        <section className="content-block">
-          <div className="block-meta">
-            <span className="block-num">02</span>
-            <span className="block-chip">SYSTEM DESIGN</span>
-          </div>
-          <h2 className="block-heading">Architecture & Execution Flow</h2>
-          <p className="block-paragraph">{study.architecture.overview}</p>
-
-          <div className="architecture-steps-grid">
+          <div className="cs-steps-grid">
             {study.architecture.steps.map((step, idx) => (
-              <div key={idx} className="arch-step-card">
-                <span className="arch-step-num">{step.number}</span>
-                <h4 className="arch-step-title">{step.title}</h4>
-                <p className="arch-step-desc">{step.description}</p>
+              <FadeIn key={idx} delay={idx * 0.06} className="cs-step-card">
+                <span className="cs-step-num">{step.number}</span>
+                <h3 className="cs-step-title">{step.title}</h3>
+                <p className="cs-step-desc">{step.description}</p>
+              </FadeIn>
+            ))}
+          </div>
+
+          {study.systemSpecs && study.systemSpecs.length > 0 ? (
+            <div className="cs-specs-matrix">
+              {study.systemSpecs.map((spec, idx) => (
+                <div key={idx} className="cs-spec-cell">
+                  <span className="cs-spec-label">{spec.label}</span>
+                  <strong className="cs-spec-value">{spec.value}</strong>
+                  <span className="cs-spec-note">{spec.note}</span>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {study.codeSnippet ? (
+            <ClipReveal delay={0.1} className="cs-code-card">
+              <div className="cs-code-head">
+                <span className="cs-code-lang">{study.codeSnippet.language.toUpperCase()}</span>
+                <span className="cs-code-caption">{study.codeSnippet.caption}</span>
               </div>
-            ))}
-          </div>
-        </section>
+              <pre className="cs-code-pre">
+                <code>{study.codeSnippet.code}</code>
+              </pre>
+            </ClipReveal>
+          ) : null}
+        </div>
+      </section>
 
-        {/* 04: Tech Stack Deep Dive */}
-        <section className="content-block">
-          <div className="block-meta">
-            <span className="block-num">03</span>
-            <span className="block-chip">TECHNOLOGY CHOICES</span>
-          </div>
-          <h2 className="block-heading">Tech Stack & Rationale</h2>
-          <p className="block-paragraph">
-            Every layer in the stack was selected to maximize throughput, minimize operational friction, and maintain sub-second latency.
-          </p>
+      {/* ── ACT 5: STACK, CHALLENGES, FEATURES & OUTCOME (INK BLACK) ── */}
+      <section className="cs-act cs-act--ink">
+        <div className="cs-shell">
+          {/* Tech Stack Table */}
+          <div className="cs-block">
+            <span className="cs-section-tag">04 // TECHNOLOGY CHOICES</span>
+            <SplitReveal
+              as="h2"
+              lines={['STACK & RATIONALE.']}
+              className="cs-act-heading"
+            />
 
-          <div className="tech-stack-table">
-            {study.techStack.map((item, i) => (
-              <div key={i} className="tech-stack-row">
-                <div className="tech-name-col">
-                  <span className="tech-name-badge">{item.name}</span>
-                  <span className="tech-role-text">{item.role}</span>
-                </div>
-                <div className="tech-reason-col">
-                  <p className="tech-reason-text">{item.reason}</p>
-                </div>
+            <div className="cs-stack-table">
+              {study.techStack.map((item, i) => (
+                <FadeIn key={i} delay={i * 0.04} className="cs-stack-row">
+                  <div className="cs-stack-left">
+                    <strong className="cs-stack-name">{item.name}</strong>
+                    <span className="cs-stack-role">{item.role}</span>
+                  </div>
+                  <p className="cs-stack-reason">{item.reason}</p>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+
+          {/* Engineering Challenges */}
+          <div className="cs-block">
+            <span className="cs-section-tag">05 // TECHNICAL RIGOR</span>
+            <SplitReveal
+              as="h2"
+              lines={['HARD-WON CHALLENGES.']}
+              className="cs-act-heading"
+            />
+
+            <div className="cs-challenges-grid">
+              {study.engineeringChallenges.map((item, i) => (
+                <ClipReveal key={i} delay={i * 0.08} className="cs-challenge-card">
+                  <span className="cs-challenge-tag">CHALLENGE // 0{i + 1}</span>
+                  <h3 className="cs-challenge-title">{item.challenge}</h3>
+                  <div className="cs-challenge-sol">
+                    <span>ENGINEERING RESOLUTION</span>
+                    <p>{item.solution}</p>
+                  </div>
+                </ClipReveal>
+              ))}
+            </div>
+          </div>
+
+          {/* Key Features + Lessons Learned */}
+          <div className="cs-two-col">
+            <div className="cs-list-panel">
+              <span className="cs-section-tag">06 // CAPABILITIES</span>
+              <h3 className="cs-sub-heading">Key Features</h3>
+              <ul className="cs-ul">
+                {study.keyFeatures.map((feat, i) => (
+                  <li key={i}>
+                    <span className="cs-ul-mark" aria-hidden="true">›</span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {study.lessonsLearned && study.lessonsLearned.length > 0 ? (
+              <div className="cs-list-panel cs-list-panel--alt">
+                <span className="cs-section-tag cs-section-tag--amber">07 // RETROSPECTIVE</span>
+                <h3 className="cs-sub-heading">Lessons &amp; Next Steps</h3>
+                <ul className="cs-ul">
+                  {study.lessonsLearned.map((lesson, i) => (
+                    <li key={i}>
+                      <span className="cs-ul-mark" aria-hidden="true">0{i + 1}</span>
+                      <span>{lesson}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+            ) : null}
           </div>
-        </section>
 
-        {/* 05: Engineering Challenges */}
-        <section className="content-block">
-          <div className="block-meta">
-            <span className="block-num">04</span>
-            <span className="block-chip">TECHNICAL RIGOR</span>
-          </div>
-          <h2 className="block-heading">Hard-Won Engineering Challenges</h2>
+          {/* Measured Outcome Banner */}
+          <ClipReveal className="cs-results-banner">
+            <span className="cs-results-label">MEASURED OUTCOME</span>
+            <p className="cs-results-text">{study.results}</p>
+          </ClipReveal>
+        </div>
+      </section>
 
-          <div className="challenges-grid">
-            {study.engineeringChallenges.map((item, i) => (
-              <div key={i} className="challenge-card">
-                <div className="challenge-header">
-                  <span className="challenge-tag">CHALLENGE // 0{i + 1}</span>
-                  <h4 className="challenge-title">{item.challenge}</h4>
-                </div>
-                <div className="challenge-solution">
-                  <span className="solution-tag">ENGINEERING RESOLUTION</span>
-                  <p className="solution-text">{item.solution}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 06: Key Features & Results */}
-        <section className="content-block">
-          <div className="block-meta">
-            <span className="block-num">05</span>
-            <span className="block-chip">CAPABILITIES & OUTCOMES</span>
-          </div>
-          <h2 className="block-heading">Key Features & Validated Results</h2>
-
-          <ul className="features-list">
-            {study.keyFeatures.map((feat, i) => (
-              <li key={i} className="feature-item">
-                <span className="feature-bullet">›</span>
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="results-banner">
-            <span className="results-label">MEASURED OUTCOME</span>
-            <p className="results-text">{study.results}</p>
-          </div>
-        </section>
-      </main>
-
-      {/* ── FOOTER NAVIGATION ── */}
-      <footer className="case-footer">
-        <div className="case-footer-container">
-          <div className="footer-nav-grid">
-            <Link href={`/projects/${prevProject.slug}`} className="footer-nav-card">
-              <span className="footer-nav-dir"><ArrowLeft size={12} /> PREVIOUS CASE STUDY</span>
-              <span className="footer-nav-title">{prevProject.title}</span>
-              <span className="footer-nav-cat">{prevProject.category}</span>
+      {/* ── FOOTER CASE STUDY NAVIGATION (WARM BONE) ── */}
+      <footer className="cs-footer">
+        <div className="cs-shell">
+          <div className="cs-footer-grid">
+            <Link href={`/projects/${prevProject.slug}`} className="cs-footer-card" data-cursor="PREV">
+              <span className="cs-footer-dir">
+                <ArrowLeft size={12} /> PREVIOUS CASE STUDY
+              </span>
+              <span className="cs-footer-title">{prevProject.title}</span>
+              <span className="cs-footer-cat">{prevProject.category}</span>
             </Link>
 
-            <Link href={`/projects/${nextProject.slug}`} className="footer-nav-card footer-nav-card--right">
-              <span className="footer-nav-dir">NEXT CASE STUDY <ArrowRight size={12} /></span>
-              <span className="footer-nav-title">{nextProject.title}</span>
-              <span className="footer-nav-cat">{nextProject.category}</span>
+            <Link
+              href={`/projects/${nextProject.slug}`}
+              className="cs-footer-card cs-footer-card--right"
+              data-cursor="NEXT"
+            >
+              <span className="cs-footer-dir">
+                NEXT CASE STUDY <ArrowRight size={12} />
+              </span>
+              <span className="cs-footer-title">{nextProject.title}</span>
+              <span className="cs-footer-cat">{nextProject.category}</span>
             </Link>
           </div>
 
-          <div className="footer-bottom-bar">
-            <Link href="/#projects" className="return-home-link">
-              <ArrowLeft size={12} /> RETURN TO MAIN PORTFOLIO
+          <div className="cs-footer-bottom">
+            <Link href="/#projects" className="rect-btn rect-btn--dark">
+              <ArrowLeft size={12} />
+              <span>RETURN TO PORTFOLIO</span>
             </Link>
           </div>
         </div>
       </footer>
 
-      {/* ── STYLES ── */}
       <style>{`
-        .case-study-root {
+        .cs-root {
           min-height: 100vh;
-          background: #09090b;
-          color: #d4cec7;
+          background: var(--black);
+          color: var(--aths-special);
           font-family: var(--font-sans), system-ui, sans-serif;
-          padding-top: 70px;
         }
 
-        /* ── Top Nav ── */
-        .case-study-nav {
+        .cs-shell {
+          width: 100%;
+          max-width: 1520px;
+          margin: 0 auto;
+        }
+
+        .cs-shell--z {
+          position: relative;
+          z-index: 2;
+        }
+
+        /* ── TOP NAV ── */
+        .cs-nav {
           position: fixed;
           top: 0;
           left: 0;
           right: 0;
-          height: 60px;
-          background: rgba(9, 9, 11, 0.88);
+          height: 62px;
+          background: rgba(5, 5, 7, 0.9);
           backdrop-filter: blur(12px);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-          z-index: 100;
+          border-bottom: 1px solid rgba(238, 227, 209, 0.14);
+          z-index: 200;
         }
 
-        .nav-container {
-          max-width: 1400px;
+        .cs-nav-inner {
+          max-width: 1640px;
           margin: 0 auto;
           height: 100%;
-          padding: 0 var(--pad-x);
+          padding: 0 clamp(148px, 16vw, 190px) 0 var(--box-padding);
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 1rem;
         }
 
-        .back-link {
+        .cs-back-link {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: 7px;
           font-family: var(--font-mono), monospace;
-          font-size: 11px;
+          font-size: 10.5px;
           font-weight: 700;
-          color: #d4cec7;
+          letter-spacing: 0.12em;
+          color: var(--aths-special);
           text-decoration: none;
-          letter-spacing: 0.1em;
-          transition: color 150ms ease, transform 150ms ease;
         }
 
-        .back-link:hover {
-          color: #fa5f34;
-          transform: translateX(-3px);
+        .cs-back-link:hover {
+          color: var(--flamingo);
         }
 
-        .nav-center-badge {
-          display: flex;
+        .cs-nav-badge {
+          display: inline-flex;
           align-items: center;
           gap: 8px;
           font-family: var(--font-mono), monospace;
           font-size: 10px;
           font-weight: 600;
           letter-spacing: 0.12em;
-          color: rgba(212, 206, 199, 0.6);
+          color: rgba(238, 227, 209, 0.65);
         }
 
-        .dot-live {
+        .cs-dot-live {
           width: 6px;
           height: 6px;
-          border-radius: 50%;
-          background: #fa5f34;
+          background: var(--flamingo);
           animation: pulse-dot 2s infinite;
         }
 
-        .nav-actions {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-
-        .nav-btn-live {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          font-weight: 800;
-          display: inline-flex;
-          align-items: center;
-          gap: 5px;
-          background: #fa5f34;
-          color: #0a0a0a;
-          padding: 6px 14px;
-          border-radius: 9999px;
-          text-decoration: none;
-          letter-spacing: 0.08em;
-          transition: transform 150ms ease, background 150ms ease;
-        }
-
-        .nav-btn-live:hover {
-          transform: translateY(-1px);
-          background: #ff7049;
-        }
-
-        .nav-btn-code {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          font-weight: 700;
-          display: inline-flex;
-          align-items: center;
-          gap: 5px;
-          color: #d4cec7;
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          padding: 5px 12px;
-          border-radius: 4px;
-          text-decoration: none;
-          letter-spacing: 0.08em;
-          transition: border-color 150ms ease, color 150ms ease;
-        }
-
-        .nav-btn-code:hover {
-          border-color: #d4cec7;
-          color: #fff;
-        }
-
-        /* ── Hero ── */
-        .case-hero-section {
-          padding: clamp(3rem, 6vw, 5rem) var(--pad-x) 2rem;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .case-hero-container {
-          max-width: 1200px;
-          margin: 0 auto;
-        }
-
-        .case-hero-meta-row {
+        .cs-nav-actions {
           display: flex;
           align-items: center;
           gap: 8px;
+        }
+
+        .cs-nav-btn {
           font-family: var(--font-mono), monospace;
-          font-size: 11px;
+          font-size: 9.5px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 7px 14px;
+          clip-path: polygon(0% 5%, 97% 0%, 100% 95%, 3% 100%);
+          transition: transform 200ms ease, background 200ms ease;
+        }
+
+        .cs-nav-btn:hover {
+          transform: translateY(-1px);
+        }
+
+        .cs-nav-btn--live {
+          background: var(--flamingo);
+          color: var(--black);
+        }
+
+        .cs-nav-btn--repo {
+          background: var(--aths-special);
+          color: var(--black);
+        }
+
+        /* ── HERO ACT ── */
+        .cs-hero {
+          position: relative;
+          padding: calc(62px + clamp(2.5rem, 6vh, 4.5rem)) var(--box-padding) clamp(3rem, 6vh, 4.5rem);
+          background: #050507;
+          overflow: hidden;
+          border-bottom: 1px solid rgba(238, 227, 209, 0.14);
+        }
+
+        .cs-hero-inner {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          gap: 1.25rem;
+        }
+
+        .cs-hero-meta {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 10px;
+          font-family: var(--font-mono), monospace;
+          font-size: 10.5px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.14em;
+        }
+
+        .cs-meta-cat {
+          color: var(--flamingo);
+        }
+
+        .cs-meta-sep {
+          color: rgba(238, 227, 209, 0.3);
+        }
+
+        .cs-meta-year {
+          color: rgba(238, 227, 209, 0.7);
+        }
+
+        .cs-meta-status {
+          padding: 3px 10px;
+          background: rgba(248, 163, 81, 0.14);
+          border: 1px solid rgba(248, 163, 81, 0.35);
+          color: var(--tan-hide);
+        }
+
+        .cs-title {
+          margin: 0;
+          font-family: var(--font-display), sans-serif;
+          font-size: clamp(4.2rem, 12vw, 11rem);
+          font-weight: 700;
+          line-height: 0.84;
+          letter-spacing: -0.03em;
+          color: var(--aths-special);
+        }
+
+        .cs-tagline {
+          margin: 0;
+          font-family: var(--font-mono), monospace;
+          font-size: clamp(11px, 1.1vw, 13px);
+          font-weight: 700;
+          letter-spacing: 0.15em;
+          color: var(--tan-hide);
+        }
+
+        .cs-subtitle {
+          margin: 0;
+          font-family: var(--font-serif), serif;
+          font-style: italic;
+          font-size: clamp(1.35rem, 2.3vw, 2rem);
+          line-height: 1.35;
+          color: rgba(238, 227, 209, 0.88);
+          max-width: 48ch;
+        }
+
+        .cs-hero-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 12px 20px;
+          margin-top: 0.5rem;
+        }
+
+        .cs-stats-ribbon {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 12px;
+          margin-top: clamp(1.5rem, 3.5vh, 2.5rem);
+        }
+
+        .cs-stat-cell {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          padding: 1.15rem 1.25rem;
+          background: rgba(238, 227, 209, 0.04);
+          border: 1px solid rgba(238, 227, 209, 0.14);
+          clip-path: polygon(0% 0%, calc(100% - 18px) 0%, 100% 18px, 100% 100%, 0% 100%);
+        }
+
+        .cs-stat-val {
+          font-family: var(--font-display), sans-serif;
+          font-size: clamp(2.1rem, 3.5vw, 3.25rem);
+          font-weight: 700;
+          line-height: 0.92;
+          color: var(--flamingo);
+        }
+
+        .cs-stat-lbl {
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.12em;
-          color: rgba(212, 206, 199, 0.6);
-          margin-bottom: 1rem;
+          color: rgba(238, 227, 209, 0.65);
         }
 
-        .meta-category-tag {
-          color: #fa5f34;
+        /* ── SHARED ACTS ── */
+        .cs-act {
+          position: relative;
+          padding: clamp(4rem, 8.5vh, 7rem) var(--box-padding);
+          overflow: hidden;
         }
 
-        .meta-divider {
-          opacity: 0.3;
+        .cs-act--bone {
+          background: var(--aths-special);
+          color: var(--black);
         }
 
-        .meta-status-pill {
-          background: rgba(255, 255, 255, 0.06);
-          padding: 2px 8px;
-          border-radius: 4px;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          color: #f3eee8;
+        .cs-act--ink {
+          background: var(--black);
+          color: var(--aths-special);
         }
 
-        .case-main-title {
-          font-family: var(--font-display), sans-serif;
-          font-size: clamp(3.5rem, 9vw, 8rem);
-          font-weight: 800;
-          font-stretch: 88%;
-          text-transform: uppercase;
-          line-height: 0.9;
-          letter-spacing: -0.03em;
-          color: #f3eee8;
-          margin: 0 0 1rem 0;
+        .cs-act--teal {
+          background: var(--ming);
+          color: var(--aths-special);
         }
 
-        .case-tagline-text {
+        .cs-section-tag {
+          display: inline-block;
           font-family: var(--font-mono), monospace;
-          font-size: clamp(12px, 1.2vw, 15px);
+          font-size: 10px;
           font-weight: 700;
+          letter-spacing: 0.16em;
           text-transform: uppercase;
-          letter-spacing: 0.12em;
-          color: #fa5f34;
-          margin: 0 0 1.25rem 0;
+          color: var(--flamingo);
+          margin-bottom: 0.75rem;
         }
 
-        .case-subtitle-text {
-          font-family: var(--font-sans), system-ui, sans-serif;
-          font-size: clamp(16px, 1.6vw, 21px);
-          line-height: 1.65;
-          color: rgba(212, 206, 199, 0.85);
-          max-width: 900px;
-          margin: 0 0 2rem 0;
+        .cs-section-tag--dark {
+          color: var(--black);
+          background: rgba(248, 94, 52, 0.22);
+          padding: 3px 8px;
         }
 
-        .case-hero-cta-row {
+        .cs-section-tag--amber {
+          color: var(--tan-hide);
+        }
+
+        .cs-act-head {
           display: flex;
-          align-items: center;
-          gap: 14px;
-          flex-wrap: wrap;
+          flex-direction: column;
+          gap: 0.5rem;
+          margin-bottom: clamp(2rem, 4vh, 3rem);
         }
 
-        .hero-live-button {
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          font-weight: 800;
+        .cs-act-heading {
+          margin: 0;
+          font-family: var(--font-display), sans-serif;
+          font-size: clamp(2.75rem, 6vw, 5.25rem);
+          font-weight: 700;
+          line-height: 0.88;
+          letter-spacing: -0.025em;
           text-transform: uppercase;
-          letter-spacing: 0.1em;
-          display: inline-flex;
+          color: var(--aths-special);
+        }
+
+        .cs-act-heading--dark {
+          color: var(--black);
+        }
+
+        .cs-prose {
+          margin: 0;
+          font-family: var(--font-sans), sans-serif;
+          font-size: clamp(1rem, 1.25vw, 1.15rem);
+          line-height: 1.72;
+          color: rgba(238, 227, 209, 0.84);
+        }
+
+        .cs-prose--dark {
+          color: rgba(2, 2, 2, 0.84);
+          margin-top: 1.25rem;
+        }
+
+        .cs-prose--narrow {
+          max-width: 66ch;
+          margin-top: 0.5rem;
+        }
+
+        /* ── OVERVIEW & PREVIEW ── */
+        .cs-overview-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+          gap: clamp(2rem, 5vw, 4.5rem);
           align-items: center;
-          gap: 6px;
-          background: #fa5f34;
-          color: #0a0a0a;
-          padding: 12px 24px;
-          border-radius: 9999px;
-          text-decoration: none;
-          box-shadow: 0 6px 20px rgba(250, 95, 52, 0.4);
-          transition: transform 180ms ease, box-shadow 180ms ease;
         }
 
-        .hero-live-button:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 8px 24px rgba(250, 95, 52, 0.6);
+        .cs-overview-stage {
+          padding: clamp(1rem, 2vw, 1.75rem);
+          background: #070709;
+          clip-path: polygon(0% 0%, calc(100% - 34px) 0%, 100% 34px, 100% 100%, 24px 100%, 0% calc(100% - 24px));
         }
 
-        .hero-repo-button {
+        .cs-dual-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+          gap: 1.25rem;
+          align-items: center;
+        }
+
+        .cs-dual-laptop {
+          height: clamp(240px, 26vw, 360px);
+        }
+
+        .cs-dual-phone {
+          height: clamp(280px, 30vw, 380px);
+        }
+
+        /* ── PROBLEM & SOLUTION ── */
+        .cs-ps-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.75rem;
+        }
+
+        .cs-ps-card {
+          padding: clamp(1.75rem, 3vw, 2.5rem);
+          background: #0b0b0f;
+          border: 1px solid rgba(238, 227, 209, 0.14);
+          display: flex;
+          flex-direction: column;
+          gap: 0.85rem;
+          clip-path: polygon(0% 0%, calc(100% - 28px) 0%, 100% 28px, 100% 100%, 20px 100%, 0% calc(100% - 20px));
+        }
+
+        .cs-ps-card--problem {
+          border-top: 3px solid var(--tan-hide);
+        }
+
+        .cs-ps-card--solution {
+          border-top: 3px solid var(--flamingo);
+        }
+
+        .cs-ps-eyebrow {
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: var(--tan-hide);
+        }
+
+        .cs-ps-eyebrow--accent {
+          color: var(--flamingo);
+        }
+
+        .cs-ps-title {
+          margin: 0;
+          font-family: var(--font-display), sans-serif;
+          font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+          font-weight: 700;
+          text-transform: uppercase;
+          line-height: 0.96;
+          color: var(--aths-special);
+        }
+
+        /* ── ARCHITECTURE STEPS, SPECS, CODE ── */
+        .cs-steps-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
+
+        .cs-step-card {
+          padding: 1.5rem;
+          background: rgba(8, 24, 31, 0.86);
+          border: 1px solid rgba(238, 227, 209, 0.2);
+          clip-path: polygon(0% 0%, calc(100% - 20px) 0%, 100% 20px, 100% 100%, 0% 100%);
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          height: 100%;
+        }
+
+        .cs-step-num {
+          font-family: var(--font-display), sans-serif;
+          font-size: 2.25rem;
+          font-weight: 700;
+          line-height: 0.9;
+          color: var(--tan-hide);
+        }
+
+        .cs-step-title {
+          margin: 0;
           font-family: var(--font-mono), monospace;
           font-size: 11px;
           font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.1em;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          color: #d4cec7;
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          padding: 11px 22px;
-          border-radius: 9999px;
-          text-decoration: none;
-          transition: border-color 180ms ease, color 180ms ease;
+          letter-spacing: 0.08em;
+          color: var(--aths-special);
         }
 
-        .hero-repo-button:hover {
-          border-color: #fa5f34;
-          color: #fa5f34;
+        .cs-step-desc {
+          margin: 0;
+          font-size: 0.92rem;
+          line-height: 1.58;
+          color: rgba(238, 227, 209, 0.78);
         }
 
-        /* ── Stats Ribbon ── */
-        .stats-ribbon-section {
-          background: #0d0e12;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-          padding: 2rem var(--pad-x);
-        }
-
-        .stats-ribbon-grid {
-          max-width: 1200px;
-          margin: 0 auto;
+        .cs-specs-matrix {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 1.5rem;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 12px;
+          margin-top: 1.5rem;
         }
 
-        .stat-card {
+        .cs-spec-cell {
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+          padding: 1.15rem 1.25rem;
+          background: rgba(2, 2, 2, 0.56);
+          border: 1px solid rgba(238, 227, 209, 0.18);
+        }
+
+        .cs-spec-label {
+          font-family: var(--font-mono), monospace;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: var(--tan-hide);
+        }
+
+        .cs-spec-value {
+          font-family: var(--font-display), sans-serif;
+          font-size: 1.75rem;
+          font-weight: 700;
+          line-height: 1;
+          color: var(--aths-special);
+        }
+
+        .cs-spec-note {
+          font-size: 0.85rem;
+          line-height: 1.4;
+          color: rgba(238, 227, 209, 0.72);
+        }
+
+        .cs-code-card {
+          margin-top: 1.5rem;
+          background: #060709;
+          border: 1px solid rgba(238, 227, 209, 0.2);
+          clip-path: polygon(0% 0%, calc(100% - 26px) 0%, 100% 26px, 100% 100%, 0% 100%);
+          overflow: hidden;
+        }
+
+        .cs-code-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          padding: 12px 18px;
+          background: rgba(238, 227, 209, 0.05);
+          border-bottom: 1px solid rgba(238, 227, 209, 0.12);
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
+        }
+
+        .cs-code-lang {
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: var(--flamingo);
+        }
+
+        .cs-code-caption {
+          color: rgba(238, 227, 209, 0.72);
+        }
+
+        .cs-code-pre {
+          margin: 0;
+          padding: 1.25rem 1.5rem;
+          overflow-x: auto;
+          font-family: var(--font-mono), monospace;
+          font-size: 12px;
+          line-height: 1.65;
+          color: var(--aths-special);
+        }
+
+        /* ── STACK, CHALLENGES, FEATURES, OUTCOMES ── */
+        .cs-block + .cs-block {
+          margin-top: clamp(3.5rem, 7vh, 5.5rem);
+        }
+
+        .cs-stack-table {
+          margin-top: 1.75rem;
+          border-top: 1px solid rgba(238, 227, 209, 0.16);
+        }
+
+        .cs-stack-row {
+          display: grid;
+          grid-template-columns: 280px 1fr;
+          gap: 1.5rem;
+          align-items: center;
+          padding: 1.35rem 0;
+          border-bottom: 1px solid rgba(238, 227, 209, 0.14);
+        }
+
+        .cs-stack-left {
           display: flex;
           flex-direction: column;
           gap: 4px;
         }
 
-        .stat-number {
-          font-family: var(--font-display), sans-serif;
-          font-size: clamp(2rem, 3.5vw, 3.25rem);
-          font-weight: 900;
-          color: #f3eee8;
-          line-height: 1;
-        }
-
-        .stat-title {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          text-transform: uppercase;
-          letter-spacing: 0.12em;
-          color: rgba(212, 206, 199, 0.55);
-        }
-
-        /* ── Device Showcase ── */
-        .device-showcase-section {
-          padding: clamp(3rem, 6vw, 5rem) var(--pad-x);
-          max-width: 1400px;
-          margin: 0 auto;
-        }
-
-        .device-showcase-header {
-          text-align: center;
-          margin-bottom: 3rem;
-        }
-
-        .section-label-chip {
-          display: inline-block;
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          font-weight: 700;
-          color: #fa5f34;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          margin-bottom: 8px;
-        }
-
-        .section-title {
-          font-family: var(--font-display), sans-serif;
-          font-size: clamp(2rem, 4vw, 3.5rem);
-          font-weight: 700;
-          font-stretch: 92%;
-          text-transform: uppercase;
-          color: #f3eee8;
-          margin: 0 0 10px 0;
-          letter-spacing: -0.02em;
-        }
-
-        .section-intro {
+        .cs-stack-name {
           font-family: var(--font-mono), monospace;
           font-size: 12px;
-          color: rgba(212, 206, 199, 0.6);
-          max-width: 600px;
-          margin: 0 auto;
+          font-weight: 700;
+          color: var(--aths-special);
         }
 
-        .dual-device-grid {
-          width: 100%;
-          max-width: 1200px;
-          margin: 0 auto;
-          display: grid;
-          grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
-          gap: clamp(1.5rem, 3vw, 2.5rem);
-          align-items: stretch;
-        }
-
-        .dual-device-macbook {
-          min-width: 0;
-          height: clamp(320px, 38vw, 500px);
-          display: flex;
-          flex-direction: column;
-        }
-
-        .dual-device-iphone {
-          min-width: 0;
-          height: clamp(320px, 38vw, 500px);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-        }
-
-        /* ── Content Container ── */
-        .case-study-content-container {
-          max-width: 1000px;
-          margin: 0 auto;
-          padding: 0 var(--pad-x) 5rem;
-          display: flex;
-          flex-direction: column;
-          gap: clamp(3rem, 5vw, 4.5rem);
-        }
-
-        .content-block {
-          display: flex;
-          flex-direction: column;
-          gap: 1rem;
-        }
-
-        .block-meta {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-
-        .block-num {
-          font-family: var(--font-display), sans-serif;
-          font-size: 1.5rem;
-          color: #fa5f34;
-          line-height: 1;
-        }
-
-        .block-chip {
+        .cs-stack-role {
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.15em;
+          font-size: 9.5px;
           text-transform: uppercase;
-          color: rgba(212, 206, 199, 0.5);
+          letter-spacing: 0.08em;
+          color: var(--flamingo);
         }
 
-        .block-heading {
-          font-family: var(--font-display), sans-serif;
-          font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-          font-weight: 700;
-          font-stretch: 92%;
-          text-transform: uppercase;
-          color: #f3eee8;
+        .cs-stack-reason {
           margin: 0;
-          letter-spacing: -0.02em;
+          font-size: 0.96rem;
+          line-height: 1.6;
+          color: rgba(238, 227, 209, 0.78);
         }
 
-        .block-paragraph {
-          font-size: 16px;
-          line-height: 1.8;
-          color: rgba(212, 206, 199, 0.8);
-          margin: 0;
-        }
-
-        /* Problem & Solution Grid */
-        .content-block-grid {
+        .cs-challenges-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 1.5rem;
+          margin-top: 1.75rem;
         }
 
-        .problem-box,
-        .solution-box {
+        .cs-challenge-card {
           padding: 1.75rem;
-          border-radius: 8px;
-          background: rgba(18, 19, 23, 0.7);
-          border: 1px solid rgba(255, 255, 255, 0.06);
+          background: #0b0b0f;
+          border: 1px solid rgba(238, 227, 209, 0.14);
+          clip-path: polygon(0% 0%, calc(100% - 24px) 0%, 100% 24px, 100% 100%, 0% 100%);
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: 0.85rem;
         }
 
-        .problem-box {
-          border-top: 2px solid #fbbf24;
-        }
-
-        .solution-box {
-          border-top: 2px solid #34d399;
-        }
-
-        .box-header {
-          display: flex;
-          align-items: center;
-          gap: 8px;
+        .cs-challenge-tag {
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.12em;
-        }
-
-        .box-title {
-          font-size: 18px;
+          font-size: 9.5px;
           font-weight: 700;
-          color: #f3eee8;
-          margin: 0;
+          letter-spacing: 0.14em;
+          color: var(--flamingo);
         }
 
-        .box-paragraph {
-          font-size: 14px;
-          line-height: 1.7;
-          color: rgba(212, 206, 199, 0.75);
+        .cs-challenge-title {
           margin: 0;
+          font-family: var(--font-display), sans-serif;
+          font-size: 1.75rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          line-height: 0.98;
+          color: var(--aths-special);
         }
 
-        /* Architecture Steps */
-        .architecture-steps-grid {
+        .cs-challenge-sol {
+          margin-top: auto;
+          padding: 1rem;
+          background: rgba(238, 227, 209, 0.04);
+          border-left: 2px solid var(--tan-hide);
+        }
+
+        .cs-challenge-sol span {
+          display: block;
+          font-family: var(--font-mono), monospace;
+          font-size: 8.5px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: var(--tan-hide);
+          margin-bottom: 5px;
+        }
+
+        .cs-challenge-sol p {
+          margin: 0;
+          font-size: 0.92rem;
+          line-height: 1.6;
+          color: rgba(238, 227, 209, 0.82);
+        }
+
+        .cs-two-col {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-          gap: 1.25rem;
-          margin-top: 1rem;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.5rem;
+          margin-top: clamp(3.5rem, 7vh, 5.5rem);
         }
 
-        .arch-step-card {
-          padding: 1.5rem;
-          background: #111216;
-          border: 1px solid rgba(255, 255, 255, 0.06);
-          border-radius: 6px;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
+        .cs-list-panel {
+          padding: 1.75rem;
+          background: #0b0b0f;
+          border: 1px solid rgba(238, 227, 209, 0.14);
         }
 
-        .arch-step-num {
+        .cs-sub-heading {
+          margin: 0 0 1.25rem;
           font-family: var(--font-display), sans-serif;
           font-size: 2rem;
-          color: #fa5f34;
-          line-height: 1;
-        }
-
-        .arch-step-title {
-          font-family: var(--font-mono), monospace;
-          font-size: 12px;
-          font-weight: 800;
+          font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.08em;
-          color: #f3eee8;
+          line-height: 0.95;
+          color: var(--aths-special);
+        }
+
+        .cs-ul {
+          list-style: none;
           margin: 0;
-        }
-
-        .arch-step-desc {
-          font-size: 13px;
-          line-height: 1.6;
-          color: rgba(212, 206, 199, 0.65);
-          margin: 0;
-        }
-
-        /* Tech Stack Table */
-        .tech-stack-table {
-          display: flex;
-          flex-direction: column;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 6px;
-          overflow: hidden;
-          background: #101115;
-          margin-top: 1rem;
-        }
-
-        .tech-stack-row {
-          display: grid;
-          grid-template-columns: 260px 1fr;
-          padding: 1.25rem 1.5rem;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-          gap: 1.5rem;
-          align-items: center;
-        }
-
-        .tech-stack-row:last-child {
-          border-bottom: none;
-        }
-
-        .tech-name-col {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-        }
-
-        .tech-name-badge {
-          font-family: var(--font-mono), monospace;
-          font-size: 12px;
-          font-weight: 800;
-          color: #f3eee8;
-        }
-
-        .tech-role-text {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          color: #fa5f34;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-        }
-
-        .tech-reason-text {
-          font-size: 13.5px;
-          line-height: 1.6;
-          color: rgba(212, 206, 199, 0.75);
-          margin: 0;
-        }
-
-        /* Challenges Grid */
-        .challenges-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 1.25rem;
-          margin-top: 1rem;
-        }
-
-        .challenge-card {
-          padding: 1.5rem;
-          background: #111216;
-          border: 1px solid rgba(255, 255, 255, 0.07);
-          border-radius: 6px;
+          padding: 0;
           display: flex;
           flex-direction: column;
           gap: 12px;
         }
 
-        .challenge-tag {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          font-weight: 700;
-          color: #fa5f34;
-          letter-spacing: 0.12em;
-          display: block;
-          margin-bottom: 4px;
-        }
-
-        .challenge-title {
-          font-size: 16px;
-          font-weight: 700;
-          color: #f3eee8;
-          margin: 0;
-        }
-
-        .challenge-solution {
-          padding: 1rem;
-          background: rgba(255, 255, 255, 0.03);
-          border-left: 2px solid #34d399;
-          border-radius: 2px;
-        }
-
-        .solution-tag {
-          font-family: var(--font-mono), monospace;
-          font-size: 9px;
-          font-weight: 800;
-          color: #34d399;
-          letter-spacing: 0.1em;
-          display: block;
-          margin-bottom: 4px;
-        }
-
-        .solution-text {
-          font-size: 13.5px;
-          line-height: 1.65;
-          color: rgba(212, 206, 199, 0.8);
-          margin: 0;
-        }
-
-        /* Features List */
-        .features-list {
-          list-style: none;
-          padding: 0;
-          margin: 0.5rem 0 1rem;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .feature-item {
+        .cs-ul li {
           display: flex;
           align-items: flex-start;
           gap: 10px;
-          font-size: 14.5px;
-          line-height: 1.6;
-          color: rgba(212, 206, 199, 0.85);
+          font-size: 0.94rem;
+          line-height: 1.58;
+          color: rgba(238, 227, 209, 0.84);
         }
 
-        .feature-bullet {
-          color: #fa5f34;
-          font-weight: 900;
-          font-size: 16px;
-        }
-
-        .results-banner {
-          margin-top: 1.5rem;
-          padding: 1.5rem;
-          background: rgba(250, 95, 52, 0.06);
-          border: 1px solid rgba(250, 95, 52, 0.25);
-          border-radius: 6px;
-        }
-
-        .results-label {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.15em;
-          color: #fa5f34;
-          display: block;
-          margin-bottom: 6px;
-        }
-
-        .results-text {
-          font-size: 15px;
-          line-height: 1.7;
-          color: #f3eee8;
-          margin: 0;
-          font-weight: 500;
-        }
-
-        /* ── Footer ── */
-        .case-footer {
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
-          background: #0b0c10;
-          padding: 4rem var(--pad-x) 3rem;
-        }
-
-        .case-footer-container {
-          max-width: 1200px;
-          margin: 0 auto;
-        }
-
-        .footer-nav-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 1.5rem;
-          margin-bottom: 3rem;
-        }
-
-        .footer-nav-card {
-          padding: 2rem;
-          background: #111216;
-          border: 1px solid rgba(255, 255, 255, 0.06);
-          border-radius: 6px;
-          text-decoration: none;
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-          transition: border-color 200ms ease, transform 200ms ease;
-        }
-
-        .footer-nav-card:hover {
-          border-color: #fa5f34;
-          transform: translateY(-2px);
-        }
-
-        .footer-nav-card--right {
-          text-align: right;
-        }
-
-        .footer-nav-dir {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          font-weight: 700;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          color: #fa5f34;
-          letter-spacing: 0.12em;
-        }
-
-        .footer-nav-title {
-          font-family: var(--font-display), sans-serif;
-          font-size: 1.75rem;
-          font-weight: 700;
-          font-stretch: 92%;
-          color: #f3eee8;
-          text-transform: uppercase;
-          line-height: 1.1;
-        }
-
-        .footer-nav-cat {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          color: rgba(212, 206, 199, 0.45);
-          text-transform: uppercase;
-        }
-
-        .footer-bottom-bar {
-          text-align: center;
-          padding-top: 1.5rem;
-          border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .return-home-link {
+        .cs-ul-mark {
           font-family: var(--font-mono), monospace;
           font-size: 11px;
           font-weight: 700;
+          color: var(--flamingo);
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+
+        .cs-results-banner {
+          margin-top: 2rem;
+          padding: clamp(1.5rem, 3vw, 2.25rem);
+          background: var(--flamingo);
+          color: var(--black);
+          clip-path: polygon(0% 0%, calc(100% - 28px) 0%, 100% 28px, 100% 100%, 20px 100%, 0% calc(100% - 20px));
+        }
+
+        .cs-results-label {
+          display: block;
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          margin-bottom: 6px;
+        }
+
+        .cs-results-text {
+          margin: 0;
+          font-family: var(--font-sans), sans-serif;
+          font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+          font-weight: 600;
+          line-height: 1.5;
+        }
+
+        /* ── FOOTER ── */
+        .cs-footer {
+          padding: clamp(3.5rem, 7vh, 5.5rem) var(--box-padding);
+          background: var(--aths-special);
+          color: var(--black);
+        }
+
+        .cs-footer-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.5rem;
+          margin-bottom: 2.5rem;
+        }
+
+        .cs-footer-card {
+          padding: 2rem;
+          background: #08080a;
+          color: var(--aths-special);
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          clip-path: polygon(0% 0%, calc(100% - 26px) 0%, 100% 26px, 100% 100%, 0% 100%);
+          transition: transform 240ms var(--easing-monument), background-color 220ms ease;
+        }
+
+        .cs-footer-card:hover {
+          transform: translateY(-4px);
+          background: #141419;
+        }
+
+        .cs-footer-card--right {
+          text-align: right;
+          align-items: flex-end;
+        }
+
+        .cs-footer-dir {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          letter-spacing: 0.12em;
-          color: #d4cec7;
-          text-decoration: none;
-          transition: color 150ms ease;
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: var(--flamingo);
         }
 
-        .return-home-link:hover {
-          color: #fa5f34;
+        .cs-footer-title {
+          font-family: var(--font-display), sans-serif;
+          font-size: clamp(2rem, 3.5vw, 3rem);
+          font-weight: 700;
+          text-transform: uppercase;
+          line-height: 0.92;
         }
 
-        /* ── Responsive ── */
-        @media (max-width: 900px) {
-          .dual-device-grid {
+        .cs-footer-cat {
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: rgba(238, 227, 209, 0.56);
+        }
+
+        .cs-footer-bottom {
+          display: flex;
+          justify-content: center;
+        }
+
+        @media (max-width: 1024px) {
+          .cs-overview-grid,
+          .cs-ps-grid,
+          .cs-challenges-grid,
+          .cs-two-col {
             grid-template-columns: 1fr;
-            gap: 2rem;
           }
 
-          .dual-device-macbook {
-            height: clamp(240px, 55vw, 380px);
+          .cs-steps-grid,
+          .cs-specs-matrix,
+          .cs-stats-ribbon {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @media (max-width: 760px) {
+          .cs-nav-badge,
+          .cs-nav-actions {
+            display: none;
           }
 
-          .dual-device-iphone {
-            height: 400px;
-          }
-
-          .content-block-grid {
+          .cs-dual-grid {
             grid-template-columns: 1fr;
           }
 
-          .tech-stack-row {
+          .cs-stack-row {
             grid-template-columns: 1fr;
             gap: 0.5rem;
           }
 
-          .footer-nav-grid {
+          .cs-footer-grid {
             grid-template-columns: 1fr;
           }
 
-          .footer-nav-card--right {
+          .cs-footer-card--right {
             text-align: left;
+            align-items: flex-start;
           }
+        }
 
-          .nav-center-badge {
-            display: none;
+        @media (max-width: 540px) {
+          .cs-steps-grid,
+          .cs-specs-matrix,
+          .cs-stats-ribbon {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>

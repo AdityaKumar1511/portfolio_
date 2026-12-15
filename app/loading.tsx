@@ -8,11 +8,12 @@ export default function Loading() {
         alignItems: 'center',
         justifyContent: 'center',
         gap: '12px',
+        background: 'var(--black)',
         fontFamily: 'var(--font-mono), monospace',
         fontSize: '12px',
         letterSpacing: '0.18em',
         textTransform: 'uppercase',
-        color: '#a1a1aa',
+        color: 'var(--aths-special)',
       }}
     >
       <span
@@ -20,8 +21,7 @@ export default function Loading() {
         style={{
           width: '8px',
           height: '8px',
-          borderRadius: '999px',
-          background: '#fa5f34',
+          background: 'var(--flamingo)',
         }}
       />
       Loading

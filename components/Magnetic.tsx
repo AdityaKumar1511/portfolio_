@@ -23,7 +23,11 @@ export default function Magnetic() {
 
     const scan = () => {
       els = Array.from(document.querySelectorAll<HTMLElement>('a, button, [role="button"]'))
-        .filter((el) => el.getAttribute('data-magnetic-ignore') === null)
+        .filter((el) => {
+          if (el.getAttribute('data-magnetic-ignore') !== null) return false
+          const rect = el.getBoundingClientRect()
+          return rect.width > 0 && rect.width <= 320 && rect.height <= 120
+        })
       for (const el of offsets.keys()) {
         if (!els.includes(el)) offsets.delete(el)
       }

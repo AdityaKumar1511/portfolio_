@@ -1,186 +1,359 @@
 'use client'
+
 import meta from '@/data/meta.json'
 import contactData from '@/data/contact.json'
 import socialsData from '@/data/socials.json'
-import FadeIn from './FadeIn'
+import { SplitReveal, ClipReveal } from './SplitReveal'
 import { ArrowUpRight } from './ArrowIcon'
+import VectorGrid from './VectorGrid'
 
 export default function Contact() {
   const { email } = meta
 
   return (
     <section id="contact" className="contact-section">
-      <div className="contact-label-container">
-        <FadeIn>
-        <span className="contact-label-text">{contactData.label}</span>
-        </FadeIn>
+      <VectorGrid color="rgba(2, 2, 2, 0.08)" breaks={3} xGap={28} interactive />
+
+      <div className="contact-shell">
+        <div className="contact-top">
+          <span className="contact-label-text">06 // {contactData.label}</span>
+          <span className="contact-location">{meta.location}</span>
+        </div>
+
+        <div className="contact-main">
+          <div className="contact-left">
+            <SplitReveal
+              as="h2"
+              lines={[contactData.heading1, contactData.heading2]}
+              className="contact-heading"
+              stagger={0.08}
+            />
+            <p className="contact-serif-sub">
+              Available for internships, research collaborations, and ambitious{' '}
+              <em>product builds</em>.
+            </p>
+          </div>
+
+          <ClipReveal delay={0.1} className="contact-card">
+            <div className="contact-card-head">
+              <span className="contact-card-tag">DIRECT CHANNEL</span>
+              <span className="contact-card-dot" aria-hidden="true" />
+            </div>
+
+            <p className="contact-card-note">
+              Looking for full-stack engineering or applied-ML work where reliability,
+              latency, and interface craft matter.
+            </p>
+
+            <a
+              href={`mailto:${email}`}
+              className="rect-btn contact-email-btn"
+              data-cursor="MAIL"
+            >
+              <span>{email}</span>
+              <ArrowUpRight size={13} />
+            </a>
+
+            <p className="contact-response-time">{contactData.responseTime}</p>
+          </ClipReveal>
+        </div>
+
+        <footer className="contact-footer">
+          <div className="contact-footer-left">
+            <span className="contact-footer-copy">
+              © {new Date().getFullYear()} {meta.name}
+            </span>
+            <span className="contact-footer-edu">
+              {meta.college} · {meta.year}
+            </span>
+          </div>
+
+          <nav className="contact-socials" aria-label="Social links">
+            {socialsData.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-social-cell underline-sweep"
+                aria-label={s.label}
+                data-cursor="OPEN"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="contact-social-svg" aria-hidden="true">
+                  <path d={s.svgPath} />
+                </svg>
+                <span>{s.label}</span>
+              </a>
+            ))}
+          </nav>
+        </footer>
       </div>
-
-      <FadeIn delay={0.1}>
-      <h2 className="contact-heading">
-        {contactData.heading1}<br></br>
-        {contactData.heading2}
-      </h2>
-      </FadeIn>
-
-      <FadeIn delay={0.2}>
-      <a href={`mailto:${email}`} className="contact-email-link">
-        {email} <ArrowUpRight size={14} />
-      </a>
-      <p className="contact-response-time">{contactData.responseTime}</p>
-      </FadeIn>
-
-      <FadeIn delay={0.3}>
-      <div className="contact-socials">
-        {socialsData.map(s => (
-          <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="contact-social-cell" aria-label={s.label}>
-            <svg viewBox="0 0 24 24" fill="currentColor" className="contact-social-svg">
-              <path d={s.svgPath} />
-            </svg>
-          </a>
-        ))}
-      </div>
-      </FadeIn>
 
       <style>{`
         .contact-section {
-          max-height: 100vh;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          padding: clamp(5rem, 12vw, 10rem) var(--pad-x);
-          border-top: 1px solid var(--border);
-          max-width: 1400px;
-          margin: 0 auto;
-          width: 100%;
-          text-align: center;
-          box-sizing: border-box;
           position: relative;
+          height: 100vh;
+          height: 100svh;
+          max-height: 100vh;
+          max-height: 100svh;
+          display: flex;
+          padding: clamp(1.25rem, 3.5vh, 2.5rem) var(--box-padding);
+          background: var(--aths-special);
+          color: var(--black);
+          width: 100%;
+          box-sizing: border-box;
           overflow: hidden;
         }
 
-        .contact-label-container {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          margin-top: 1rem;
-          margin-bottom: 2rem;
+        .contact-shell {
           position: relative;
-          z-index: 1;
+          z-index: 2;
+          width: 100%;
+          max-width: 1640px;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: clamp(1.25rem, 3vh, 2.5rem);
+          min-height: 0;
+        }
+
+        .contact-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          padding-bottom: 14px;
+          padding-right: 132px;
+          border-bottom: 1px solid var(--rule-dark);
+          font-family: var(--font-mono), monospace;
+          font-size: 10px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.14em;
+          flex-shrink: 0;
         }
 
         .contact-label-text {
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          text-transform: uppercase;
-          letter-spacing: 0.12em;
-          color: #fa5f34;
-          font-weight: 500;
+          color: var(--flamingo);
+        }
+
+        .contact-location {
+          color: rgba(2, 2, 2, 0.62);
+        }
+
+        .contact-main {
+          flex: 1;
+          display: grid;
+          grid-template-columns: minmax(0, 1.15fr) minmax(300px, 440px);
+          align-items: center;
+          gap: clamp(2rem, 5vw, 5.5rem);
+          min-height: 0;
+        }
+
+        .contact-left {
+          display: flex;
+          flex-direction: column;
+          gap: clamp(0.85rem, 2vh, 1.5rem);
+          min-width: 0;
         }
 
         .contact-heading {
           font-family: var(--font-display), sans-serif;
-          font-size: clamp(2.5rem, 7vw, 5rem);
+          font-size: clamp(3.4rem, min(10vw, 18vh), 9.25rem);
           font-weight: 700;
-          font-stretch: 90%;
-          letter-spacing: -0.04em;
-          line-height: 0.92;
-          color: var(--text);
-          margin-top: 0.5rem;
-          margin-bottom: 1.5rem;
-          position: relative;
-          z-index: 1;
+          text-transform: uppercase;
+          letter-spacing: -0.03em;
+          line-height: 0.85;
+          color: var(--black);
+          margin: 0;
         }
 
-        .contact-email-link {
-          font-family: var(--font-mono), monospace;
-          font-size: clamp(0.85rem, 1.8vw, 1.1rem);
-          color: #fa5f34;
-          text-decoration: none;
-          display: inline-flex;
+        .contact-serif-sub {
+          margin: 0;
+          font-family: var(--font-sans), sans-serif;
+          font-size: clamp(1rem, 1.45vw, 1.35rem);
+          color: rgba(2, 2, 2, 0.78);
+          max-width: 42ch;
+        }
+
+        .contact-serif-sub em {
+          font-family: var(--font-serif), serif;
+          font-style: italic;
+          font-size: 1.24em;
+          color: var(--black);
+          text-decoration: underline;
+          text-decoration-color: var(--flamingo);
+          text-underline-offset: 4px;
+        }
+
+        /* ── NON-RECTANGULAR CONTACT CARD ── */
+        .contact-card {
+          display: flex;
+          flex-direction: column;
+          gap: 1.15rem;
+          padding: clamp(1.4rem, 2.5vw, 2.2rem);
+          background: #08080a;
+          color: var(--aths-special);
+          clip-path: polygon(0% 0%, calc(100% - 34px) 0%, 100% 34px, 100% 100%, 24px 100%, 0% calc(100% - 24px));
+        }
+
+        .contact-card-head {
+          display: flex;
           align-items: center;
-          gap: 6px;
-          margin-bottom: 0.5rem;
-          position: relative;
-          z-index: 1;
-          transition: opacity 200ms;
+          justify-content: space-between;
+          padding-bottom: 10px;
+          border-bottom: 1px solid rgba(238, 227, 209, 0.14);
         }
 
-        .contact-email-link:hover {
-          opacity: 0.7;
+        .contact-card-tag {
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          color: var(--tan-hide);
+        }
+
+        .contact-card-dot {
+          width: 7px;
+          height: 7px;
+          background: var(--flamingo);
+          animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        .contact-card-note {
+          margin: 0;
+          font-family: var(--font-sans), sans-serif;
+          font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+          line-height: 1.6;
+          color: rgba(238, 227, 209, 0.8);
+        }
+
+        .contact-email-btn {
+          height: 48px;
+          padding: 0 22px;
+          font-size: 11px;
+          width: fit-content;
+          max-width: 100%;
         }
 
         .contact-response-time {
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
+          font-size: 9.5px;
           text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: #d4cec7;
-          margin: 0 0 2.5rem 0;
-          position: relative;
-          z-index: 1;
+          letter-spacing: 0.12em;
+          color: rgba(238, 227, 209, 0.62);
+          margin: 0;
+        }
+
+        .contact-footer {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem 1.5rem;
+          padding-top: 16px;
+          border-top: 1px solid var(--rule-dark);
+          flex-shrink: 0;
+        }
+
+        .contact-footer-left {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.5rem 1.5rem;
+          font-family: var(--font-mono), monospace;
+          font-size: 10px;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: rgba(2, 2, 2, 0.68);
         }
 
         .contact-socials {
           display: flex;
-          justify-content: center;
-          gap: 0;
-          position: relative;
-          z-index: 1;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 1rem 1.75rem;
         }
 
         .contact-social-cell {
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          justify-content: center;
-          width: 72px;
-          height: 72px;
-          color: #d4cec7;
+          gap: 7px;
+          color: var(--black);
           text-decoration: none;
-          transition: color 200ms ease, background 200ms ease;
+          font-family: var(--font-mono), monospace;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          transition: color 200ms ease;
         }
 
         .contact-social-cell:hover {
-          color: #d4cec7;
-          background: #111111;
+          color: var(--flamingo);
         }
 
         .contact-social-svg {
-          width: 36px;
-          height: 36px;
+          width: 17px;
+          height: 17px;
+        }
+
+        @media (max-width: 960px) {
+          .contact-top {
+            padding-right: 120px;
+          }
+
+          .contact-main {
+            grid-template-columns: 1fr;
+            align-content: center;
+            gap: clamp(1.25rem, 3vh, 2rem);
+          }
+
+          .contact-heading {
+            font-size: clamp(2.85rem, min(12vw, 12vh), 5.5rem);
+          }
         }
 
         @media (max-width: 640px) {
           .contact-section {
-            max-height: none;
-            min-height: auto;
-            padding: clamp(4rem, 15vw, 5rem) var(--pad-x);
+            padding: 1rem var(--pad-x);
+          }
+
+          .contact-top {
+            padding-right: 110px;
+            padding-bottom: 10px;
           }
 
           .contact-heading {
-            font-size: clamp(2rem, 10vw, 2.5rem);
-          }
-        }
-
-        @media (max-width: 480px) {
-          .contact-social-cell {
-            width: 56px;
-            height: 56px;
+            font-size: clamp(2.5rem, min(13vw, 10vh), 3.75rem);
           }
 
-          .contact-social-svg {
-            width: 28px;
-            height: 28px;
+          .contact-serif-sub {
+            font-size: 0.92rem;
           }
 
-          .contact-section {
-            padding: 3rem var(--pad-x);
+          .contact-card {
+            padding: 1.15rem;
+            gap: 0.85rem;
           }
 
-          .contact-email-link {
-            font-size: clamp(0.75rem, 3.5vw, 0.85rem);
-            word-break: break-all;
+          .contact-card-note {
+            display: none;
+          }
+
+          .contact-email-btn {
+            width: 100%;
+            font-size: 10px;
+            height: 42px;
+          }
+
+          .contact-footer {
+            padding-top: 12px;
+          }
+
+          .contact-social-cell span {
+            display: none;
           }
         }
       `}</style>
