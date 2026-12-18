@@ -28,7 +28,7 @@ export default function VectorGrid({
   xGap = 28,
   breakScale = 10,
   className = '',
-  interactive = true,
+  interactive = false,
 }: VectorGridProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 

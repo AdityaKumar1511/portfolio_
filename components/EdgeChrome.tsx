@@ -7,7 +7,6 @@ import gsap from 'gsap'
 import { useLenis } from 'lenis/react'
 import meta from '@/data/meta.json'
 import socialsData from '@/data/socials.json'
-import VectorGrid from './VectorGrid'
 import { ArrowUpRight } from './ArrowIcon'
 
 const NAV_ITEMS = [
@@ -168,8 +167,6 @@ export default function EdgeChrome() {
       >
         <div ref={panelRef} className="edge-menu__panel">
           <div className="edge-menu__left">
-            <VectorGrid color="rgba(2, 2, 2, 0.08)" breaks={3} xGap={34} interactive />
-
             <div className="edge-menu__header">
               <span className="edge-menu__kicker">DIRECTORY // {meta.name.toUpperCase()}</span>
               <span className="edge-menu__kicker">{meta.college.toUpperCase()} · {meta.year.toUpperCase()}</span>
@@ -223,7 +220,6 @@ export default function EdgeChrome() {
           </div>
 
           <aside className="edge-menu__right">
-            <VectorGrid color="rgba(248, 94, 52, 0.28)" breaks={4} xGap={26} interactive={false} />
             <div className="edge-menu__right-inner">
               <span className="edge-menu__right-tag">SYSTEM DOSSIER</span>
               <p className="edge-menu__right-quote">

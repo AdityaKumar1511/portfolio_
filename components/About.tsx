@@ -8,7 +8,7 @@ import meta from '@/data/meta.json'
 import aboutData from '@/data/about.json'
 import { SplitReveal, ClipReveal } from './SplitReveal'
 import { ArrowUpRight } from './ArrowIcon'
-import VectorGrid from './VectorGrid'
+import CursorDots from './CursorDots'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -45,7 +45,7 @@ export default function About() {
 
   return (
     <section id="about" ref={sectionRef} className="about-section">
-      <VectorGrid color="rgba(118, 0, 0, 0.08)" breaks={3} xGap={34} interactive />
+      <CursorDots color="rgba(118, 0, 0, 0.55)" radius={160} gap={26} />
 
       <div className="about-shell">
         <div className="about-top">

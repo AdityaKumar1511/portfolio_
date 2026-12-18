@@ -6,7 +6,7 @@ import githubDefaults from '@/data/githubDefaults.json'
 import theme from '@/data/theme.json'
 import FadeIn from './FadeIn'
 import { SplitReveal } from './SplitReveal'
-import VectorGrid from './VectorGrid'
+import CursorDots from './CursorDots'
 import { ArrowUpRight, ArrowRight } from './ArrowIcon'
 import { GithubData } from '@/lib/githubTypes'
 import useCountUp from '@/hooks/useCountUp'
@@ -243,7 +243,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
 
   return (
     <section id="github" ref={sectionRef} className="github-redesign-section">
-      <VectorGrid color="rgba(238, 227, 209, 0.14)" breaks={3} xGap={32} interactive />
+      <CursorDots color="rgba(238, 227, 209, 0.85)" radius={160} gap={26} />
       <div className="github-shell">
       {/* Upper header segment */}
       <FadeIn>

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import VectorGrid from './VectorGrid'
 
 const SESSION_KEY = 'ak-monument-preloader-v1'
 
@@ -103,9 +102,7 @@ export default function Preloader() {
 
   return (
     <div ref={rootRef} className="monument-preloader" aria-hidden="true">
-      <div ref={bgRef} className="monument-preloader__bg">
-        <VectorGrid color="rgba(118, 0, 0, 0.45)" breaks={4} xGap={24} interactive={false} />
-      </div>
+      <div ref={bgRef} className="monument-preloader__bg" />
 
       <div ref={contentRef} className="monument-preloader__content">
         <span className="monument-preloader__meta">LOADING</span>

@@ -9,7 +9,7 @@ import meta from '@/data/meta.json'
 import githubDefaults from '@/data/githubDefaults.json'
 import { ArrowUpRight } from './ArrowIcon'
 import { useSolvedCounts } from '@/lib/cpStats'
-import VectorGrid from './VectorGrid'
+import CursorDots from './CursorDots'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -104,7 +104,7 @@ export default function Hero({ githubContributions }: HeroProps) {
 
   return (
     <section id="hero" className="hero-section" ref={containerRef}>
-      <VectorGrid color="rgba(248, 94, 52, 0.24)" breaks={3} xGap={28} interactive />
+      <CursorDots color="rgba(248, 94, 52, 0.9)" radius={170} gap={24} />
       <div className="hero-glow" aria-hidden="true" />
 
       <div className="hero-frame" ref={frameRef}>
@@ -113,19 +113,20 @@ export default function Hero({ githubContributions }: HeroProps) {
             <span className="hero-rail-dot" aria-hidden="true" />
             <span>{meta.name} / Portfolio</span>
           </div>
-          <span>{meta.college} · {meta.year}</span>
+          {meta.openToWork ? (
+            <span className="hero-rail-status">
+              <span className="hero-status-mark" aria-hidden="true" />
+              <span>{meta.statusText.toUpperCase()}</span>
+            </span>
+          ) : (
+            <span className="hero-rail-status">{meta.role}</span>
+          )}
         </div>
 
         <div className="hero-main">
           <div className="hero-title-col">
             <div className="hero-role-row hero-copy-reveal">
               <span className="hero-role-tag">00 // FULL-STACK &amp; APPLIED ML</span>
-              {meta.openToWork && (
-                <span className="hero-kicker">
-                  <span className="hero-status-mark" aria-hidden="true" />
-                  <span>{meta.statusText.toUpperCase()}</span>
-                </span>
-              )}
             </div>
 
             <h1 className="hero-name" aria-label={meta.name}>
@@ -183,7 +184,7 @@ export default function Hero({ githubContributions }: HeroProps) {
             href={`https://leetcode.com/u/${meta.leetcodeUsername}/`}
             target="_blank"
             rel="noreferrer"
-            className="hero-stat-link underline-sweep"
+            className="hero-stat-link"
             data-cursor="OPEN"
           >
             <span className="hero-stat-label">LeetCode</span>
@@ -196,7 +197,7 @@ export default function Hero({ githubContributions }: HeroProps) {
             href={`https://codeforces.com/profile/${meta.codeforcesUsername}`}
             target="_blank"
             rel="noreferrer"
-            className="hero-stat-link underline-sweep"
+            className="hero-stat-link"
             data-cursor="OPEN"
           >
             <span className="hero-stat-label">Codeforces</span>
@@ -209,7 +210,7 @@ export default function Hero({ githubContributions }: HeroProps) {
             href={meta.github}
             target="_blank"
             rel="noreferrer"
-            className="hero-stat-link underline-sweep"
+            className="hero-stat-link"
             data-cursor="OPEN"
           >
             <span className="hero-stat-label">GitHub</span>
@@ -292,13 +293,23 @@ export default function Hero({ githubContributions }: HeroProps) {
           flex-shrink: 0;
         }
 
+        .hero-rail-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--aths-special);
+          font-weight: 700;
+          letter-spacing: 0.12em;
+        }
+
         .hero-main {
           flex: 1;
           display: grid;
           grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-          align-items: center;
+          align-items: end;
           gap: clamp(1.5rem, 4vw, 4.5rem);
-          padding-block: clamp(0.75rem, 2vh, 1.5rem);
+          padding-top: clamp(0.75rem, 2vh, 1.5rem);
+          padding-bottom: 0;
           min-height: 0;
         }
 
@@ -308,6 +319,8 @@ export default function Hero({ githubContributions }: HeroProps) {
           gap: clamp(0.65rem, 1.4vh, 1.15rem);
           min-width: 0;
           z-index: 3;
+          align-self: center;
+          padding-bottom: clamp(0.75rem, 2vh, 1.5rem);
         }
 
         .hero-role-row {
@@ -393,13 +406,13 @@ export default function Hero({ githubContributions }: HeroProps) {
         /* ── PORTRAIT CUTOUT STAGE ── */
         .hero-portrait-col {
           position: relative;
+          align-self: stretch;
           height: 100%;
-          max-height: min(72vh, 660px);
           min-height: 0;
           display: flex;
           align-items: flex-end;
           justify-content: center;
-          overflow: hidden;
+          overflow: visible;
         }
 
         .hero-portrait-halo {
@@ -428,7 +441,7 @@ export default function Hero({ githubContributions }: HeroProps) {
         }
 
         .hero-portrait-img {
-          height: 100%;
+          height: min(74vh, 700px);
           width: auto;
           max-width: 100%;
           object-fit: contain;
@@ -436,6 +449,7 @@ export default function Hero({ githubContributions }: HeroProps) {
           filter: contrast(1.04) saturate(1.02) drop-shadow(0 20px 38px rgba(0, 0, 0, 0.65));
           user-select: none;
           pointer-events: none;
+          display: block;
         }
 
         .hero-portrait-fade {
@@ -443,8 +457,8 @@ export default function Hero({ githubContributions }: HeroProps) {
           left: 0;
           right: 0;
           bottom: 0;
-          height: 18%;
-          background: linear-gradient(to top, #050507 0%, rgba(5, 5, 7, 0.65) 48%, transparent 100%);
+          height: 14%;
+          background: linear-gradient(to top, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.2) 45%, transparent 100%);
           pointer-events: none;
           z-index: 3;
         }
@@ -493,6 +507,14 @@ export default function Hero({ githubContributions }: HeroProps) {
         .hero-stat-link:hover .hero-stat-label,
         .hero-stat-link:hover .hero-stat-value {
           color: var(--flamingo);
+        }
+
+        .hero-stat-value svg {
+          transition: transform 220ms ease, color 200ms ease;
+        }
+
+        .hero-stat-link:hover .hero-stat-value svg {
+          transform: translate(3px, -3px);
         }
 
         @media (max-width: 980px) {

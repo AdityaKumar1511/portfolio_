@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 import { caseStudies } from '@/data/caseStudiesData'
 import projectsData from '@/data/projects.json'
 import ProjectPreview from '@/components/ProjectPreview'
-import VectorGrid from '@/components/VectorGrid'
+import CursorDots from '@/components/CursorDots'
 import { SplitReveal, ClipReveal } from '@/components/SplitReveal'
 import FadeIn from '@/components/FadeIn'
 import { ArrowUpRight, ArrowRight, ArrowLeft } from '@/components/ArrowIcon'
@@ -114,7 +114,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
       {/* ── ACT 1: HERO (INK BLACK) ── */}
       <header className="cs-hero">
-        <VectorGrid color="rgba(248, 94, 52, 0.22)" breaks={3} xGap={28} interactive />
+        <CursorDots color="rgba(248, 94, 52, 0.9)" radius={170} gap={24} />
         <div className="cs-shell cs-hero-inner">
           <div className="cs-hero-meta">
             <span className="cs-meta-cat">{study.category}</span>
@@ -235,7 +235,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
       {/* ── ACT 4: ARCHITECTURE, SYSTEM SPECS & CODE (SLATE TEAL) ── */}
       <section id="cs-architecture" className="cs-act cs-act--teal">
-        <VectorGrid color="rgba(238, 227, 209, 0.14)" breaks={3} xGap={34} interactive />
         <div className="cs-shell cs-shell--z">
           <div className="cs-act-head">
             <span className="cs-section-tag cs-section-tag--amber">03 // SYSTEM ARCHITECTURE</span>
