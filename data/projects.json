@@ -1,5 +1,95 @@
 [
   {
+    "slug": "dispatchr",
+    "name": "Dispatchr",
+    "status": "shipped",
+    "statusLabel": "Open Source",
+    "category": "Open Source · API",
+    "description": "Free, self-hostable transactional email platform. Send email through a simple REST API and track delivery in a dashboard, on plain SMTP or Amazon SES.",
+    "shortDescription": "Open-source, self-hostable email API with a REST endpoint, Postgres queue and dashboard.",
+    "year": "2026",
+    "tech": [
+      "TypeScript",
+      "Hono",
+      "Next.js",
+      "PostgreSQL",
+      "Drizzle",
+      "pg-boss",
+      "SMTP",
+      "SES"
+    ],
+    "impact": "Runs the full Resend-style email workflow on your own server with no per-email pricing",
+    "impactStats": [
+      {
+        "value": "1",
+        "label": "Request to send"
+      },
+      {
+        "value": "0",
+        "label": "Per-email pricing"
+      },
+      {
+        "value": "100%",
+        "label": "Self-hostable"
+      }
+    ],
+    "liveUrl": "",
+    "repoUrl": "https://github.com/AdityaKumar1511/dispatcher",
+    "thumbnail": null,
+    "featured": true,
+    "heroDescription": "Open-source, self-hostable email API",
+    "heroTech": [
+      "TypeScript",
+      "Hono",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "slug": "dwell",
+    "name": "Dwell",
+    "status": "shipped",
+    "statusLabel": "Shipped",
+    "category": "Web · Analytics",
+    "description": "Document-tracking app. Share a PDF through a trackable link and see who opened it, which pages they read and how long they spent on each, live on a dashboard.",
+    "shortDescription": "Trackable PDF links with per-page reading analytics and a live dashboard.",
+    "year": "2026",
+    "tech": [
+      "Next.js",
+      "React",
+      "Tailwind",
+      "Supabase",
+      "PostgreSQL",
+      "RLS",
+      "Realtime",
+      "Vercel"
+    ],
+    "impact": "Live per-page reading analytics behind workspace-isolated, RLS-protected document links",
+    "impactStats": [
+      {
+        "value": "0",
+        "label": "Recipient logins"
+      },
+      {
+        "value": "Per-Page",
+        "label": "Reading time"
+      },
+      {
+        "value": "Live",
+        "label": "Dashboard feed"
+      }
+    ],
+    "liveUrl": "",
+    "repoUrl": "https://github.com/AdityaKumar1511/Dwell",
+    "thumbnail": null,
+    "featured": true,
+    "heroDescription": "Know exactly how people read your documents",
+    "heroTech": [
+      "Next.js",
+      "Supabase",
+      "Realtime"
+    ]
+  },
+  {
     "slug": "arbitrage",
     "name": "Arbitrage",
     "status": "live",
@@ -8,19 +98,38 @@
     "description": "Real-time crypto price intelligence that scans 50+ assets across exchanges, detects price anomalies, and fires automated email alerts — all with sub-second latency.",
     "shortDescription": "Live crypto tracker with automated email alerts and real-time asset scanning.",
     "year": "2025",
-    "tech": ["Next.js", "Supabase", "Firecrawl", "Resend", "Vercel"],
+    "tech": [
+      "Next.js",
+      "Supabase",
+      "Firecrawl",
+      "Resend",
+      "Vercel"
+    ],
     "impact": "Tracks 50+ assets in real-time with sub-second latency across serverless edge functions",
     "impactStats": [
-      { "value": "50+", "label": "Assets tracked" },
-      { "value": "<1s", "label": "Alert latency" },
-      { "value": "24/7", "label": "Uptime" }
+      {
+        "value": "50+",
+        "label": "Assets tracked"
+      },
+      {
+        "value": "<1s",
+        "label": "Alert latency"
+      },
+      {
+        "value": "24/7",
+        "label": "Uptime"
+      }
     ],
     "liveUrl": "https://arbitrage-henna.vercel.app",
     "repoUrl": "https://github.com/AdityaKumar1511/arbitrage",
     "thumbnail": null,
     "featured": true,
     "heroDescription": "Live crypto tracker with automated email alerts",
-    "heroTech": ["Next.js", "Supabase", "Resend"]
+    "heroTech": [
+      "Next.js",
+      "Supabase",
+      "Resend"
+    ]
   },
   {
     "slug": "nexusforce",
@@ -31,57 +140,30 @@
     "description": "Trustless decentralized escrow where disputes are resolved by an on-chain DAO tribunal — Chainlink VRF arbitration, multi-sig fund release, and IPFS-anchored evidence.",
     "shortDescription": "Decentralized escrow with DAO-governed dispute resolution and Chainlink VRF arbitration.",
     "year": "2024",
-    "tech": ["Wagmi", "Chainlink VRF", "IPFS", "Firebase", "Solidity"],
+    "tech": [
+      "Wagmi",
+      "Chainlink VRF",
+      "IPFS",
+      "Firebase",
+      "Solidity"
+    ],
     "impact": "Fully trustless multi-sig escrow with verifiable on-chain randomness for dispute arbitration",
     "impactStats": [
-      { "value": "0", "label": "Central authority" },
-      { "value": "VRF", "label": "Chainlink randomness" },
-      { "value": "IPFS", "label": "Evidence storage" }
+      {
+        "value": "0",
+        "label": "Central authority"
+      },
+      {
+        "value": "VRF",
+        "label": "Chainlink randomness"
+      },
+      {
+        "value": "IPFS",
+        "label": "Evidence storage"
+      }
     ],
     "liveUrl": "https://nexusforce.vercel.app",
     "repoUrl": "https://github.com/AdityaKumar1511/nexusforce",
-    "thumbnail": null,
-    "featured": false
-  },
-  {
-    "slug": "skylens",
-    "name": "SkyLens",
-    "status": "shipped",
-    "statusLabel": "ML Pipeline",
-    "category": "Machine Learning · Geospatial",
-    "description": "Satellite intelligence platform that ingests Sentinel-5P TROPOMI data to detect AQI anomalies across Indian geography, served via a FastAPI inference layer.",
-    "shortDescription": "Satellite AQI and pollution detection using Sentinel-5P TROPOMI data and XGBoost.",
-    "year": "2025",
-    "tech": ["Next.js", "FastAPI", "XGBoost", "Leaflet.js", "MongoDB", "Docker"],
-    "impact": "Team CodeBlooded. Detects AQI anomalies across 10k+ sq km regions with 94% model accuracy",
-    "impactStats": [
-      { "value": "94%", "label": "Model accuracy" },
-      { "value": "FastAPI", "label": "ML Inference" },
-      { "value": "10k+", "label": "sq km coverage" }
-    ],
-    "liveUrl": "",
-    "repoUrl": "https://github.com/AdityaKumar1511/skylens",
-    "thumbnail": null,
-    "featured": true
-  },
-  {
-    "slug": "cipherkit",
-    "name": "CipherKit",
-    "status": "wip",
-    "statusLabel": "In Progress",
-    "category": "Systems · Developer Tools",
-    "description": "Production-grade C++17 static cipher library — Caesar, Vigenère, XOR, Base64, ROT13 — distributed via CMake FetchContent with zero dependencies and CI on every merge.",
-    "shortDescription": "C++17 static cipher library — zero deps, CMake FetchContent, CI across all major platforms.",
-    "year": "2026",
-    "tech": ["C++17", "CMake", "GoogleTest", "GitHub Actions", "Doxygen"],
-    "impact": "Zero-dependency cipher suite with green CI across Ubuntu, macOS, and Windows on every commit",
-    "impactStats": [
-      { "value": "0", "label": "Dependencies" },
-      { "value": "3x", "label": "Platform CI" },
-      { "value": "100%", "label": "Test coverage" }
-    ],
-    "liveUrl": "",
-    "repoUrl": "https://github.com/AdityaKumar1511/cipherkit",
     "thumbnail": null,
     "featured": false
   }

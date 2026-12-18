@@ -267,16 +267,6 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
                 <span className="meta-offline-tag">SAVED SNAPSHOT</span>
               </div>
             )}
-            <a
-              href={`https://github.com/${USERNAME}`}
-              target="_blank"
-              rel="noreferrer"
-              className="rect-btn rect-btn--cream"
-              data-cursor="GITHUB"
-            >
-              <span>@{USERNAME.toUpperCase()}</span>
-              <ArrowUpRight size={12} />
-            </a>
           </div>
         </div>
       </FadeIn>
@@ -287,6 +277,22 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
         lines={[githubDefaults.sectionHeading.toUpperCase()]}
         className="main-heading"
       />
+
+      {/* Profile link below the headline */}
+      <FadeIn>
+        <div className="profile-link-row">
+          <a
+            href={`https://github.com/${USERNAME}`}
+            target="_blank"
+            rel="noreferrer"
+            className="rect-btn rect-btn--cream"
+            data-cursor="GITHUB"
+          >
+            <span>@{USERNAME.toUpperCase()}</span>
+            <ArrowUpRight size={12} />
+          </a>
+        </div>
+      </FadeIn>
 
       {/* Content grid containing stats on left and heatmap on right */}
       <div className="github-content-grid">
@@ -544,6 +550,12 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           color: var(--aths-special);
           line-height: 0.88;
           margin: 0 0 3.5rem 0;
+        }
+
+        .profile-link-row {
+          display: flex;
+          justify-content: flex-end;
+          margin: -1.5rem 0 2rem;
         }
 
         .github-content-grid {

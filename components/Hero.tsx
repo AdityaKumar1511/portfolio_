@@ -125,10 +125,6 @@ export default function Hero({ githubContributions }: HeroProps) {
 
         <div className="hero-main">
           <div className="hero-title-col">
-            <div className="hero-role-row hero-copy-reveal">
-              <span className="hero-role-tag">00 // FULL-STACK &amp; APPLIED ML</span>
-            </div>
-
             <h1 className="hero-name" aria-label={meta.name}>
               <span className="hero-name-mask">
                 <span className="hero-name-inner">ADITYA</span>
@@ -400,6 +396,7 @@ export default function Hero({ githubContributions }: HeroProps) {
           align-items: center;
           flex-wrap: wrap;
           gap: 8px 18px;
+          margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
           padding-top: clamp(0.5rem, 1.5vh, 1rem);
         }
 

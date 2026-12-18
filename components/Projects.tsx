@@ -20,6 +20,34 @@ type Project = {
 
 const projects: Project[] = [
   {
+    slug: 'dispatchr',
+    title: 'Dispatchr',
+    category: 'Open Source & API',
+    year: '2026',
+    description:
+      'A free, self-hostable transactional email platform. Send email through a simple REST API and track delivery in a dashboard, on plain SMTP or Amazon SES.',
+    tags: ['TypeScript', 'Hono', 'Next.js', 'PostgreSQL', 'pg-boss'],
+    url: '',
+    github: 'https://github.com/AdityaKumar1511/dispatcher',
+    caseStudyUrl: '/projects/dispatchr',
+    desktopImg: '/projects/dispatchr-desktop.png',
+    mobileImg: '/projects/dispatchr-mobile.png',
+  },
+  {
+    slug: 'dwell',
+    title: 'Dwell',
+    category: 'Web & Analytics',
+    year: '2026',
+    description:
+      'A document-tracking app. Share a PDF through a trackable link and see who opened it, which pages they read and how long they spent on each, live on a dashboard.',
+    tags: ['Next.js', 'React', 'Tailwind', 'Supabase', 'Realtime'],
+    url: '',
+    github: 'https://github.com/AdityaKumar1511/Dwell',
+    caseStudyUrl: '/projects/dwell',
+    desktopImg: '/projects/dwell-desktop.png',
+    mobileImg: '/projects/dwell-mobile.png',
+  },
+  {
     slug: 'arbitrage',
     title: 'Arbitrage',
     category: 'Concept & Web',
@@ -47,48 +75,6 @@ const projects: Project[] = [
     desktopImg: '/projects/nexusforce-desktop.png',
     mobileImg: '/projects/nexusforce-mobile.png',
   },
-  {
-    slug: 'skylens',
-    title: 'SkyLens',
-    category: 'ML & Geospatial',
-    year: '2025',
-    description:
-      'Satellite intelligence that ingests Sentinel-5P data to detect AQI anomalies across Indian geography, served through a FastAPI inference layer.',
-    tags: ['FastAPI', 'XGBoost', 'Leaflet.js'],
-    url: '',
-    github: 'https://github.com/AdityaKumar1511/skylens',
-    caseStudyUrl: '/projects/skylens',
-    desktopImg: '/projects/skylens-desktop.png',
-    mobileImg: '/projects/skylens-mobile.png',
-  },
-  {
-    slug: 'cipherkit',
-    title: 'CipherKit',
-    category: 'Systems & Dev Tools',
-    year: '2026',
-    description:
-      'A production-grade C++17 static cipher library with zero dependencies, shipped via CMake FetchContent and tested across every major platform.',
-    tags: ['C++17', 'CMake', 'CI'],
-    url: '',
-    github: 'https://github.com/AdityaKumar1511/cipherkit',
-    caseStudyUrl: '/projects/cipherkit',
-    desktopImg: '/projects/cipherkit-desktop.png',
-    mobileImg: '/projects/cipherkit-mobile.png',
-  },
-  {
-    slug: 'portfolio',
-    title: 'Portfolio',
-    category: 'Concept & Web',
-    year: '2026',
-    description:
-      'This portfolio itself — a hand-built, motion-led showcase designed to frame shipped work with the same care as the systems behind it.',
-    tags: ['Next.js', 'GSAP', 'Design'],
-    url: '',
-    github: 'https://github.com/AdityaKumar1511/portfolio_',
-    caseStudyUrl: '',
-    desktopImg: '/projects/portfolio-desktop.png',
-    mobileImg: '/projects/portfolio-mobile.png',
-  },
 ]
 
 const total = String(projects.length).padStart(2, '0')
@@ -111,6 +97,258 @@ function ArrowIcon() {
     <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="ps-arrow">
       <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" strokeWidth="1.2" />
     </svg>
+  )
+}
+
+type PreviewConfig = {
+  brand: string
+  nav: string[]
+  navCta: string
+  badge: string
+  headline: [string, string]
+  accentLine: 0 | 1
+  sub: string
+  primaryCta: string
+  secondaryCta: string
+  bg: string
+  glow: string
+  accent: string
+  accentInk: string
+  metrics: { value: string; label: string }[]
+}
+
+const previews: Record<string, PreviewConfig> = {
+  dispatchr: {
+    brand: 'Dispatchr',
+    nav: ['Docs', 'API', 'Pricing', 'Changelog'],
+    navCta: 'Get started',
+    badge: 'OPEN SOURCE · SELF-HOSTED',
+    headline: ['Email API you can', 'run yourself'],
+    accentLine: 1,
+    sub: 'Send transactional email with one POST request. Postgres queue, retries, logs and a dashboard.',
+    primaryCta: 'Start sending',
+    secondaryCta: 'View GitHub',
+    bg: '#08080a',
+    glow: 'rgba(248, 94, 52, 0.34)',
+    accent: '#ff5a2e',
+    accentInk: '#0b0b0e',
+    metrics: [
+      { value: '0', label: 'Per-email pricing' },
+      { value: 'SMTP + SES', label: 'Delivery providers' },
+      { value: '1 DB', label: 'Data and queue' },
+      { value: 'MIT', label: 'Open source' },
+    ],
+  },
+  dwell: {
+    brand: 'Dwell',
+    nav: ['Documents', 'Links', 'Analytics', 'Pricing'],
+    navCta: 'Open app',
+    badge: 'PDF READING ANALYTICS',
+    headline: ['Know who reads', 'your documents'],
+    accentLine: 1,
+    sub: 'Share a PDF with a trackable link. See opens, pages reached and time spent on each page, live.',
+    primaryCta: 'Create a link',
+    secondaryCta: 'See live demo',
+    bg: '#070a09',
+    glow: 'rgba(110, 231, 183, 0.24)',
+    accent: '#6ee7b7',
+    accentInk: '#052e22',
+    metrics: [
+      { value: '0', label: 'Recipient logins' },
+      { value: 'Per-page', label: 'Reading time' },
+      { value: 'Live', label: 'Dashboard feed' },
+      { value: 'RLS', label: 'Data isolation' },
+    ],
+  },
+  arbitrage: {
+    brand: 'Arbitrage',
+    nav: ['Markets', 'Alerts', 'Pricing', 'Docs'],
+    navCta: 'Open app',
+    badge: 'REAL-TIME PRICE MONITOR',
+    headline: ['Catch spreads', 'before they close'],
+    accentLine: 1,
+    sub: 'Scans 50+ digital assets across exchanges and sends alerts in under a second.',
+    primaryCta: 'View live spreads',
+    secondaryCta: 'View GitHub',
+    bg: '#0a0908',
+    glow: 'rgba(251, 191, 36, 0.24)',
+    accent: '#fbbf24',
+    accentInk: '#1c1403',
+    metrics: [
+      { value: '50+', label: 'Assets monitored' },
+      { value: '<1s', label: 'Alert latency' },
+      { value: '24/7', label: 'Continuous uptime' },
+      { value: '0', label: 'Cost to start' },
+    ],
+  },
+  nexusforce: {
+    brand: 'NexusForce',
+    nav: ['Escrow', 'Tribunal', 'Docs', 'Launch app'],
+    navCta: 'Launch app',
+    badge: 'TRUSTLESS ESCROW PROTOCOL',
+    headline: ['Escrow that settles', 'by consensus'],
+    accentLine: 1,
+    sub: 'Funds stay in a smart contract. Disputes go to a random on-chain jury with IPFS evidence.',
+    primaryCta: 'Launch app',
+    secondaryCta: 'Read docs',
+    bg: '#09080f',
+    glow: 'rgba(167, 139, 250, 0.3)',
+    accent: '#a78bfa',
+    accentInk: '#140b2e',
+    metrics: [
+      { value: '0', label: 'Central authority' },
+      { value: 'VRF', label: 'Juror selection' },
+      { value: 'IPFS', label: 'Evidence storage' },
+      { value: '100%', label: 'On-chain verdict' },
+    ],
+  },
+}
+
+function PreviewPanel({ slug }: { slug: string }) {
+  if (slug === 'dispatchr') {
+    return (
+      <div className="ps-pv-block">
+        <div className="ps-pv-code-bar">
+          <i /><i /><i />
+          <span>POST /emails</span>
+        </div>
+        <div className="ps-pv-code-line">
+          <em>Authorization</em>: Bearer {'••••••••••••'}
+        </div>
+        <div className="ps-pv-code-line">
+          {'{ "to": "user@acme.com", "subject": "Welcome" }'}
+        </div>
+        <div className="ps-pv-code-ok">200 OK · queued · id em_1042</div>
+      </div>
+    )
+  }
+  if (slug === 'dwell') {
+    return (
+      <div className="ps-pv-block">
+        <div className="ps-pv-row-head">
+          <span>Proposal.pdf</span>
+          <span className="ps-pv-pill">LIVE</span>
+        </div>
+        <div className="ps-pv-doc-row">
+          <span className="ps-pv-doc-name">Recruiter · 4 of 6 pages</span>
+          <span className="ps-pv-doc-time">2m 14s</span>
+          <span className="ps-pv-bar"><i style={{ width: '72%' }} /></span>
+        </div>
+        <div className="ps-pv-doc-row">
+          <span className="ps-pv-doc-name">CTO · page 3 opened</span>
+          <span className="ps-pv-doc-time">48s</span>
+          <span className="ps-pv-bar"><i style={{ width: '41%' }} /></span>
+        </div>
+        <div className="ps-pv-doc-row">
+          <span className="ps-pv-doc-name">Founder · link opened</span>
+          <span className="ps-pv-doc-time">12s</span>
+          <span className="ps-pv-bar"><i style={{ width: '18%' }} /></span>
+        </div>
+      </div>
+    )
+  }
+  if (slug === 'arbitrage') {
+    return (
+      <div className="ps-pv-block">
+        <div className="ps-pv-row-head">
+          <span>Live spreads</span>
+          <span className="ps-pv-pill">SCANNING</span>
+        </div>
+        <div className="ps-pv-tick">
+          <span>BTC/USDT</span><span>Binance → Kraken</span><span className="ps-pv-up">+0.14%</span>
+        </div>
+        <div className="ps-pv-tick">
+          <span>ETH/USDT</span><span>OKX → Bybit</span><span className="ps-pv-up">+0.09%</span>
+        </div>
+        <div className="ps-pv-tick">
+          <span>SOL/USDT</span><span>Coinbase → Bitget</span><span className="ps-pv-up">+0.21%</span>
+        </div>
+      </div>
+    )
+  }
+  if (slug === 'nexusforce') {
+    return (
+      <div className="ps-pv-block">
+        <div className="ps-pv-row-head">
+          <span>Deal #1042 · 2.4 ETH locked</span>
+          <span className="ps-pv-pill">VOTING</span>
+        </div>
+        <div className="ps-pv-jurors">
+          <i /><i /><i /><i /><i />
+          <span>3 / 5 votes in</span>
+        </div>
+        <div className="ps-pv-code-line">Evidence pinned to IPFS · Qm7x…9fA2</div>
+      </div>
+    )
+  }
+  return null
+}
+
+function SitePreview({ project, device }: { project: Project; device: 'desktop' | 'mobile' }) {
+  const cfg = previews[project.slug]
+  if (!cfg) return <div className="ps-screen-black" aria-hidden="true" />
+
+  const style = {
+    '--pv-bg': cfg.bg,
+    '--pv-glow': cfg.glow,
+    '--pv-accent': cfg.accent,
+    '--pv-accent-ink': cfg.accentInk,
+  } as React.CSSProperties
+
+  return (
+    <div className={`ps-site ps-site--${device}`} style={style} aria-hidden="true">
+      <span className="ps-site-glow" />
+      {device === 'mobile' ? (
+        <div className="ps-site-status">
+          <span>9:41</span>
+          <span>5G ▮▮▮</span>
+        </div>
+      ) : null}
+
+      <div className="ps-site-nav">
+        <span className="ps-site-brand">
+          <i className="ps-site-mark" />
+          {cfg.brand}
+        </span>
+        {device === 'desktop' ? (
+          <span className="ps-site-links">
+            {cfg.nav.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </span>
+        ) : null}
+        {device === 'desktop' ? (
+          <span className="ps-site-navcta">{cfg.navCta}</span>
+        ) : (
+          <span className="ps-site-burger"><i /><i /><i /></span>
+        )}
+      </div>
+
+      <div className="ps-site-hero">
+        <span className="ps-site-badge">{cfg.badge}</span>
+        <h3 className="ps-site-title">
+          <span>{cfg.headline[0]}</span>
+          <span className={cfg.accentLine === 1 ? 'ps-site-accent' : undefined}>{cfg.headline[1]}</span>
+        </h3>
+        <p className="ps-site-sub">{cfg.sub}</p>
+        <div className="ps-site-actions">
+          <span className="ps-site-btn ps-site-btn--primary">{cfg.primaryCta}</span>
+          <span className="ps-site-btn">{cfg.secondaryCta}</span>
+        </div>
+      </div>
+
+      <div className="ps-site-panel">
+        <PreviewPanel slug={project.slug} />
+        <div className="ps-pv-metrics">
+          {cfg.metrics.map((m) => (
+            <div key={m.label} className="ps-pv-metric">
+              <strong>{m.value}</strong>
+              <span>{m.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -158,17 +396,7 @@ function Mockups({ project, index }: { project: Project; index: number }) {
               <span className="ps-url-pill">{displayUrl(project.url, project.slug)}</span>
             </div>
             <div className="ps-screen-area">
-              {/* Black placeholder until real previews are pasted in /public/projects/ */}
-              <div className="ps-screen-black" aria-hidden="true" />
-              {/*
-              <Image
-                src={project.desktopImg}
-                alt={`${project.title} desktop preview`}
-                fill
-                className="ps-screen-img"
-                sizes="(max-width: 768px) 100vw, 62vw"
-              />
-              */}
+              <SitePreview project={project} device="desktop" />
             </div>
           </div>
           <div className="ps-laptop-base" aria-hidden="true">
@@ -181,16 +409,7 @@ function Mockups({ project, index }: { project: Project; index: number }) {
           <div className="ps-phone-frame">
             <span className="ps-island" aria-hidden="true" />
             <div className="ps-phone-screen">
-              <div className="ps-screen-black" aria-hidden="true" />
-              {/*
-              <Image
-                src={project.mobileImg}
-                alt={`${project.title} mobile preview`}
-                fill
-                className="ps-screen-img"
-                sizes="(max-width: 768px) 60vw, 18vw"
-              />
-              */}
+              <SitePreview project={project} device="mobile" />
             </div>
             <span className="ps-home-indicator" aria-hidden="true" />
           </div>
@@ -705,6 +924,460 @@ export default function Projects() {
           margin: 8px auto 2px;
         }
 
+
+        /* ── MINI SITE PREVIEW (INSIDE SCREENS) ── */
+        .ps-site {
+          position: absolute;
+          inset: 0;
+          container-type: inline-size;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          background: var(--pv-bg);
+          color: #f5f3ef;
+          font-family: var(--font-sans), sans-serif;
+          text-align: left;
+          user-select: none;
+          pointer-events: none;
+        }
+        .ps-site-glow {
+          position: absolute;
+          inset: -30% -10% auto -10%;
+          height: 95%;
+          background: radial-gradient(ellipse at 50% 0%, var(--pv-glow) 0%, transparent 62%);
+          pointer-events: none;
+        }
+        .ps-site-status,
+        .ps-site-nav,
+        .ps-site-hero,
+        .ps-site-panel {
+          position: relative;
+          z-index: 1;
+        }
+        .ps-site-nav {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 2cqw;
+        }
+        .ps-site-brand {
+          display: inline-flex;
+          align-items: center;
+          gap: 1cqw;
+          font-weight: 700;
+          letter-spacing: -0.01em;
+          color: #ffffff;
+          white-space: nowrap;
+        }
+        .ps-site-mark {
+          display: inline-block;
+          width: 2.4cqw;
+          height: 2.4cqw;
+          border-radius: 0.6cqw;
+          background: var(--pv-accent);
+        }
+        .ps-site-links {
+          display: inline-flex;
+          align-items: center;
+          gap: 2.6cqw;
+          color: rgba(255, 255, 255, 0.62);
+          white-space: nowrap;
+        }
+        .ps-site-navcta {
+          padding: 0.9cqw 2cqw;
+          border-radius: 99cqw;
+          background: #f5f3ef;
+          color: #0b0b0e;
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .ps-site-burger {
+          display: inline-flex;
+          flex-direction: column;
+          gap: 0.8cqw;
+        }
+        .ps-site-burger i {
+          display: block;
+          width: 4.4cqw;
+          height: 0.5cqw;
+          border-radius: 99cqw;
+          background: rgba(255, 255, 255, 0.85);
+        }
+        .ps-site-badge {
+          display: inline-flex;
+          align-items: center;
+          align-self: flex-start;
+          border: 1px solid color-mix(in srgb, var(--pv-accent) 45%, transparent);
+          border-radius: 99cqw;
+          color: var(--pv-accent);
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          font-family: var(--font-mono), monospace;
+          font-weight: 600;
+          white-space: nowrap;
+          background: color-mix(in srgb, var(--pv-accent) 10%, transparent);
+        }
+        .ps-site-title {
+          margin: 0;
+          display: flex;
+          flex-direction: column;
+          font-weight: 700;
+          letter-spacing: -0.035em;
+          line-height: 1.02;
+          color: #ffffff;
+        }
+        .ps-site-accent {
+          color: var(--pv-accent);
+        }
+        .ps-site-sub {
+          margin: 0;
+          color: rgba(255, 255, 255, 0.64);
+        }
+        .ps-site-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+        }
+        .ps-site-btn {
+          border-radius: 99cqw;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          color: #f5f3ef;
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .ps-site-btn--primary {
+          background: var(--pv-accent);
+          border-color: var(--pv-accent);
+          color: var(--pv-accent-ink);
+        }
+        .ps-site-panel {
+          background: rgba(12, 12, 15, 0.82);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-bottom: 0;
+          backdrop-filter: blur(4px);
+        }
+
+        /* Panel content */
+        .ps-pv-block {
+          display: flex;
+          flex-direction: column;
+        }
+        .ps-pv-row-head,
+        .ps-pv-tick {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1.4cqw;
+        }
+        .ps-pv-row-head {
+          padding-bottom: 1.2cqw;
+          margin-bottom: 1.2cqw;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          color: rgba(255, 255, 255, 0.9);
+          font-weight: 600;
+        }
+        .ps-pv-pill {
+          padding: 0.4cqw 1.2cqw;
+          border-radius: 99cqw;
+          border: 1px solid color-mix(in srgb, var(--pv-accent) 50%, transparent);
+          color: var(--pv-accent);
+          font-family: var(--font-mono), monospace;
+          font-size: 0.82em;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+        }
+        .ps-pv-code-bar {
+          display: flex;
+          align-items: center;
+          gap: 0.7cqw;
+          padding-bottom: 1.1cqw;
+          margin-bottom: 1.1cqw;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          color: var(--pv-accent);
+          font-family: var(--font-mono), monospace;
+          letter-spacing: 0.06em;
+        }
+        .ps-pv-code-bar i {
+          display: inline-block;
+          width: 0.9cqw;
+          height: 0.9cqw;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.22);
+        }
+        .ps-pv-code-bar span {
+          margin-left: auto;
+        }
+        .ps-pv-code-line {
+          color: rgba(255, 255, 255, 0.72);
+          font-family: var(--font-mono), monospace;
+          line-height: 1.75;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .ps-pv-code-line em {
+          color: var(--pv-accent);
+          font-style: normal;
+        }
+        .ps-pv-code-ok {
+          margin-top: 1.1cqw;
+          align-self: flex-start;
+          padding: 0.7cqw 1.4cqw;
+          border-radius: 99cqw;
+          background: color-mix(in srgb, var(--pv-accent) 14%, transparent);
+          color: var(--pv-accent);
+          font-family: var(--font-mono), monospace;
+          white-space: nowrap;
+        }
+        .ps-pv-doc-row {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 0.7cqw 1.2cqw;
+          padding: 0.9cqw 0;
+        }
+        .ps-pv-doc-name {
+          color: rgba(255, 255, 255, 0.86);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .ps-pv-doc-time {
+          color: var(--pv-accent);
+          font-family: var(--font-mono), monospace;
+          white-space: nowrap;
+        }
+        .ps-pv-bar {
+          grid-column: 1 / -1;
+          height: 0.8cqw;
+          border-radius: 99cqw;
+          background: rgba(255, 255, 255, 0.1);
+          overflow: hidden;
+        }
+        .ps-pv-bar i {
+          display: block;
+          height: 100%;
+          border-radius: 99cqw;
+          background: var(--pv-accent);
+        }
+        .ps-pv-tick {
+          padding: 0.95cqw 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+          color: rgba(255, 255, 255, 0.82);
+          font-family: var(--font-mono), monospace;
+          white-space: nowrap;
+        }
+        .ps-pv-tick:last-child {
+          border-bottom: 0;
+        }
+        .ps-pv-tick span:nth-child(2) {
+          color: rgba(255, 255, 255, 0.45);
+          margin-right: auto;
+        }
+        .ps-pv-up {
+          color: var(--pv-accent);
+        }
+        .ps-pv-jurors {
+          display: flex;
+          align-items: center;
+          gap: 1.2cqw;
+          padding: 0.9cqw 0;
+          color: rgba(255, 255, 255, 0.74);
+        }
+        .ps-pv-jurors i {
+          display: inline-block;
+          width: 2.2cqw;
+          height: 2.2cqw;
+          border-radius: 50%;
+          border: 1px solid var(--pv-accent);
+          background: color-mix(in srgb, var(--pv-accent) 22%, transparent);
+        }
+        .ps-pv-jurors span {
+          margin-left: 1cqw;
+          font-family: var(--font-mono), monospace;
+        }
+        .ps-pv-metrics {
+          display: none;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 2.6cqw;
+          margin-top: 3.4cqw;
+          padding-top: 3.4cqw;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ps-pv-metric {
+          display: flex;
+          flex-direction: column;
+          gap: 0.6cqw;
+        }
+        .ps-pv-metric strong {
+          font-size: 6cqw;
+          font-weight: 700;
+          line-height: 1;
+          letter-spacing: -0.02em;
+          color: #ffffff;
+        }
+        .ps-pv-metric span {
+          font-family: var(--font-mono), monospace;
+          font-size: 2.1cqw;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Desktop sizing */
+        .ps-site--desktop .ps-site-nav {
+          padding: 2.2cqw 3.4cqw 1.6cqw;
+          font-size: 1.3cqw;
+        }
+        .ps-site--desktop .ps-site-brand {
+          font-size: 1.7cqw;
+        }
+        .ps-site--desktop .ps-site-hero {
+          padding: 3cqw 3.4cqw 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .ps-site--desktop .ps-site-badge {
+          font-size: 1.02cqw;
+          padding: 0.8cqw 1.8cqw;
+          margin-bottom: 2.6cqw;
+        }
+        .ps-site--desktop .ps-site-title {
+          font-size: 5cqw;
+          align-items: center;
+          margin-bottom: 1.8cqw;
+        }
+        .ps-site--desktop .ps-site-sub {
+          font-size: 1.5cqw;
+          line-height: 1.55;
+          max-width: 48cqw;
+          margin-bottom: 2.4cqw;
+        }
+        .ps-site--desktop .ps-site-actions {
+          gap: 1.2cqw;
+          justify-content: center;
+        }
+        .ps-site--desktop .ps-site-btn {
+          font-size: 1.15cqw;
+          padding: 1.2cqw 2.3cqw;
+        }
+        .ps-site--desktop .ps-site-panel {
+          margin: auto auto 0;
+          width: 78cqw;
+          border-radius: 1.4cqw 1.4cqw 0 0;
+          padding: 1.6cqw 2cqw 1.8cqw;
+        }
+        .ps-site--desktop .ps-pv-block {
+          font-size: 1.12cqw;
+        }
+        .ps-site--desktop .ps-pv-doc-row {
+          padding: 0.7cqw 0;
+        }
+
+        /* Mobile sizing */
+        .ps-site--mobile .ps-site-status {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 3.4cqw 7cqw 0;
+          gap: 2cqw;
+          font-family: var(--font-mono), monospace;
+          font-size: 2.9cqw;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.86);
+        }
+        .ps-site--mobile .ps-site-nav {
+          padding: 3.2cqw 6cqw 2cqw;
+          font-size: 3.4cqw;
+        }
+        .ps-site--mobile .ps-site-brand {
+          font-size: 4.6cqw;
+          gap: 1.8cqw;
+        }
+        .ps-site--mobile .ps-site-mark {
+          width: 4.2cqw;
+          height: 4.2cqw;
+          border-radius: 1.2cqw;
+        }
+        .ps-site--mobile .ps-site-hero {
+          padding: 5cqw 6cqw 0;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .ps-site--mobile .ps-site-badge {
+          font-size: 2.35cqw;
+          padding: 1.3cqw 2.8cqw;
+          margin-bottom: 3.6cqw;
+        }
+        .ps-site--mobile .ps-site-title {
+          font-size: 9cqw;
+          margin-bottom: 3.2cqw;
+        }
+        .ps-site--mobile .ps-site-sub {
+          font-size: 3.25cqw;
+          line-height: 1.55;
+          margin-bottom: 4.2cqw;
+        }
+        .ps-site--mobile .ps-site-actions {
+          gap: 2cqw;
+        }
+        .ps-site--mobile .ps-site-btn {
+          font-size: 2.7cqw;
+          padding: 2.7cqw 4.8cqw;
+        }
+        .ps-site--mobile .ps-site-panel {
+          margin: 5.5cqw 5cqw 0;
+          padding: 4cqw;
+          border-radius: 3.6cqw;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .ps-site--mobile .ps-pv-block {
+          font-size: 2.75cqw;
+        }
+        .ps-site--mobile .ps-pv-code-line {
+          line-height: 1.9;
+        }
+        .ps-site--mobile .ps-pv-doc-row {
+          gap: 1.4cqw 2cqw;
+          padding: 1.8cqw 0;
+        }
+        .ps-site--mobile .ps-pv-row-head {
+          gap: 1.6cqw;
+          padding-bottom: 2cqw;
+          margin-bottom: 1.4cqw;
+        }
+        .ps-site--mobile .ps-pv-bar {
+          height: 1.5cqw;
+        }
+        .ps-site--mobile .ps-pv-tick {
+          gap: 2cqw;
+          padding: 1.9cqw 0;
+        }
+        .ps-site--mobile .ps-pv-code-ok {
+          margin-top: 2.2cqw;
+          padding: 1.4cqw 2.6cqw;
+        }
+        .ps-site--mobile .ps-pv-jurors {
+          padding: 1.8cqw 0;
+          gap: 2.2cqw;
+        }
+        .ps-site--mobile .ps-pv-jurors i {
+          width: 4cqw;
+          height: 4cqw;
+        }
+        .ps-site--mobile .ps-pv-metrics {
+          display: grid;
+        }
+
+        .ps-screen-img {
+          object-fit: cover;
+        }
+        .ps-screen-img-unused {
+          display: none;
+        }
 
         /* Caption */
         .ps-caption {

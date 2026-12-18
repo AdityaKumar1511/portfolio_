@@ -328,260 +328,302 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
 
-  skylens: {
-    slug: 'skylens',
-    title: 'SkyLens',
-    tagline: 'SATELLITE ENVIRONMENTAL INTELLIGENCE PLATFORM',
-    subtitle: 'Sentinel-5P TROPOMI satellite data ingestion and XGBoost machine learning for nationwide AQI anomaly detection.',
-    year: '2025',
-    category: 'Machine Learning · Geospatial',
+  dispatchr: {
+    slug: 'dispatchr',
+    title: 'Dispatchr',
+    tagline: 'OPEN-SOURCE SELF-HOSTABLE EMAIL API',
+    subtitle: 'A transactional email platform with a clean REST API, reliable Postgres queue, and pluggable SMTP or SES delivery.',
+    year: '2026',
+    category: 'Open Source · API',
     status: 'shipped',
-    statusLabel: 'ML Pipeline',
-    liveUrl: '',
-    repoUrl: 'https://github.com/AdityaKumar1511/skylens',
+    statusLabel: 'Open Source',
+    repoUrl: 'https://github.com/AdityaKumar1511/dispatcher',
     thumbnail: null,
     overview:
-      'SkyLens is an advanced satellite intelligence platform developed by Team CodeBlooded for the Bharatiya Antariksh Hackathon (BAH) 2026. The platform ingests European Space Agency Sentinel-5P TROPOMI satellite data to detect Air Quality Index (AQI) anomalies across the Indian subcontinent. By coupling geospatial NetCDF4 data processing with an XGBoost ML inference layer, SkyLens provides continuous atmospheric monitoring even in remote regions with zero ground sensors.',
+      'Transactional email APIs like Resend are great to use but charge per email and lock you into their infrastructure. Dispatchr is an open-source alternative that gives you the same workflow on your own server. You send a POST /emails request with an API key, and the email is queued, delivered through a pluggable provider, and logged with its status. A Next.js dashboard lets you manage API keys, domains and templates, and inspect every email\'s delivery history.',
     stats: [
-      { value: '94%', label: 'Model Accuracy' },
-      { value: 'FastAPI', label: 'ML Inference' },
-      { value: '10k+', label: 'Sq Km Coverage' },
-      { value: '3x', label: 'Pollutant Metrics' }
+      { value: '1', label: 'API Request to Send' },
+      { value: '0', label: 'Per-Email Pricing' },
+      { value: '2+', label: 'Delivery Providers' },
+      { value: '100%', label: 'Self-Hostable' }
     ],
     problem:
-      'Ground-level pollution monitoring stations in developing nations are geographically clustered in major metropolitan hubs, leaving over 80% of rural and tier-2/3 regions unmonitored. When localized crop-burning, industrial spills, or thermal inversions occur, authorities discover them days after peak exposure.',
+      'Hosted transactional email APIs are easy to integrate, but they charge per email and keep your sending infrastructure under someone else\'s control. Teams that want predictable costs and full ownership of their email data have no simple, modern option to run the same workflow on their own server.',
     solution:
-      'Built a cloud-based geospatial pipeline that consumes daily Sentinel-5P satellite rasters, extracts nitrogen dioxide (NO2), sulfur dioxide (SO2), and tropospheric aerosol column densities, and correlates them with ground truth CPCB stations using XGBoost regression models.',
+      'Built Dispatchr as an open-source email platform that pairs a Hono REST API with a Postgres-backed job queue and a Next.js dashboard. Providers sit behind one send contract, so SMTP and Amazon SES can be swapped without changing the API. A Mailpit setup makes local development cost nothing.',
     architecture: {
       overview:
-        'A high-performance Python and TypeScript geospatial architecture uniting satellite raster ingestion, FastAPI machine learning serving, and Leaflet interactive map choropleths.',
+        'The client calls the Hono API with an API key. The API validates the request, stores the email in Postgres and enqueues a job. A separate worker picks up jobs from pg-boss and sends them through the configured provider. The worker updates the status, and the Next.js dashboard reads that data to show logs and status.',
       steps: [
         {
           number: '01',
-          title: 'Satellite Raster Ingestion',
+          title: 'Authenticated REST Request',
           description:
-            'Automated scripts retrieve daily Sentinel-5P TROPOMI L2 granules covering the Indian subcontinent from Copernicus APIs.'
+            'The client sends a POST /emails request with an API key. The Hono API validates the key and the payload.'
         },
         {
           number: '02',
-          title: 'Geospatial Preprocessing',
+          title: 'Store and Enqueue',
           description:
-            'NetCDF4 atmospheric data is clipped, cloud-masked, and spatially transformed into geo-referenced GeoJSON polygons.'
+            'The email is written to Postgres with Drizzle and a job is enqueued in pg-boss, so sends survive restarts and retry on failure.'
         },
         {
           number: '03',
-          title: 'XGBoost AQI Inference',
+          title: 'Provider-Agnostic Delivery',
           description:
-            'Trained gradient-boosted regression models estimate ground-level particulate matter and AQI from tropospheric column densities.'
+            'A separate worker picks up jobs and sends each email through the configured provider, SMTP or Amazon SES, behind one send interface.'
         },
         {
           number: '04',
-          title: 'Interactive Web Dashboard',
+          title: 'Status Tracking and Dashboard',
           description:
-            'Next.js and Leaflet render heatmaps, regional time-series graphs, and anomaly alert boundaries in real time.'
+            'The worker updates the email lifecycle (queued, sent, failed). The Next.js dashboard reads the data to show logs, API keys, domains and templates.'
         }
       ]
     },
     techStack: [
       {
-        name: 'FastAPI (Python)',
-        role: 'Geospatial ML Inference API',
-        reason: 'Ultra-low overhead asynchronous execution for heavy NumPy, SciPy, and GDAL raster data processing.'
+        name: 'Hono (TypeScript)',
+        role: 'REST API Layer',
+        reason: 'Fast, lightweight framework that runs cleanly in a pnpm monorepo and keeps the API surface small.'
       },
       {
-        name: 'XGBoost',
-        role: 'Atmospheric Regression Model',
-        reason: 'High accuracy handling non-linear meteorological variables (humidity, wind vectors, solar zenith angle) with 94% validation fit.'
+        name: 'Next.js',
+        role: 'Dashboard',
+        reason: 'Manages API keys, domains and templates, and shows delivery logs and status at a glance.'
       },
       {
-        name: 'Leaflet.js & Mapbox',
-        role: 'Interactive Geospatial Visualization',
-        reason: 'Smooth rendering of complex geo-polygon overlays and choropleth contour layers without browser lag.'
+        name: 'PostgreSQL + Drizzle ORM',
+        role: 'Database and Queue Store',
+        reason: 'One Postgres instance holds both app data and the job queue, so there is no Redis to run when self-hosting.'
       },
       {
-        name: 'MongoDB',
-        role: 'Spatial GeoJSON Datastore',
-        reason: 'Native 2dsphere indexes for rapid boundary box queries across Indian districts and states.'
+        name: 'pg-boss',
+        role: 'Job Queue and Worker',
+        reason: 'Retries failed sends and survives restarts, using Postgres only to keep infrastructure simple.'
       },
       {
-        name: 'Docker',
-        role: 'Containerization & Reproducibility',
-        reason: 'Guarantees uniform GDAL/PROJ C-library bindings across deployment environments and ISRO testing servers.'
+        name: 'SMTP + Amazon SES',
+        role: 'Email Transport Providers',
+        reason: 'SMTP works out of the box, and SES slots in as a drop-in provider behind the same interface.'
+      },
+      {
+        name: 'Mailpit + pnpm monorepo',
+        role: 'Local Dev Tooling',
+        reason: 'Runs the full flow locally with a catch-all inbox at no cost. Shared types and schema live in packages used by both apps.'
       }
     ],
     engineeringChallenges: [
       {
-        challenge: 'Multi-Gigabyte Satellite File Parsing',
+        challenge: 'Keeping Self-Hosting to One Dependency',
         solution:
-          'Engineered chunked memory-mapped NetCDF4 readers that slice only the relevant latitude/longitude bounding box for India, reducing processing memory footprint from 16GB down to 1.2GB per pass.'
+          'Chose pg-boss over Redis and BullMQ so both data and the queue live in Postgres. There is no second service to deploy or monitor.'
       },
       {
-        challenge: 'Cloud Interference & Seasonal Noise',
+        challenge: 'Adding a Cloud Provider Without Touching Core Code',
         solution:
-          'Integrated strict quality assurance flag filters (qa_value > 0.5) paired with temporal interpolation algorithms to prevent false anomaly triggers during cloudy monsoon periods.'
+          'Built against SMTP and Mailpit first, then put providers behind a single send() interface. Amazon SES slotted in without changing the API or worker.'
+      },
+      {
+        challenge: 'Sharing Types and Schema Across the Monorepo',
+        solution:
+          'Kept shared types and the Drizzle database schema in packages that both the API and dashboard import, so the contract stays in one place.'
       }
     ],
     keyFeatures: [
-      'Daily automated satellite ingestion pipeline processing Sentinel-5P TROPOMI atmospheric granules',
-      'Predictive machine learning model converting atmospheric columns into actionable ground AQI values',
-      'Dynamic interactive map with choropleth heatmaps, time-slider history, and regional comparisons',
-      'Automated hotspot detection identifying industrial and agricultural emission anomalies in real time',
-      'Developed by Team CodeBlooded for Bharatiya Antariksh Hackathon 2026'
+      'REST API: send emails with one authenticated POST /emails request and per-key authentication',
+      'Reliable queue: Postgres-backed jobs with pg-boss so sends retry on failure and survive restarts',
+      'Pluggable providers: SMTP out of the box, with Amazon SES as a drop-in provider behind one interface',
+      'Delivery tracking: every email moves through queued, sent and failed states with inspectable logs',
+      'Dashboard: manage API keys, view email logs and see status at a glance',
+      'Local development with Mailpit: full flow runs locally with a catch-all inbox and no cloud cost',
+      'Self-hostable: the whole system runs from one monorepo with a single database'
     ],
     results:
-      'Validated against Central Pollution Control Board (CPCB) monitoring stations with a 94% R2 score across major pollution events.',
+      'Dispatchr provides a complete, self-hostable email workflow with no per-email pricing. Sends are queued and retried reliably, providers can be swapped or added through one interface, and the dashboard gives full delivery visibility.',
     systemSpecs: [
-      { label: 'SATELLITE FEED', value: 'Sentinel-5P L2', note: 'NO2, SO2, and aerosol column rasters' },
-      { label: 'MEMORY FOOTPRINT', value: '1.2 GB / Pass', note: 'Chunked NetCDF4 bbox slicing (down from 16 GB)' },
-      { label: 'MODEL ACCURACY', value: '94% R2', note: 'XGBoost regression validated vs CPCB stations' },
-      { label: 'INFERENCE API', value: 'FastAPI + Docker', note: 'Reproducible GDAL/PROJ geospatial runtime' },
+      { label: 'API LAYER', value: 'Hono', note: 'TypeScript API with per-key authentication' },
+      { label: 'QUEUE', value: 'pg-boss', note: 'Postgres-backed jobs with retries and restart safety' },
+      { label: 'PROVIDERS', value: 'SMTP + SES', note: 'Pluggable send() interface for each provider' },
+      { label: 'DATABASE', value: 'PostgreSQL', note: 'Drizzle ORM schema shared across the monorepo' }
     ],
     codeSnippet: {
-      language: 'python',
-      caption: 'Quality-filtered NetCDF4 granule slicing and XGBoost AQI inference endpoint',
-      code: `@app.post("/predict/region")
-async def predict_aqi(bbox: BoundingBox):
-    raster = load_sentinel_slice(bbox, qa_threshold=0.5)
-    features = build_meteorological_matrix(
-        no2=raster.no2, so2=raster.so2, aerosol=raster.aerosol, wind=raster.wind_vec
-    )
-    aqi_hat = xgb_model.predict(features)
-    return {"anomalies": detect_hotspots(aqi_hat, z_thresh=2.2), "coverage_km2": bbox.area_km2}`,
+      language: 'typescript',
+      caption: 'Send an email with one authenticated API request',
+      code: `const res = await fetch('http://localhost:3000/emails', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer ' + process.env.DISPATCHR_API_KEY,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    from: 'hello@yourdomain.com',
+    to: 'user@example.com',
+    subject: 'Welcome',
+    html: '<p>Your account is ready.</p>',
+  }),
+})
+
+const email = await res.json()
+// { id, status: 'queued', ... }`,
     },
     lessonsLearned: [
-      'Strict QA threshold filtering (qa_value > 0.5) is critical before training; cloudy pixels distort column densities severely.',
-      'Memory-mapped regional bounding-box slicing lets multi-gigabyte orbital granules process cleanly on modest cloud instances.',
-      'Next iteration: Temporal lag features across 7-day rolling passes to separate transient dust plumes from persistent emitters.',
+      'Using Postgres as both the data store and the queue removes an entire service from self-hosting.',
+      'A single send() provider contract keeps the API and worker independent of any email vendor.',
+      'Starting with SMTP and Mailpit kept development free and made the SES provider a small addition.',
     ],
   },
 
-  cipherkit: {
-    slug: 'cipherkit',
-    title: 'CipherKit',
-    tagline: 'PRODUCTION-GRADE C++17 STATIC CIPHER LIBRARY',
-    subtitle: 'Zero-dependency cryptographic primitives with CMake FetchContent distribution and multi-platform CI.',
+  dwell: {
+    slug: 'dwell',
+    title: 'Dwell',
+    tagline: 'DOCUMENT TRACKING AND READING ANALYTICS',
+    subtitle: 'Share a PDF through a trackable link and see who opened it, which pages they read and how long they spent on each.',
     year: '2026',
-    category: 'Systems · Developer Tools',
-    status: 'wip',
-    statusLabel: 'In Progress',
-    liveUrl: '',
-    repoUrl: 'https://github.com/AdityaKumar1511/cipherkit',
+    category: 'Web · Analytics',
+    status: 'shipped',
+    statusLabel: 'Shipped',
+    repoUrl: 'https://github.com/AdityaKumar1511/Dwell',
     thumbnail: null,
     overview:
-      'CipherKit is a modern, zero-dependency C++17 static and header-only library engineered for embedded systems, game engines, and developer utilities needing clean, lightweight cryptographic transformations. Supporting Caesar, Vigenère, XOR stream, Base64, and ROT13, CipherKit prioritizes compile-time evaluation, zero heap allocations where possible, and seamless CMake FetchContent integration.',
+      'When you send a resume or proposal, you never find out whether it was opened, how far the reader got, or which pages held their attention. Dwell fixes that. You upload a PDF and generate a unique tracked link for each recipient. When someone opens the link, they get a clean in-browser viewer with no login required. While they read, Dwell records per-page engagement, such as time spent, pages viewed and how far they scrolled. You watch it all on a live dashboard, so you know when a recruiter opens your resume and which pages they actually read before following up.',
     stats: [
-      { value: '0', label: 'External Dependencies' },
-      { value: '3x', label: 'Platform CI Matrix' },
-      { value: '100%', label: 'Test Coverage' },
-      { value: 'C++17', label: 'Standard Compliant' }
+      { value: '0', label: 'Logins for Recipients' },
+      { value: 'Per-Page', label: 'Reading Time' },
+      { value: 'Live', label: 'Dashboard Feed' },
+      { value: 'RLS', label: 'Data Isolation' }
     ],
     problem:
-      'Developers needing simple encoding or symmetric cipher routines often must pull in massive monolithic libraries (such as OpenSSL or Crypto++) which introduce hundreds of megabytes of dependencies, complicated build chains, and licensing headaches for simple tasks.',
+      'When you send a resume, proposal or portfolio PDF, you get no signal about what happened next. You do not know if it was opened, how far the reader got, or which pages held their attention, so it is hard to know when and how to follow up.',
     solution:
-      'Engineered a clean, modular C++17 library with zero third-party dependencies. Distributed as both a static library and header-only module that can be pulled into any CMake project in under 3 lines of code.',
+      'Built Dwell to turn any PDF into a tracked link. Recipients open a clean in-browser viewer with no login. While they read, Dwell records per-page time, pages reached and scroll depth. The owner watches opens and reading activity on a live dashboard, with per-document and per-link analytics.',
     architecture: {
       overview:
-        'A compile-time optimized C++17 architecture utilizing template metaprogramming, std::string_view zero-copy operations, and GoogleTest automated verification.',
+        'The owner uploads a PDF to Supabase Storage and a document record is created. A tracked link creates a unique slug tied to the document. When a recipient opens /v/[slug], the viewer loads the PDF and sends engagement events (page viewed, time on page) to the backend. Events are stored in Postgres, and the dashboard subscribes to them for the live feed and aggregates them into analytics.',
       steps: [
         {
           number: '01',
-          title: 'CMake FetchContent Pull',
+          title: 'Upload and Document Library',
           description:
-            'Downstream consumers declare CipherKit in CMakeLists.txt and link directly with `target_link_libraries(my_app PRIVATE cipherkit)`.'
+            'The owner signs in, uploads a PDF to Supabase Storage and gets a document record. Row-level security isolates each user\'s documents.'
         },
         {
           number: '02',
-          title: 'Compile-Time Lookup Generation',
+          title: 'Trackable Link Generation',
           description:
-            'Static lookup tables for Caesar and Base64 are constructed at compile time using `constexpr` arrays.'
+            'The owner creates a unique short link (/v/[slug]) per recipient or per send, so each open can be tied to a specific link.'
         },
         {
           number: '03',
-          title: 'Zero-Allocation Stream Execution',
+          title: 'Public Viewer and Event Capture',
           description:
-            'Transforms work directly on pre-allocated buffers or `std::string_view` references to avoid runtime allocations.'
+            'Recipients open the link with no account. The viewer sends batched engagement events as they read, such as page viewed and time on page.'
         },
         {
           number: '04',
-          title: 'Automated Matrix CI Testing',
+          title: 'Live Dashboard and Analytics',
           description:
-            'Every commit is tested via GitHub Actions across Ubuntu (GCC/Clang), macOS (Apple Clang), and Windows (MSVC).'
+            'Events are stored in Postgres. The dashboard subscribes through Supabase Realtime for the live feed and aggregates the data per document and per link.'
         }
       ]
     },
     techStack: [
       {
-        name: 'C++17',
-        role: 'Core Systems Language',
-        reason: 'Leverages modern features like `std::string_view`, `constexpr` functions, and fold expressions for maximum runtime speed.'
+        name: 'Next.js (App Router)',
+        role: 'App and Viewer',
+        reason: 'Serves the dashboard, the public viewer route and the backend in one codebase.'
       },
       {
-        name: 'CMake',
-        role: 'Modern Build System',
-        reason: 'Provides target-based configuration, seamless FetchContent integration, and exportable CMake package configuration files.'
+        name: 'React + Tailwind',
+        role: 'UI Layer',
+        reason: 'Fast component work for the document library, viewer and analytics views.'
       },
       {
-        name: 'GoogleTest (GTest)',
-        role: 'Unit & Regression Test Suite',
-        reason: 'Exhaustive parameterized test cases covering boundary values, empty buffers, and malformed inputs.'
+        name: 'Supabase Auth',
+        role: 'Authentication',
+        reason: 'Handles owner sign-in so the public recipient viewer can stay login-free.'
       },
       {
-        name: 'GitHub Actions',
-        role: 'Continuous Integration Matrix',
-        reason: 'Ensures strict compiler warning flags (-Wall -Wextra -Wpedantic -Werror) pass cleanly across MSVC, GCC, and Clang.'
+        name: 'Supabase Postgres + RLS',
+        role: 'Database and Isolation',
+        reason: 'Row-level security keeps each owner\'s documents and events private while the public viewer only exposes what a link allows.'
       },
       {
-        name: 'Doxygen',
-        role: 'Automated API Documentation',
-        reason: 'Generates standardized developer docs from source code comments on every release tag.'
+        name: 'Supabase Storage',
+        role: 'PDF Storage',
+        reason: 'Stores uploaded PDFs and serves them to the viewer.'
+      },
+      {
+        name: 'Supabase Realtime',
+        role: 'Live Updates',
+        reason: 'Pushes new opens and reading events to the dashboard as they happen.'
+      },
+      {
+        name: 'Vercel',
+        role: 'Deployment',
+        reason: 'Simple, fast hosting for the Next.js app.'
       }
     ],
     engineeringChallenges: [
       {
-        challenge: 'Zero-Copy Performance Without Unsafe Pointer Arithmetic',
+        challenge: 'Accurate Time-on-Page',
         solution:
-          'Utilized `std::string_view` for read-only spans and `std::span` (or pointer+size iterators) to guarantee safe bounds-checked operations while maintaining memory efficiency.'
+          'Tracked page visibility and window focus so idle or background tabs do not inflate reading time.'
       },
       {
-        challenge: 'Cross-Compiler Compatibility Across Windows and Unix',
+        challenge: 'Public Viewer vs. Private Data',
         solution:
-          'Standardized endianness conversions and signed/unsigned character handling to eliminate platform discrepancies between MSVC and GCC/Clang.'
+          'Row-level security keeps owners\' data locked down, while the /v/[slug] route stays open to anyone holding the link and only exposes what that link allows.'
+      },
+      {
+        challenge: 'Event Volume During Reads',
+        solution:
+          'Batched engagement events instead of firing one request per interaction, which keeps writes light and the viewer smooth.'
+      },
+      {
+        challenge: 'Building a Full Stack in Phases',
+        solution:
+          'Split the build into foundation, links and viewer, engagement tracking, then dashboard, so each phase worked before the next began.'
       }
     ],
     keyFeatures: [
-      'Comprehensive suite of classical ciphers: Caesar, Vigenère, XOR stream, ROT13, and Base64',
-      'Zero external runtime dependencies — links cleanly with standard C++17 runtime',
-      'Modern CMake FetchContent and `find_package` support for effortless integration',
-      '100% unit test coverage using GoogleTest with automated fuzz testing of malformed input',
-      'CI matrix validating code quality across Linux, macOS, and Windows on every push'
+      'Auth and document library: sign in and upload PDFs, with each user\'s documents isolated by Postgres row-level security',
+      'Trackable links: a unique short link (/v/[slug]) per recipient or per send, so you know which link was opened',
+      'Public PDF viewer: recipients read the document in the browser with no account needed',
+      'Per-page engagement tracking: time spent on each page, pages reached and completion, recorded as the recipient reads',
+      'Live dashboard: a real-time feed of opens and reading activity, plus per-document and per-link analytics',
+      'Privacy-aware design: owner data is protected by RLS, and the public viewer only exposes what a link allows'
     ],
     results:
-      'CipherKit provides a dependable, zero-bloat cryptography primitive toolkit with 100% test pass rates and instant CMake inclusion in production codebases.',
+      'Dwell turns static PDFs into live reading signals. Owners can see when a document is opened, which pages hold attention and how long readers spend, and follow up based on real reading activity instead of guesswork.',
     systemSpecs: [
-      { label: 'LANGUAGE TARGET', value: 'ISO C++17', note: 'Compiled with -Wall -Wextra -Wpedantic -Werror' },
-      { label: 'ALLOCATION MODEL', value: 'Zero-Copy Views', note: 'std::string_view + constexpr lookup tables' },
-      { label: 'DISTRIBUTION', value: 'FetchContent', note: 'Single CMake target with zero external deps' },
-      { label: 'CI COVERAGE', value: '3 OS Matrix', note: 'GCC, Clang, AppleClang, and MSVC verified' },
+      { label: 'FRONTEND', value: 'Next.js App Router', note: 'Dashboard, public viewer and backend in one app' },
+      { label: 'DATA ISOLATION', value: 'Postgres RLS', note: 'Each owner\'s documents and events stay private' },
+      { label: 'LIVE UPDATES', value: 'Supabase Realtime', note: 'Pushes opens and reading events to the dashboard' },
+      { label: 'TRACKED LINKS', value: '/v/[slug]', note: 'One unique link per recipient or per send' }
     ],
     codeSnippet: {
-      language: 'cpp',
-      caption: 'Compile-time lookup and zero-allocation span transform in CipherKit',
-      code: `namespace cipherkit {
-  constexpr std::array<char, 64> make_b64_table() noexcept { /* compile-time table */ }
+      language: 'typescript',
+      caption: 'Batched engagement events sent from the public viewer as a page is read',
+      code: `type EngagementEvent = {
+  page: number
+  msOnPage: number
+  maxScroll: number
+}
 
-  template <typename OutIt>
-  constexpr OutIt xor_stream(std::string_view input, std::string_view key, OutIt out) noexcept {
-    for (std::size_t i = 0; i < input.size(); ++i) {
-      *out++ = static_cast<char>(input[i] ^ key[i % key.size()]);
-    }
-    return out;
-  }
+function flush(events: EngagementEvent[]) {
+  if (events.length === 0) return
+  navigator.sendBeacon(
+    '/api/track/' + slug,
+    new Blob([JSON.stringify({ events })], { type: 'application/json' })
+  )
+  events.length = 0
 }`,
     },
     lessonsLearned: [
-      'Designing around iterator output ranges and std::string_view gives callers full control over stack vs. heap allocation.',
-      'Testing across MSVC, GCC, and Clang under -Werror catches subtle signed-char promotion bugs early.',
-      'Next iteration: SIMD-accelerated Base64 batch paths gated by compile-time target detection.',
+      'Tracking visibility and focus gives honest reading time, not inflated numbers from idle tabs.',
+      'Row-level security lets a public link stay open without exposing other owners\' data.',
+      'Batching engagement events keeps writes light during long reading sessions.',
     ],
   }
 }

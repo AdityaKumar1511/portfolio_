@@ -132,15 +132,6 @@ export default function EdgeChrome() {
     <>
       {/* ── FLOATING EDGE TOGGLE BAR (Monument navbar__togglebar) ── */}
       <div className="edge-togglebar" data-cursor="none">
-        <Link
-          href="/#hero"
-          onClick={(e) => handleNavClick(e, '/#hero')}
-          className="edge-togglebar__logo"
-          aria-label={`${meta.name} Home`}
-        >
-          AK
-        </Link>
-
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -149,8 +140,8 @@ export default function EdgeChrome() {
           aria-controls="monument-nav-drawer"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
-          <span className="edge-togglebar__btn-label">{menuOpen ? 'CLOSE' : 'MENU'}</span>
           <span className={`edge-togglebar__burger${menuOpen ? ' is-open' : ''}`} aria-hidden="true">
+            <span />
             <span />
             <span />
           </span>
@@ -309,7 +300,7 @@ export default function EdgeChrome() {
         .edge-togglebar__burger {
           position: relative;
           width: 18px;
-          height: 10px;
+          height: 12px;
           display: inline-flex;
           flex-direction: column;
           justify-content: space-between;
@@ -320,16 +311,20 @@ export default function EdgeChrome() {
           width: 100%;
           height: 2px;
           background: var(--aths-special);
-          transition: transform 320ms cubic-bezier(0.25, 1, 0.5, 1), background-color 200ms ease;
+          transition: transform 320ms cubic-bezier(0.25, 1, 0.5, 1), background-color 200ms ease, opacity 200ms ease;
         }
 
-        .edge-togglebar__burger.is-open span:first-child {
-          transform: translateY(4px) rotate(45deg);
+        .edge-togglebar__burger.is-open span:nth-child(1) {
+          transform: translateY(5px) rotate(45deg);
           background: var(--flamingo);
         }
 
-        .edge-togglebar__burger.is-open span:last-child {
-          transform: translateY(-4px) rotate(-45deg);
+        .edge-togglebar__burger.is-open span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .edge-togglebar__burger.is-open span:nth-child(3) {
+          transform: translateY(-5px) rotate(-45deg);
           background: var(--flamingo);
         }
 
