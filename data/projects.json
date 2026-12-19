@@ -34,7 +34,7 @@
       }
     ],
     "liveUrl": "",
-    "repoUrl": "https://github.com/AdityaKumar1511/dispatcher",
+    "repoUrl": "https://github.com/AdityaKumar1511/dispatchr",
     "thumbnail": null,
     "featured": true,
     "heroDescription": "Open-source, self-hostable email API",
@@ -162,7 +162,7 @@
         "label": "Evidence storage"
       }
     ],
-    "liveUrl": "https://nexusforce.vercel.app",
+    "liveUrl": "https://nexus-force.vercel.app",
     "repoUrl": "https://github.com/AdityaKumar1511/nexusforce",
     "thumbnail": null,
     "featured": false

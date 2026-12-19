@@ -206,7 +206,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     category: 'Blockchain · Web3',
     status: 'shipped',
     statusLabel: 'Shipped',
-    liveUrl: 'https://nexusforce.vercel.app',
+    liveUrl: 'https://nexus-force.vercel.app',
     repoUrl: 'https://github.com/AdityaKumar1511/nexusforce',
     thumbnail: null,
     overview:
@@ -337,7 +337,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     category: 'Open Source · API',
     status: 'shipped',
     statusLabel: 'Open Source',
-    repoUrl: 'https://github.com/AdityaKumar1511/dispatcher',
+    repoUrl: 'https://github.com/AdityaKumar1511/dispatchr',
     thumbnail: null,
     overview:
       'Transactional email APIs like Resend are great to use but charge per email and lock you into their infrastructure. Dispatchr is an open-source alternative that gives you the same workflow on your own server. You send a POST /emails request with an API key, and the email is queued, delivered through a pluggable provider, and logged with its status. A Next.js dashboard lets you manage API keys, domains and templates, and inspect every email\'s delivery history.',

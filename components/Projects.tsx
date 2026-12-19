@@ -28,7 +28,7 @@ const projects: Project[] = [
       'A free, self-hostable transactional email platform. Send email through a simple REST API and track delivery in a dashboard, on plain SMTP or Amazon SES.',
     tags: ['TypeScript', 'Hono', 'Next.js', 'PostgreSQL', 'pg-boss'],
     url: '',
-    github: 'https://github.com/AdityaKumar1511/dispatcher',
+    github: 'https://github.com/AdityaKumar1511/dispatchr',
     caseStudyUrl: '/projects/dispatchr',
     desktopImg: '/projects/dispatchr-desktop.png',
     mobileImg: '/projects/dispatchr-mobile.png',
@@ -69,7 +69,7 @@ const projects: Project[] = [
     description:
       'A trustless decentralized escrow where disputes are resolved by an on-chain DAO tribunal with verifiable randomness and IPFS-anchored evidence.',
     tags: ['Wagmi', 'Chainlink VRF', 'Solidity'],
-    url: 'https://nexusforce.vercel.app',
+    url: 'https://nexus-force.vercel.app',
     github: 'https://github.com/AdityaKumar1511/nexusforce',
     caseStudyUrl: '/projects/nexusforce',
     desktopImg: '/projects/nexusforce-desktop.png',
