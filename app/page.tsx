@@ -25,7 +25,7 @@ export default async function Page() {
 
   return (
     <main id="main-content">
-      <Hero githubContributions={githubData?.total ?? null} />
+      <Hero />
       <About />
       <Projects />
       <Experience />

@@ -6,7 +6,6 @@ import Magnetic from '@/components/Magnetic'
 import SmoothScroll from '@/components/SmoothScroll'
 import DraftingBackground from '@/components/DraftingBackground'
 import Preloader from '@/components/Preloader'
-import EdgeChrome from '@/components/EdgeChrome'
 import RouteTransition from '@/components/RouteTransition'
 import meta from '@/data/meta.json'
 import 'lenis/dist/lenis.css'
@@ -80,7 +79,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CustomCursor />
         <Magnetic />
         <SmoothScroll>
-          <EdgeChrome />
           {children}
         </SmoothScroll>
       </body>

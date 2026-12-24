@@ -1571,7 +1571,7 @@ export default function CP({ initialData }: { initialData?: CPData }) {
 
         .cp-platform-fig {
           font-family: var(--font-mono), monospace;
-          font-size: 9px;
+          font-size: 10.5px;
           font-weight: 700;
           letter-spacing: 0.12em;
           color: var(--cp-paper);
@@ -1593,7 +1593,7 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           align-items: center;
           gap: 6px;
           font-family: var(--font-mono), monospace;
-          font-size: 9px;
+          font-size: 10.5px;
           font-weight: 700;
           letter-spacing: 0.12em;
           color: var(--cp-paper);
@@ -1627,13 +1627,12 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           text-transform: uppercase;
           text-decoration: none;
           white-space: nowrap;
-          clip-path: polygon(0% 4%, 34% 0%, 70% 3%, 100% 0%, 98% 95%, 66% 100%, 28% 96%, 1% 100%);
-          transition: transform 280ms var(--easing-spring), clip-path 320ms var(--easing-spring), filter 180ms ease;
+          border-radius: 0;
+          transition: transform 240ms var(--easing-monument), filter 180ms ease;
         }
 
         .cp-platform-link:hover {
-          transform: translateY(-2px) scale(1.02);
-          clip-path: polygon(2% 0%, 38% 4%, 72% 0%, 99% 4%, 100% 100%, 62% 95%, 30% 100%, 0% 96%);
+          transform: translateY(-2px);
           filter: brightness(1.06);
         }
 
@@ -1666,7 +1665,7 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           min-width: 0;
           border: 1px solid rgba(238, 227, 209, 0.16);
           background: rgba(238, 227, 209, 0.025);
-          clip-path: polygon(0% 0%, 98% 2%, 100% 100%, 2% 98%);
+          border-radius: 0;
           box-sizing: border-box;
           transition: border-color 220ms ease, transform 240ms var(--easing-monument);
         }
@@ -1689,7 +1688,7 @@ export default function CP({ initialData }: { initialData?: CPData }) {
 
         .cp-stat-plate-label {
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
+          font-size: 10.5px;
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
@@ -1760,14 +1759,14 @@ export default function CP({ initialData }: { initialData?: CPData }) {
           padding: 1.25rem;
           border: 1px solid rgba(238, 227, 209, 0.16);
           background: rgba(238, 227, 209, 0.025);
-          clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 97% 100%, 0% 100%);
+          border-radius: 0;
           box-sizing: border-box;
         }
 
         .cp-platform-chart .cp-chart-head {
           flex-shrink: 0;
           margin-bottom: 0.9rem;
-          font-size: 10px;
+          font-size: 10.5px;
           letter-spacing: 0.1em;
           opacity: 0.75;
         }

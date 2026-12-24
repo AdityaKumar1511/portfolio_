@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import meta from '@/data/meta.json'
 import contactData from '@/data/contact.json'
 import socialsData from '@/data/socials.json'
@@ -9,6 +10,32 @@ import VectorGrid from './VectorGrid'
 
 export default function Contact() {
   const { email } = meta
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(email)
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = email
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      document.body.removeChild(ta)
+    }
+    setCopied(true)
+    if (timerRef.current) clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setCopied(false), 2200)
+  }
 
   return (
     <section id="contact" className="contact-section">
@@ -45,16 +72,42 @@ export default function Contact() {
               latency, and interface craft matter.
             </p>
 
-            <a
-              href={`mailto:${email}`}
-              className="rect-btn contact-email-btn"
-              data-cursor="MAIL"
+            <button
+              type="button"
+              onClick={handleCopy}
+              className={`rect-btn contact-email-btn ${copied ? 'is-copied' : ''}`}
+              data-cursor="COPY"
+              aria-live="polite"
             >
-              <span>{email}</span>
-              <ArrowUpRight size={13} />
-            </a>
+              <span>{copied ? 'COPIED TO CLIPBOARD' : email}</span>
+              {copied ? (
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 8.5L6.5 12L13 4"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="square"
+                  />
+                </svg>
+              ) : (
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5" y="5" width="8" height="8" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M11 5V3H3V11H5" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              )}
+            </button>
 
-            <p className="contact-response-time">{contactData.responseTime}</p>
+            <div className="contact-card-foot">
+              <p className="contact-response-time">{contactData.responseTime}</p>
+              <a
+                href={`mailto:${email}`}
+                className="contact-open-mail underline-sweep"
+                data-cursor="MAIL"
+              >
+                <span>OPEN MAIL</span>
+                <ArrowUpRight size={11} />
+              </a>
+            </div>
           </ClipReveal>
         </div>
 
@@ -124,10 +177,9 @@ export default function Contact() {
           justify-content: space-between;
           gap: 1rem;
           padding-bottom: 14px;
-          padding-right: 132px;
           border-bottom: 1px solid var(--rule-dark);
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
+          font-size: 10.5px;
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.14em;
@@ -143,10 +195,11 @@ export default function Contact() {
         }
 
         .contact-main {
-          flex: 1;
+          flex: 0 0 auto;
+          margin-block: auto;
           display: grid;
           grid-template-columns: minmax(0, 1.15fr) minmax(300px, 440px);
-          align-items: center;
+          align-items: stretch;
           gap: clamp(2rem, 5vw, 5.5rem);
           min-height: 0;
         }
@@ -154,7 +207,8 @@ export default function Contact() {
         .contact-left {
           display: flex;
           flex-direction: column;
-          gap: clamp(0.85rem, 2vh, 1.5rem);
+          justify-content: space-between;
+          gap: clamp(1.25rem, 2.5vh, 2rem);
           min-width: 0;
         }
 
@@ -164,9 +218,13 @@ export default function Contact() {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: -0.03em;
-          line-height: 0.85;
+          line-height: 0.98;
           color: var(--black);
-          margin: 0;
+          margin: -0.06em 0 0;
+        }
+
+        .contact-heading .split-line-mask + .split-line-mask {
+          margin-top: 0.1em;
         }
 
         .contact-serif-sub {
@@ -187,15 +245,20 @@ export default function Contact() {
           text-underline-offset: 4px;
         }
 
-        /* ── NON-RECTANGULAR CONTACT CARD ── */
+        /* ── SHARP CONTACT CARD ── */
         .contact-card {
           display: flex;
           flex-direction: column;
+          justify-content: space-between;
+          height: 100%;
+          box-sizing: border-box;
           gap: 1.15rem;
           padding: clamp(1.4rem, 2.5vw, 2.2rem);
           background: #08080a;
+          border: 1px solid rgba(2, 2, 2, 0.14);
+          border-radius: 0;
           color: var(--aths-special);
-          clip-path: polygon(0% 0%, calc(100% - 34px) 0%, 100% 34px, 100% 100%, 24px 100%, 0% calc(100% - 24px));
+          min-width: 0;
         }
 
         .contact-card-head {
@@ -208,7 +271,7 @@ export default function Contact() {
 
         .contact-card-tag {
           font-family: var(--font-mono), monospace;
-          font-size: 9.5px;
+          font-size: 10.5px;
           font-weight: 700;
           letter-spacing: 0.16em;
           color: var(--tan-hide);
@@ -230,16 +293,63 @@ export default function Contact() {
         }
 
         .contact-email-btn {
-          height: 48px;
-          padding: 0 22px;
-          font-size: 11px;
-          width: fit-content;
+          height: auto;
+          min-height: 48px;
+          padding: 12px 18px;
+          font-size: clamp(9.5px, 0.85vw, 11px);
+          width: 100%;
           max-width: 100%;
+          min-width: 0;
+          gap: 12px;
+          justify-content: space-between;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+
+        .contact-email-btn > span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          min-width: 0;
+        }
+
+        .contact-email-btn > svg {
+          flex-shrink: 0;
+        }
+
+        .contact-email-btn.is-copied {
+          background: #eee3d1;
+          color: #020202;
+        }
+
+        .contact-card-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+        }
+
+        .contact-open-mail {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          font-family: var(--font-mono), monospace;
+          font-size: 10.5px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--aths-special);
+          text-decoration: none;
+          white-space: nowrap;
+          transition: color 200ms ease;
+        }
+
+        .contact-open-mail:hover {
+          color: var(--flamingo);
         }
 
         .contact-response-time {
           font-family: var(--font-mono), monospace;
-          font-size: 9.5px;
+          font-size: 10.5px;
           text-transform: uppercase;
           letter-spacing: 0.12em;
           color: rgba(238, 227, 209, 0.62);
@@ -263,7 +373,7 @@ export default function Contact() {
           align-items: center;
           gap: 0.5rem 1.5rem;
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
+          font-size: 10.5px;
           letter-spacing: 0.12em;
           text-transform: uppercase;
           color: rgba(2, 2, 2, 0.68);
@@ -283,7 +393,7 @@ export default function Contact() {
           color: var(--black);
           text-decoration: none;
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
+          font-size: 10.5px;
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
@@ -300,10 +410,6 @@ export default function Contact() {
         }
 
         @media (max-width: 960px) {
-          .contact-top {
-            padding-right: 120px;
-          }
-
           .contact-main {
             grid-template-columns: 1fr;
             align-content: center;
@@ -321,7 +427,6 @@ export default function Contact() {
           }
 
           .contact-top {
-            padding-right: 110px;
             padding-bottom: 10px;
           }
 

@@ -186,7 +186,6 @@ export default function Experience() {
           width: 18px;
           height: 18px;
           background: var(--flamingo);
-          clip-path: polygon(10% 0%, 100% 15%, 88% 100%, 0% 85%);
         }
 
         .experience-list {

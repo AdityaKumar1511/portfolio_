@@ -61,7 +61,7 @@ export function SplitReveal({
         }
       }
 
-      gsap.fromTo(innerLines, { yPercent: 112 }, animVars)
+      gsap.fromTo(innerLines, { yPercent: 135 }, animVars)
     },
     { scope: containerRef, dependencies: [delay, stagger, triggerOnMount, lines.length] }
   )

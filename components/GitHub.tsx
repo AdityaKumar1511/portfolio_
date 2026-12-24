@@ -505,7 +505,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           align-items: center;
           gap: 6px;
           font-family: var(--font-mono), monospace;
-          font-size: 10px;
+          font-size: 10.5px;
           color: rgba(238, 227, 209, 0.84);
         }
 
@@ -526,7 +526,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
         }
 
         .meta-offline-tag {
-          font-size: 9px;
+          font-size: 10px;
           letter-spacing: 0.08em;
           color: var(--tan-hide);
           border: 1px solid rgba(248, 163, 81, 0.45);
@@ -535,7 +535,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
         }
 
         .meta-unavailable-tag {
-          font-size: 9px;
+          font-size: 10px;
           letter-spacing: 0.08em;
           color: rgba(238, 227, 209, 0.7);
           border: 1px solid rgba(238, 227, 209, 0.3);
@@ -582,7 +582,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           padding: 1.5rem;
           border: 1px solid rgba(238, 227, 209, 0.2);
           background: rgba(8, 24, 31, 0.82);
-          clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 96% 100%, 0% 100%);
+          border-radius: 0;
           display: flex;
           flex-direction: column;
           justify-content: center;
@@ -606,7 +606,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           padding: 1.25rem;
           border: 1px solid rgba(238, 227, 209, 0.2);
           background: rgba(8, 24, 31, 0.82);
-          clip-path: polygon(0% 0%, 98% 2%, 100% 100%, 2% 98%);
+          border-radius: 0;
           min-width: 0;
           box-sizing: border-box;
           transition: transform 240ms var(--easing-monument), border-color 220ms ease;
@@ -667,7 +667,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           gap: 2.5px;
           align-items: center;
           font-family: var(--font-mono), monospace;
-          font-size: 9px;
+          font-size: 10px;
           color: var(--text-muted);
           padding-top: 20px;
         }
@@ -709,7 +709,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           height: 14px;
           margin-bottom: 6px;
           font-family: var(--font-mono), monospace;
-          font-size: 9px;
+          font-size: 10px;
           color: var(--text-muted);
         }
 
@@ -763,7 +763,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
 
         .heatmap-scroll-tip {
           font-family: var(--font-mono), monospace;
-          font-size: 9px;
+          font-size: 10px;
           color: var(--text-muted);
           display: none;
         }
@@ -774,7 +774,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
           justify-content: flex-end;
           gap: 6px;
           font-family: var(--font-mono), monospace;
-          font-size: 9px;
+          font-size: 10px;
           color: var(--text-muted);
         }
 

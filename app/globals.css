@@ -5,9 +5,12 @@
   --japanese-maple: #760000;
   --thunderbird: #ce1f1a;
   --flamingo: #f85e34;
+  --burnt: #d84005;
   --tan-hide: #f8a351;
   --piper: #bd6623;
   --aths-special: #eee3d1;
+  --cream: #ebe4d6;
+  --ink-dark: #0d0d0c;
   --ming: #3b758b;
   --black: #020202;
 
@@ -94,8 +97,8 @@ main {
 .split-line-mask {
   display: block;
   overflow: clip;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 
 .split-line-inner {
@@ -147,7 +150,7 @@ main {
   transform: translateX(4px);
 }
 
-/* ── MONUMENT POLYGON RECT BUTTON ── */
+/* ── SHARP RECTANGLE BUTTON ── */
 .rect-btn,
 .cta-primary {
   display: inline-flex;
@@ -166,20 +169,18 @@ main {
   background: var(--flamingo);
   color: var(--black);
   border: none;
-  clip-path: polygon(0% 4%, 34% 0%, 70% 3%, 100% 0%, 98% 95%, 66% 100%, 28% 96%, 1% 100%);
+  border-radius: 0;
   transition:
-    clip-path 0.35s var(--easing-spring),
     background-color 0.22s ease,
     color 0.22s ease,
-    transform 0.3s var(--easing-spring);
+    transform 0.24s var(--easing-monument);
 }
 
 .rect-btn:hover,
 .cta-primary:hover {
   background: var(--tan-hide);
   color: var(--black);
-  clip-path: polygon(2% 0%, 38% 4%, 72% 0%, 99% 4%, 100% 100%, 62% 95%, 30% 100%, 0% 96%);
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-2px);
 }
 
 .rect-btn--dark {
@@ -365,13 +366,12 @@ body.has-custom-cursor * {
   mix-blend-mode: normal;
   background: var(--tan-hide);
   color: var(--black);
-  clip-path: polygon(3% 0%, 42% 4%, 98% 0%, 100% 94%, 64% 100%, 0% 95%);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 
 .custom-cursor__label {
   font-family: var(--font-mono), monospace;
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
