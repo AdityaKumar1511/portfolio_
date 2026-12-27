@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 
 interface PreviewProject {
   slug: string
@@ -7,6 +8,8 @@ interface PreviewProject {
   liveUrl?: string | null
   statusLabel?: string
   tech?: string[]
+  thumbnail?: string | null
+  mobileThumbnail?: string | null
 }
 
 interface ProjectPreviewProps {
@@ -87,6 +90,7 @@ function LaptopFrame({ project }: { project: PreviewProject }) {
   const url = project.liveUrl
     ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
     : `github.com/adityakumar1511/${project.slug}`
+  const hasShot = Boolean(project.thumbnail)
 
   return (
     <div className="pp pp--laptop">
@@ -101,8 +105,20 @@ function LaptopFrame({ project }: { project: PreviewProject }) {
             <span className="pp-url">{url}</span>
           </div>
 
-          <div className="pp-viewport">
-            <PreviewContent project={project} />
+          <div className={`pp-viewport${hasShot ? ' pp-viewport--image' : ''}`}>
+            {project.thumbnail ? (
+              <Image
+                src={project.thumbnail}
+                alt={`${project.name} desktop interface preview`}
+                fill
+                unoptimized
+                preload
+                sizes="(max-width: 768px) 92vw, 960px"
+                className="pp-shot-img pp-shot-img--desktop"
+              />
+            ) : (
+              <PreviewContent project={project} />
+            )}
           </div>
         </div>
 
@@ -115,12 +131,28 @@ function LaptopFrame({ project }: { project: PreviewProject }) {
 }
 
 function PhoneFrame({ project }: { project: PreviewProject }) {
+  const hasShot = Boolean(project.mobileThumbnail)
+
   return (
     <div className="pp pp--phone">
       <div className="pp-phone" role="img" aria-label={`${project.name} mobile preview`}>
         <span className="pp-notch" aria-hidden="true" />
-        <div className="pp-phone-screen">
-          <PreviewContent project={project} compact />
+        <div className={`pp-phone-screen${hasShot ? ' pp-phone-screen--image' : ''}`}>
+          {project.mobileThumbnail ? (
+            <div className="pp-phone-shot-wrap">
+              <Image
+                src={project.mobileThumbnail}
+                alt={`${project.name} mobile interface preview`}
+                fill
+                unoptimized
+                preload
+                sizes="(max-width: 768px) 72vw, 300px"
+                className="pp-shot-img pp-shot-img--mobile"
+              />
+            </div>
+          ) : (
+            <PreviewContent project={project} compact />
+          )}
         </div>
       </div>
 
@@ -212,6 +244,7 @@ function PreviewStyles() {
       }
 
       .pp-viewport {
+        position: relative;
         flex: 1;
         min-height: 0;
         display: flex;
@@ -223,6 +256,26 @@ function PreviewStyles() {
           linear-gradient(to right, rgba(238, 227, 209, 0.03) 1px, transparent 1px),
           linear-gradient(to bottom, rgba(238, 227, 209, 0.03) 1px, transparent 1px);
         background-size: 28px 28px;
+      }
+
+      .pp-viewport--image {
+        flex: none;
+        width: 100%;
+        aspect-ratio: 1920 / 893;
+        padding: 0;
+        background: #ffffff;
+        background-image: none;
+      }
+
+      .pp-shot-img {
+        object-fit: contain;
+        object-position: top center;
+      }
+
+      .pp-shot-img--desktop,
+      .pp-shot-img--mobile {
+        object-fit: cover;
+        object-position: top center;
       }
 
       .pp-base {
@@ -254,25 +307,23 @@ function PreviewStyles() {
 
       .pp-phone {
         position: relative;
-        width: min(214px, 100%);
-        height: 100%;
-        min-height: 300px;
-        max-height: 420px;
-        padding: 8px;
+        width: min(260px, 100%);
+        height: auto;
+        padding: 7px;
         box-sizing: border-box;
         border: 1px solid rgba(238, 227, 209, 0.22);
-        border-radius: 26px;
+        border-radius: 28px;
         background: #070709;
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
       }
 
       .pp-notch {
         position: absolute;
-        top: 14px;
+        top: 13px;
         left: 50%;
         transform: translateX(-50%);
         width: 52px;
-        height: 12px;
+        height: 11px;
         border-radius: 9999px;
         background: #020202;
         border: 1px solid rgba(238, 227, 209, 0.12);
@@ -286,11 +337,25 @@ function PreviewStyles() {
         flex-direction: column;
         justify-content: center;
         overflow: hidden;
-        border-radius: 20px;
+        border-radius: 21px;
         border: 1px solid rgba(238, 227, 209, 0.1);
         background: #0b0c0e;
         padding: 28px 12px 16px;
         box-sizing: border-box;
+      }
+
+      .pp-phone-screen--image {
+        background: #ffffff;
+        padding: 22px 0 0;
+        justify-content: flex-start;
+      }
+
+      .pp-phone-shot-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 855 / 1600;
+        overflow: hidden;
+        background: #ffffff;
       }
 
       /* ── Shared content ── */

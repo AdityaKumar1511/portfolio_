@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -26,6 +27,9 @@ type Project = {
   url: string
   github: string
   caseStudyUrl: string
+  desktopImage?: string
+  mobileImage?: string
+  desktopOnly?: boolean
 }
 
 const dataBySlug = new Map(projectsData.map((p) => [p.slug, p]))
@@ -34,19 +38,21 @@ const projects: Project[] = [
   {
     slug: 'dispatchr',
     title: 'Dispatchr',
-    category: 'Open Source / API',
+    category: 'Open Source / Email API',
     year: '2026',
     description:
-      'A free, self-hostable transactional email platform. Send email through a simple REST API and track delivery in a dashboard, on plain SMTP or Amazon SES.',
-    tags: ['TypeScript', 'Hono', 'Next.js', 'PostgreSQL', 'pg-boss'],
+      'Self-hosted, open-source transactional email API with a Resend-style REST workflow, encrypted multi-tenant BYO-SMTP (AES-256-GCM), DNS TXT verification, pg-boss retries, and HMAC-signed webhooks.',
+    tags: ['TypeScript', 'Next.js 15', 'Hono', 'PostgreSQL', 'pg-boss'],
     stats: dataBySlug.get('dispatchr')?.impactStats ?? [
-      { value: '1', label: 'Request to send' },
-      { value: '0', label: 'Per-email pricing' },
-      { value: '100%', label: 'Self-hostable' },
+      { value: '56/56', label: 'Tests passing' },
+      { value: '28', label: 'REST endpoints' },
+      { value: '0', label: 'SDK dependencies' },
     ],
-    url: '',
+    url: 'https://dispatchr-mauve.vercel.app/',
     github: 'https://github.com/AdityaKumar1511/dispatchr',
     caseStudyUrl: '/projects/dispatchr',
+    desktopImage: '/projects/dispatchr-desktop.jpg',
+    desktopOnly: true,
   },
   {
     slug: 'dwell',
@@ -336,6 +342,28 @@ function PreviewPanel({ slug }: { slug: string }) {
 }
 
 function SitePreview({ project, device }: { project: Project; device: 'desktop' | 'mobile' }) {
+  const realShot = device === 'desktop' ? project.desktopImage : project.mobileImage
+  if (realShot) {
+    return (
+      <div className={`ps-real-shot ps-real-shot--${device}`}>
+        <div className="ps-real-shot-inner">
+          <Image
+            src={realShot}
+            alt={`${project.title} ${device} preview`}
+            fill
+            unoptimized
+            sizes={
+              device === 'desktop'
+                ? '(max-width: 980px) 92vw, 640px'
+                : '(max-width: 980px) 26vw, 155px'
+            }
+            className="ps-real-img--cover"
+          />
+        </div>
+      </div>
+    )
+  }
+
   const cfg = previews[project.slug]
   if (!cfg) return <div className="ps-screen-black" aria-hidden="true" />
 
@@ -404,11 +432,13 @@ function SitePreview({ project, device }: { project: Project; device: 'desktop' 
 }
 
 function Mockups({ project }: { project: Project }) {
+  const desktopOnly = Boolean(project.desktopOnly)
+
   return (
     <div className="ps-mockups">
-      <div className="ps-mockup-group">
+      <div className={`ps-mockup-group${desktopOnly ? ' ps-mockup-group--single' : ''}`}>
         {/* Laptop */}
-        <figure className="ps-laptop">
+        <figure className={`ps-laptop${desktopOnly ? ' ps-laptop--full' : ''}`}>
           <div className="ps-laptop-screen">
             <div className="ps-browser-chrome">
               <span className="ps-dots" aria-hidden="true">
@@ -418,7 +448,7 @@ function Mockups({ project }: { project: Project }) {
               </span>
               <span className="ps-url-pill">{displayUrl(project.url, project.slug)}</span>
             </div>
-            <div className="ps-screen-area">
+            <div className={`ps-screen-area${desktopOnly ? ' ps-screen-area--fit' : ''}`}>
               <SitePreview project={project} device="desktop" />
             </div>
           </div>
@@ -428,15 +458,17 @@ function Mockups({ project }: { project: Project }) {
         </figure>
 
         {/* Phone */}
-        <figure className="ps-phone">
-          <div className="ps-phone-frame">
-            <span className="ps-island" aria-hidden="true" />
-            <div className="ps-phone-screen">
-              <SitePreview project={project} device="mobile" />
+        {!desktopOnly ? (
+          <figure className="ps-phone">
+            <div className="ps-phone-frame">
+              <span className="ps-island" aria-hidden="true" />
+              <div className="ps-phone-screen">
+                <SitePreview project={project} device="mobile" />
+              </div>
+              <span className="ps-home-indicator" aria-hidden="true" />
             </div>
-            <span className="ps-home-indicator" aria-hidden="true" />
-          </div>
-        </figure>
+          </figure>
+        ) : null}
       </div>
     </div>
   )
@@ -1109,6 +1141,10 @@ export default function Projects() {
           width: min(100%, 600px);
         }
 
+        .ps-mockup-group--single {
+          width: min(100%, 680px);
+        }
+
         /* Laptop */
         .ps-laptop {
           position: relative;
@@ -1116,6 +1152,10 @@ export default function Projects() {
           margin: 0;
           z-index: 2;
           filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.48));
+        }
+
+        .ps-laptop--full {
+          width: 100%;
         }
 
         .ps-laptop-screen {
@@ -1178,10 +1218,41 @@ export default function Projects() {
           overflow: hidden;
         }
 
+        .ps-screen-area--fit {
+          aspect-ratio: 1920 / 893;
+          background: #ffffff;
+          border: 0;
+        }
+
         .ps-screen-black {
           position: absolute;
           inset: 0;
           background: #000;
+        }
+
+        .ps-real-shot {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          background: #ffffff;
+        }
+
+        .ps-real-shot--mobile {
+          padding-top: 18%;
+        }
+
+        .ps-real-shot-inner {
+          position: relative;
+          width: 100%;
+          flex: 1;
+          min-height: 0;
+          background: #ffffff;
+        }
+
+        .ps-real-img--cover {
+          object-fit: cover;
+          object-position: top center;
         }
 
         .ps-laptop-base {

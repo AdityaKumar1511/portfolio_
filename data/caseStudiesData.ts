@@ -35,10 +35,21 @@ export interface CaseStudy {
   category: string
   status: 'live' | 'finalist' | 'wip' | 'shipped'
   statusLabel: string
+  statusNote?: string
+  client?: string
+  role?: string
+  license?: string
   liveUrl?: string
   repoUrl?: string
   thumbnail?: string | null
+  mobileThumbnail?: string | null
   overview: string
+  altOverview?: string
+  themes?: string[]
+  highlights?: {
+    title: string
+    detail: string
+  }[]
   stats: CaseStudyStat[]
   systemSpecs?: SystemSpec[]
   codeSnippet?: {
@@ -47,10 +58,16 @@ export interface CaseStudy {
     code: string
   }
   lessonsLearned?: string[]
+  roadmap?: string[]
   problem: string
   solution: string
   architecture: {
     overview: string
+    diagram?: string
+    monorepo?: {
+      path: string
+      description: string
+    }[]
     steps: {
       number: string
       title: string
@@ -64,6 +81,7 @@ export interface CaseStudy {
   }[]
   keyFeatures: string[]
   results: string
+  outcomes?: string[]
 }
 
 export const caseStudies: Record<string, CaseStudy> = {
@@ -331,136 +349,231 @@ export const caseStudies: Record<string, CaseStudy> = {
   dispatchr: {
     slug: 'dispatchr',
     title: 'Dispatchr',
-    tagline: 'OPEN-SOURCE SELF-HOSTABLE EMAIL API',
-    subtitle: 'A transactional email platform with a clean REST API, reliable Postgres queue, and pluggable SMTP or SES delivery.',
+    tagline: 'SELF-HOSTED RESEND-STYLE TRANSACTIONAL EMAIL API WITH MULTI-TENANT BYO-SMTP',
+    subtitle: 'Self-hosted, open-source, Resend-style transactional email API with multi-tenant BYO-SMTP.',
     year: '2026',
-    category: 'Open Source · API',
-    status: 'shipped',
-    statusLabel: 'Open Source',
+    category: 'Open Source · Email API',
+    status: 'live',
+    statusLabel: 'Open Source · MIT',
+    statusNote: 'Deployed & Open Source (MIT) — Live UI on Vercel; VPS/Docker Compose recommended for unrestricted SMTP sending',
+    client: 'Open Source (MIT)',
+    role: 'Solo Full-Stack Developer',
+    license: 'MIT',
+    liveUrl: 'https://dispatchr-mauve.vercel.app/',
     repoUrl: 'https://github.com/AdityaKumar1511/dispatchr',
-    thumbnail: null,
+    thumbnail: '/projects/dispatchr-desktop.jpg',
+    mobileThumbnail: '/projects/dispatchr-mobile.jpg',
     overview:
-      'Transactional email APIs like Resend are great to use but charge per email and lock you into their infrastructure. Dispatchr is an open-source alternative that gives you the same workflow on your own server. You send a POST /emails request with an API key, and the email is queued, delivered through a pluggable provider, and logged with its status. A Next.js dashboard lets you manage API keys, domains and templates, and inspect every email\'s delivery history.',
+      'Dispatchr is a self-hosted, open-source transactional email API that gives developers a Resend-style REST workflow on infrastructure they own. Each workspace connects its own encrypted SMTP relay (AES-256-GCM), verifies sending domains via DNS TXT records, and tracks deliveries through a live Next.js dashboard. It decouples fast HTTP intake from durable async delivery using PostgreSQL and pg-boss, complete with idempotent retries, rate limiting, and HMAC-signed webhooks.',
+    altOverview:
+      'Built as a full-stack TypeScript monorepo, Dispatchr separates API validation, database-backed job queuing, SMTP dispatch, and multi-tenant observability into independent services. The platform prioritizes security and reliability: atomic Postgres Idempotency-Key claiming, dual per-key/per-team rate limiting, SSRF-hardened webhook and SMTP connections, and fail-closed domain verification. It ships with Docker Compose for self-hosting, a cloud-ready dashboard/API split, and a zero-dependency TypeScript SDK (dispatchr-sdk).',
+    themes: [
+      'Developer Tools / Infrastructure',
+      'Full-Stack SaaS (Multi-Tenant)',
+      'Backend Systems & Distributed Queues',
+      'Application Security',
+      'Open Source (MIT)',
+    ],
+    highlights: [
+      {
+        title: 'Multi-tenant BYO-SMTP (Encrypted at Rest)',
+        detail:
+          'Every workspace brings its own SMTP relay (Brevo, Resend, Mailgun, Gmail, etc.), encrypted with AES-256-GCM (ENCRYPTION_KEY) and verified via a live connection test, with global fallback disabled by default.',
+      },
+      {
+        title: 'Atomic Idempotency & Durable Queue',
+        detail:
+          'POST /emails validates payloads, claims Idempotency-Key atomically inside a Postgres transaction with a SHA-256 request hash (409 on mismatch), and hands sending off to a pg-boss worker with backoff retries.',
+      },
+      {
+        title: 'Hardened Webhooks & DNS Ownership Verification',
+        detail:
+          'Real _dispatchr.<domain> TXT DNS checks gate sending, while delivery events trigger HMAC-SHA256–signed webhooks with DNS-resolved IP pinning, SSRF blocking, delivery logs, and one-click replay.',
+      },
+    ],
     stats: [
-      { value: '1', label: 'API Request to Send' },
-      { value: '0', label: 'Per-Email Pricing' },
-      { value: '2+', label: 'Delivery Providers' },
-      { value: '100%', label: 'Self-Hostable' }
+      { value: '56 / 56', label: 'Passing Tests (10 Suites)' },
+      { value: '7', label: 'Monorepo Workspaces' },
+      { value: '28', label: 'REST & Tracking Endpoints' },
+      { value: '8', label: 'Dashboard Pages' },
+      { value: '5', label: 'Drizzle SQL Migrations' },
+      { value: '0', label: 'SDK Runtime Dependencies' },
+      { value: '5', label: 'Delivery Attempts w/ Backoff' },
+      { value: '35', label: 'Git Commits Through Launch' },
     ],
     problem:
-      'Hosted transactional email APIs are easy to integrate, but they charge per email and keep your sending infrastructure under someone else\'s control. Teams that want predictable costs and full ownership of their email data have no simple, modern option to run the same workflow on their own server.',
+      'Hosted transactional email APIs charge per message and keep sending infrastructure, logs, and credentials behind vendor-controlled systems. Running a reliable multi-tenant alternative yourself introduces real backend hazards: duplicate API retries causing double-sends, tenant SMTP secrets leaking or falling back to host credentials, SSRF against user-supplied webhook URLs and SMTP hosts, spoofed sending domains, and rate-limit bypasses across keys.',
     solution:
-      'Built Dispatchr as an open-source email platform that pairs a Hono REST API with a Postgres-backed job queue and a Next.js dashboard. Providers sit behind one send contract, so SMTP and Amazon SES can be swapped without changing the API. A Mailpit setup makes local development cost nothing.',
+      'Built as a full-stack TypeScript monorepo, Dispatchr separates API validation, database-backed job queuing, SMTP dispatch, and multi-tenant observability into independent services. The platform prioritizes security and reliability: atomic Postgres Idempotency-Key claiming, dual per-key/per-team rate limiting, SSRF-hardened webhook and SMTP connections, and fail-closed domain verification. It ships with Docker Compose for self-hosting, a cloud-ready dashboard/API split, and a zero-dependency TypeScript SDK (dispatchr-sdk).',
     architecture: {
       overview:
-        'The client calls the Hono API with an API key. The API validates the request, stores the email in Postgres and enqueues a job. A separate worker picks up jobs from pg-boss and sends them through the configured provider. The worker updates the status, and the Next.js dashboard reads that data to show logs and status.',
+        'A 7-workspace pnpm monorepo cleanly separates HTTP intake, durable pg-boss background processing, database schema/crypto helpers, SMTP transport, SSRF-safe webhook delivery, the Next.js 15 dashboard, and the zero-dependency dispatchr-sdk client.',
+      diagram: `Client / SDK / curl
+   │  POST /emails (Bearer re_... + Idempotency-Key)
+   ▼
+Hono REST API ──► Postgres (validate, rate-limit, atomic idempotency, emails, domains)
+   │                    │
+   │  enqueue job       ▼
+   └────────────► pg-boss Queue ──► Worker Service
+                                      ├── Decrypts workspace BYO-SMTP (AES-256-GCM)
+                                      ├── Sends MIME email (retries: 30s → 2m → 10m → 1h)
+                                      ├── Writes email_events & status to Postgres
+                                      └── Enqueues HMAC-signed webhook (SSRF-safe delivery)
+
+Next.js Dashboard (Better Auth / GitHub OAuth)
+   └── Manages workspaces, roles, BYO-SMTP, DNS TXT verification, keys, webhooks & live logs`,
+      monorepo: [
+        { path: 'apps/api', description: 'Hono REST API, rate limiting, DNS verification & tracking routes' },
+        { path: 'apps/worker', description: 'pg-boss email dispatch & webhook delivery workers' },
+        { path: 'apps/dashboard', description: 'Next.js 15 UI, auth, landing page & workspace API routes' },
+        { path: 'packages/db', description: 'Drizzle schema, AES-256-GCM crypto helper, migrations & seed' },
+        { path: 'packages/providers', description: 'EmailProvider abstraction & Nodemailer SMTP transport' },
+        { path: 'packages/webhooks', description: 'HMAC signing & SSRF-protected webhook HTTP client' },
+        { path: 'packages/sdk', description: 'Zero-dependency dispatchr-sdk TypeScript client (4.3 kB packed)' },
+      ],
       steps: [
         {
           number: '01',
-          title: 'Authenticated REST Request',
+          title: 'Validated Intake & Atomic Idempotency',
           description:
-            'The client sends a POST /emails request with an API key. The Hono API validates the key and the payload.'
+            'POST /emails validates payloads with Zod, enforces per-key and per-team sliding-window rate limits, and atomically claims Idempotency-Key inside a Postgres transaction with a SHA-256 request hash (409 on mismatch).',
         },
         {
           number: '02',
-          title: 'Store and Enqueue',
+          title: 'Durable pg-boss Queuing',
           description:
-            'The email is written to Postgres with Drizzle and a job is enqueued in pg-boss, so sends survive restarts and retry on failure.'
+            'Persisted email rows enqueue directly into pg-boss on PostgreSQL 16 (zero Redis dependency), supporting scheduled_at sends with cancellation before worker pickup.',
         },
         {
           number: '03',
-          title: 'Provider-Agnostic Delivery',
+          title: 'Encrypted BYO-SMTP Dispatch',
           description:
-            'A separate worker picks up jobs and sends each email through the configured provider, SMTP or Amazon SES, behind one send interface.'
+            'The worker checks suppression lists, re-validates the SMTP host against SSRF rules, decrypts the workspace relay (AES-256-GCM), and sends MIME mail with up to 5 attempts (30s → 2m → 10m → 1h backoff).',
         },
         {
           number: '04',
-          title: 'Status Tracking and Dashboard',
+          title: 'Events, Tracking & Signed Webhooks',
           description:
-            'The worker updates the email lifecycle (queued, sent, failed). The Next.js dashboard reads the data to show logs, API keys, domains and templates.'
-        }
-      ]
+            'Every state change writes email_events to Postgres, powering live polling across 8 dashboard pages, open/click tracking routes (/t/o/:id.gif, /t/c/:id), and HMAC-SHA256 webhooks with DNS IP pinning and one-click replay.',
+        },
+      ],
     },
     techStack: [
       {
-        name: 'Hono (TypeScript)',
-        role: 'REST API Layer',
-        reason: 'Fast, lightweight framework that runs cleanly in a pnpm monorepo and keeps the API surface small.'
+        name: 'TypeScript 5.8 · SQL · HTML/CSS',
+        role: 'Languages',
+        reason: 'Strict end-to-end typing across all 7 workspaces with 5 versioned Drizzle PostgreSQL SQL migrations (0000–0004).',
       },
       {
-        name: 'Next.js',
-        role: 'Dashboard',
-        reason: 'Manages API keys, domains and templates, and shows delivery logs and status at a glance.'
+        name: 'Next.js 15 · React · Tailwind CSS v4 · Better Auth',
+        role: 'Frontend & Auth',
+        reason: 'App Router dashboard across 8 pages with GitHub & Google OAuth (zero personal SMTP needed in OAuth-only mode) and @layer-safe Tailwind v4 styling.',
       },
       {
-        name: 'PostgreSQL + Drizzle ORM',
-        role: 'Database and Queue Store',
-        reason: 'One Postgres instance holds both app data and the job queue, so there is no Redis to run when self-hosting.'
+        name: 'Hono (Node.js 22+) · Zod',
+        role: 'Backend API',
+        reason: 'Fast, lightweight REST API covering 28 REST & tracking endpoints with strict payload validation, rate limiting, and DNS verification routes.',
       },
       {
-        name: 'pg-boss',
-        role: 'Job Queue and Worker',
-        reason: 'Retries failed sends and survives restarts, using Postgres only to keep infrastructure simple.'
+        name: 'PostgreSQL 16 · pg-boss · Drizzle ORM',
+        role: 'Queue & Database',
+        reason: 'Single durable source of truth handling transactional idempotency, relational state, and retryable background queues without requiring Redis.',
       },
       {
-        name: 'SMTP + Amazon SES',
-        role: 'Email Transport Providers',
-        reason: 'SMTP works out of the box, and SES slots in as a drop-in provider behind the same interface.'
+        name: 'Nodemailer · node:crypto · node:dns/promises',
+        role: 'Email & Security',
+        reason: 'BYO-SMTP MIME transport paired with AES-256-GCM credential encryption, SHA-256 API key/request hashing, HMAC-SHA256 webhook signing, and real TXT DNS verification.',
       },
       {
-        name: 'Mailpit + pnpm monorepo',
-        role: 'Local Dev Tooling',
-        reason: 'Runs the full flow locally with a catch-all inbox at no cost. Shared types and schema live in packages used by both apps.'
-      }
+        name: 'pnpm Workspaces · Vitest · Docker Compose · GitHub Actions',
+        role: 'Tooling & DevOps',
+        reason: 'Full CI verifying lint, build, strict typechecks, UTF-8 BOM checks, and 56/56 passing tests (api: 25, webhooks: 17, worker: 14). Deployed via Vercel, Neon, and Render.',
+      },
     ],
     engineeringChallenges: [
       {
-        challenge: 'Keeping Self-Hosting to One Dependency',
+        challenge: 'Duplicate API retries & race conditions',
         solution:
-          'Chose pg-boss over Redis and BullMQ so both data and the queue live in Postgres. There is no second service to deploy or monitor.'
+          'Wrapped Idempotency-Key claim + SHA-256 request hash check + emails insert inside a single Postgres transaction using ON CONFLICT DO NOTHING. Simultaneous duplicate calls serialize on the unique index; matching retries replay the original response and mismatched payloads return 409.',
       },
       {
-        challenge: 'Adding a Cloud Provider Without Touching Core Code',
+        challenge: 'Multi-tenant credential safety (BYO-SMTP)',
         solution:
-          'Built against SMTP and Mailpit first, then put providers behind a single send() interface. Amazon SES slotted in without changing the API or worker.'
+          'Encrypted SMTP passwords with AES-256-GCM (v1:<iv>:<tag>:<ciphertext>) using a shared ENCRYPTION_KEY, never returned them via API, and set ALLOW_GLOBAL_SMTP_FALLBACK=false so tenants never fall back to host .env credentials.',
       },
       {
-        challenge: 'Sharing Types and Schema Across the Monorepo',
+        challenge: 'SSRF risks in webhooks & user-supplied SMTP hosts',
         solution:
-          'Kept shared types and the Drizzle database schema in packages that both the API and dashboard import, so the contract stays in one place.'
-      }
+          'Validated URLs/hosts, resolved DNS, blocked private/loopback/link-local IP ranges, pinned resolved IPs for webhook delivery (re-validating redirects), and re-checked SMTP hosts at save, test, and worker send time to reduce DNS-rebinding risk.',
+      },
+      {
+        challenge: 'Preventing unverified signups & rate-limit bypass',
+        solution:
+          'Added GitHub/Google OAuth with optional OAuth-only mode (zero personal SMTP needed for auth), plus dual sliding-window rate limits per API key and per team so creating extra keys cannot bypass quotas.',
+      },
+      {
+        challenge: 'Domain ownership spoofing',
+        solution:
+          'Defaulted new domains to pending in strict mode (ALLOW_UNVERIFIED_DOMAINS=false) and implemented real TXT lookups via node:dns/promises checking for dispatchr-verify=<token> at _dispatchr.<domain>.',
+      },
+      {
+        challenge: 'Zero-cost cloud deployment & DNS/SMTP constraints',
+        solution:
+          'Combined API + worker into one Docker image (Dockerfile.render) with automatic migration startup (scripts/start-combined.mjs), documented Render free-tier SMTP port 25/465/587 restrictions transparently, and shipped docker-compose.prod.yml for unrestricted VPS self-hosting.',
+      },
+      {
+        challenge: 'Post-DATA SMTP connection drops (known edge case)',
+        solution:
+          'Currently treated like normal errors (retried up to 5 total attempts with lastError logged). Planned next step: pin a stable Message-ID per email row before sending and pause post-DATA drops in an explicit uncertain status for owner review.',
+      },
+      {
+        challenge: 'Tailwind v4 CSS cascade conflicts',
+        solution:
+          'Wrapped base element resets in @layer base and component classes in @layer components after diagnosing unlayered rules overriding utility classes on buttons and search inputs.',
+      },
     ],
     keyFeatures: [
-      'REST API: send emails with one authenticated POST /emails request and per-key authentication',
-      'Reliable queue: Postgres-backed jobs with pg-boss so sends retry on failure and survive restarts',
-      'Pluggable providers: SMTP out of the box, with Amazon SES as a drop-in provider behind one interface',
-      'Delivery tracking: every email moves through queued, sent and failed states with inspectable logs',
-      'Dashboard: manage API keys, view email logs and see status at a glance',
-      'Local development with Mailpit: full flow runs locally with a catch-all inbox and no cloud cost',
-      'Self-hostable: the whole system runs from one monorepo with a single database'
+      'Resend-Style Sending API: from, to, cc, bcc, reply_to, subject, html, text, custom headers, tags, and base64 attachments up to 45 MB body limit.',
+      'Scheduled Sends: Schedule emails via scheduled_at with cancellation before worker pickup.',
+      'Per-Workspace BYO-SMTP: Encrypted AES-256-GCM credential storage with live connection testing and global fallback disabled by default.',
+      'DNS TXT Verification & Tracking Toggles: Real _dispatchr.<domain> TXT ownership checks plus per-domain open/click tracking controls.',
+      'Scoped API Keys: Full or sending permissions stored strictly as SHA-256 hashes (plaintext shown once at creation).',
+      'Multi-User Team Workspaces: Role-based access control supporting owner, admin, and member roles.',
+      'Dual Sliding-Window Rate Limiting: Enforced both per API key and per team so extra keys cannot bypass quotas.',
+      'Suppression Lists: Checked automatically before every SMTP dispatch.',
+      'HMAC-Signed Webhooks: Secret rotation, SSRF-safe DNS-pinned HTTP delivery, delivery history, and one-click manual replay.',
+      'Open & Click Tracking: Approximate open pixel (/t/o/:id.gif) and click redirect (/t/c/:id) routes.',
+      'Sandboxed Previews & Live Dashboard: Isolated HTML previews (<iframe sandbox="">) and real-time polling across 8 dashboard pages.',
     ],
     results:
-      'Dispatchr provides a complete, self-hostable email workflow with no per-email pricing. Sends are queued and retried reliably, providers can be swapped or added through one interface, and the dashboard gives full delivery visibility.',
+      'Shipped a complete, MIT-licensed, self-hostable multi-tenant email platform from scratch as a clean TypeScript monorepo — passing 56/56 unit & integration tests across 10 suites, CI lint/build/typecheck/UTF-8 BOM validation across all 7 workspaces, and deployed live on Vercel, Neon, and Render.',
+    outcomes: [
+      'Shipped a complete, MIT-licensed, self-hostable multi-tenant email platform from scratch as a clean TypeScript monorepo.',
+      'Deployed a live, responsive web dashboard and API (Neon + Render + Vercel) with GitHub OAuth sign-in and automated GitHub Actions CI (56/56 tests, lint, build, strict typecheck, and UTF-8 BOM validation).',
+      'Documented real-world infrastructure trade-offs honestly (free-tier SMTP port restrictions, cold starts, and at-least-once SMTP retry semantics).',
+      'Prepared a zero-dependency TypeScript SDK (dispatchr-sdk — 4.3 kB packed / 14.4 kB unpacked) synced with the live API endpoints and ready to publish to npm.',
+    ],
     systemSpecs: [
-      { label: 'API LAYER', value: 'Hono', note: 'TypeScript API with per-key authentication' },
-      { label: 'QUEUE', value: 'pg-boss', note: 'Postgres-backed jobs with retries and restart safety' },
-      { label: 'PROVIDERS', value: 'SMTP + SES', note: 'Pluggable send() interface for each provider' },
-      { label: 'DATABASE', value: 'PostgreSQL', note: 'Drizzle ORM schema shared across the monorepo' }
+      { label: 'TEST SUITE', value: '56 / 56 Pass', note: 'api: 25 · webhooks: 17 · worker: 14 (10 suites)' },
+      { label: 'API SURFACE', value: '28 Endpoints', note: 'REST + tracking routes (+ dashboard session API)' },
+      { label: 'SDK PACKAGE', value: '0 Runtime Deps', note: 'dispatchr-sdk (4.3 kB packed / 14.4 kB unpacked)' },
+      { label: 'RETRY POLICY', value: '5 Attempts', note: 'Exponential backoff: 30s → 2m → 10m → 1h' },
     ],
     codeSnippet: {
       language: 'typescript',
-      caption: 'Send an email with one authenticated API request',
-      code: `const res = await fetch('http://localhost:3000/emails', {
+      caption: 'Send an idempotent transactional email with the Dispatchr REST API',
+      code: `const res = await fetch('https://api.yourdomain.com/emails', {
   method: 'POST',
   headers: {
-    'Authorization': 'Bearer ' + process.env.DISPATCHR_API_KEY,
+    'Authorization': 'Bearer re_' + process.env.DISPATCHR_API_KEY,
+    'Idempotency-Key': 'welcome-user-1042',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
     from: 'hello@yourdomain.com',
-    to: 'user@example.com',
-    subject: 'Welcome',
-    html: '<p>Your account is ready.</p>',
+    to: ['user@example.com'],
+    subject: 'Welcome to Dispatchr',
+    html: '<p>Your workspace is ready.</p>',
   }),
 })
 
@@ -468,9 +581,17 @@ const email = await res.json()
 // { id, status: 'queued', ... }`,
     },
     lessonsLearned: [
-      'Using Postgres as both the data store and the queue removes an entire service from self-hosting.',
-      'A single send() provider contract keeps the API and worker independent of any email vendor.',
-      'Starting with SMTP and Mailpit kept development free and made the SES provider a small addition.',
+      'Transactional idempotency in Postgres (ON CONFLICT DO NOTHING + SHA-256 request hash) eliminates race-condition double sends without extra coordination services.',
+      'Distributed SMTP failure semantics require honesty around at-least-once delivery vs. post-DATA uncertain states.',
+      'SSRF defense demands DNS resolution checks plus IP pinning at webhook delivery and re-checks on SMTP save, test, and send to mitigate DNS rebinding.',
+      'Multi-tenant secret encryption (AES-256-GCM) should fail closed with global SMTP fallback disabled by default.',
+      'Tailwind v4 cascade specificity requires wrapping base resets in @layer base so utility classes keep winning.',
+    ],
+    roadmap: [
+      'Pin stable Message-ID per email row + explicit uncertain status for post-DATA SMTP drops',
+      'Optional HTTP email provider adapter (Resend / Brevo REST over port 443) for hosts blocking SMTP ports',
+      'Publish dispatchr-sdk to npm',
+      'Optional team invite email flow & Open Graph preview image',
     ],
   },
 

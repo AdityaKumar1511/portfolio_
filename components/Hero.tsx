@@ -13,6 +13,8 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'GitHub', href: '#github' },
+  { label: 'CP', href: '#leetcode' },
 ]
 
 const PILLARS = [
@@ -135,33 +137,77 @@ export default function Hero() {
               ))}
             </div>
 
-            <a
-              href="#contact"
-              className="hr-nav-cta"
-              onClick={(e) => handleNavClick(e, '#contact')}
-            >
-              <span className="hr-nav-cta-text">Get in touch</span>
-              <span className="hr-nav-cta-circle" aria-hidden="true">
-                <svg className="hr-nav-cta-arrow hr-nav-cta-arrow--out" width="14" height="14" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <svg className="hr-nav-cta-arrow hr-nav-cta-arrow--in" width="14" height="14" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </a>
+            <div className="hr-nav-actions">
+              <a
+                href={meta.resumeUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="hr-nav-resume"
+                data-cursor="PDF"
+              >
+                <span className="hr-nav-resume-text">Resume</span>
+                <span className="hr-nav-resume-circle" aria-hidden="true">
+                  <svg
+                    className="hr-nav-resume-arrow hr-nav-resume-arrow--out"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                  >
+                    <path
+                      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <svg
+                    className="hr-nav-resume-arrow hr-nav-resume-arrow--in"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                  >
+                    <path
+                      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+
+              <a
+                href="#contact"
+                className="hr-nav-cta"
+                onClick={(e) => handleNavClick(e, '#contact')}
+              >
+                <span className="hr-nav-cta-text">Get in touch</span>
+                <span className="hr-nav-cta-circle" aria-hidden="true">
+                  <svg className="hr-nav-cta-arrow hr-nav-cta-arrow--out" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <svg className="hr-nav-cta-arrow hr-nav-cta-arrow--in" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+            </div>
           </div>
         </nav>
 
@@ -376,13 +422,13 @@ export default function Hero() {
         .hr-nav-right {
           display: flex;
           align-items: center;
-          gap: clamp(1.25rem, 2.6vw, 2.5rem);
+          gap: clamp(1rem, 2.2vw, 2.25rem);
         }
 
         .hr-nav-links {
           display: flex;
           align-items: center;
-          gap: clamp(1.1rem, 2.2vw, 2.1rem);
+          gap: clamp(0.95rem, 1.8vw, 1.85rem);
         }
 
         .hr-nav-link {
@@ -397,6 +443,107 @@ export default function Hero() {
         }
         .hr-nav-link:hover {
           color: #ffffff;
+        }
+
+        .hr-nav-actions {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .hr-nav-resume {
+          position: relative;
+          overflow: hidden;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 4px 4px 4px 18px;
+          background: #140604;
+          border: 1px solid rgba(255, 248, 242, 0.22);
+          color: #fffaf5;
+          border-radius: 999px;
+          font-family: var(--font-sans), system-ui, sans-serif;
+          font-size: 0.82rem;
+          font-weight: 600;
+          letter-spacing: -0.01em;
+          text-decoration: none;
+          white-space: nowrap;
+          isolation: isolate;
+          transition:
+            transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+            color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hr-nav-resume::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          right: 4px;
+          width: 30px;
+          height: 30px;
+          border-radius: 999px;
+          background: #f55a14;
+          transform: translateY(-50%) scale(1);
+          transition:
+            width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+            height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+            right 420ms cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: 0;
+        }
+
+        .hr-nav-resume:hover {
+          color: #fffaf5;
+          border-color: #f55a14;
+          transform: translateY(-1px);
+        }
+        .hr-nav-resume:active {
+          transform: translateY(0) scale(0.96);
+        }
+        .hr-nav-resume:hover::before {
+          right: 0;
+          width: 100%;
+          height: 100%;
+        }
+
+        .hr-nav-resume-text {
+          position: relative;
+          z-index: 1;
+        }
+
+        .hr-nav-resume-circle {
+          position: relative;
+          z-index: 1;
+          width: 30px;
+          height: 30px;
+          border-radius: 999px;
+          overflow: hidden;
+          color: #ffffff;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+
+        .hr-nav-resume-arrow {
+          position: absolute;
+          transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+        }
+        .hr-nav-resume-arrow--out {
+          transform: translate(0, 0);
+          opacity: 1;
+        }
+        .hr-nav-resume-arrow--in {
+          transform: translate(-140%, 140%);
+          opacity: 0;
+        }
+        .hr-nav-resume:hover .hr-nav-resume-arrow--out {
+          transform: translate(140%, -140%);
+          opacity: 0;
+        }
+        .hr-nav-resume:hover .hr-nav-resume-arrow--in {
+          transform: translate(0, 0);
+          opacity: 1;
         }
 
         .hr-nav-cta {
@@ -652,6 +799,12 @@ export default function Hero() {
           }
         }
 
+        @media (max-width: 900px) {
+          .hr-nav-links {
+            display: none;
+          }
+        }
+
         /* ── Mobile ── */
         @media (max-width: 640px) {
           .hr-section {
@@ -665,6 +818,27 @@ export default function Hero() {
 
           .hr-nav-links {
             display: none;
+          }
+
+          .hr-nav-actions {
+            gap: 8px;
+          }
+
+          .hr-nav-resume {
+            padding: 3px 3px 3px 14px;
+            font-size: 0.78rem;
+            gap: 8px;
+          }
+
+          .hr-nav-resume-circle {
+            width: 26px;
+            height: 26px;
+          }
+
+          .hr-nav-resume::before {
+            width: 26px;
+            height: 26px;
+            right: 3px;
           }
 
           .hr-nav-cta {
@@ -743,6 +917,10 @@ export default function Hero() {
             transform: none !important;
           }
           .hr-nav-link,
+          .hr-nav-resume,
+          .hr-nav-resume::before,
+          .hr-nav-resume-arrow,
+          .hr-nav-resume-circle,
           .hr-nav-cta,
           .hr-nav-cta::before,
           .hr-nav-cta-arrow,

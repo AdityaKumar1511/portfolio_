@@ -2,42 +2,43 @@
   {
     "slug": "dispatchr",
     "name": "Dispatchr",
-    "status": "shipped",
-    "statusLabel": "Open Source",
-    "category": "Open Source · API",
-    "description": "Free, self-hostable transactional email platform. Send email through a simple REST API and track delivery in a dashboard, on plain SMTP or Amazon SES.",
-    "shortDescription": "Open-source, self-hostable email API with a REST endpoint, Postgres queue and dashboard.",
+    "status": "live",
+    "statusLabel": "Open Source · MIT",
+    "category": "Open Source · Email API",
+    "description": "Dispatchr is a self-hosted, open-source transactional email API that gives developers a Resend-style REST workflow on infrastructure they own. Each workspace connects its own encrypted SMTP relay (AES-256-GCM), verifies sending domains via DNS TXT records, and tracks deliveries through a live Next.js dashboard. It decouples fast HTTP intake from durable async delivery using PostgreSQL and pg-boss, complete with idempotent retries, rate limiting, and HMAC-signed webhooks.",
+    "shortDescription": "Self-hosted, open-source, Resend-style transactional email API with multi-tenant BYO-SMTP.",
     "year": "2026",
     "tech": [
-      "TypeScript",
+      "TypeScript 5.8",
+      "Next.js 15",
       "Hono",
-      "Next.js",
-      "PostgreSQL",
-      "Drizzle",
+      "PostgreSQL 16",
       "pg-boss",
-      "SMTP",
-      "SES"
+      "Drizzle ORM",
+      "Nodemailer",
+      "Docker"
     ],
-    "impact": "Runs the full Resend-style email workflow on your own server with no per-email pricing",
+    "impact": "Multi-tenant BYO-SMTP transactional email API with atomic idempotency, DNS TXT verification, and HMAC-signed SSRF-safe webhooks",
     "impactStats": [
       {
-        "value": "1",
-        "label": "Request to send"
+        "value": "56/56",
+        "label": "Tests passing"
+      },
+      {
+        "value": "28",
+        "label": "REST endpoints"
       },
       {
         "value": "0",
-        "label": "Per-email pricing"
-      },
-      {
-        "value": "100%",
-        "label": "Self-hostable"
+        "label": "SDK dependencies"
       }
     ],
-    "liveUrl": "",
+    "liveUrl": "https://dispatchr-mauve.vercel.app/",
     "repoUrl": "https://github.com/AdityaKumar1511/dispatchr",
-    "thumbnail": null,
+    "thumbnail": "/projects/dispatchr-desktop.jpg",
+    "mobileThumbnail": "/projects/dispatchr-mobile.jpg",
     "featured": true,
-    "heroDescription": "Open-source, self-hostable email API",
+    "heroDescription": "Self-hosted, open-source, Resend-style transactional email API",
     "heroTech": [
       "TypeScript",
       "Hono",

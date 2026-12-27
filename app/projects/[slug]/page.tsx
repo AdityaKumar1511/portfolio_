@@ -7,6 +7,7 @@ import projectsData from '@/data/projects.json'
 import meta from '@/data/meta.json'
 import socialsData from '@/data/socials.json'
 import ProjectPreview from '@/components/ProjectPreview'
+import DispatchrArchitecture from '@/components/DispatchrArchitecture'
 import { ArrowUpRight, ArrowLeft } from '@/components/ArrowIcon'
 
 interface PageProps {
@@ -76,7 +77,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
     statusLabel: study.statusLabel,
   }
 
+  const previewProject = {
+    ...rawProject,
+    thumbnail: study.thumbnail ?? rawProject.thumbnail ?? null,
+    mobileThumbnail: study.mobileThumbnail ?? null,
+    tech: study.techStack.map((t) => t.name),
+  }
+
   const stackList = study.techStack.map((t) => t.name).join(', ')
+  const clientLabel = study.client ?? 'Independent / Open Source'
+  const roleLabel = study.role ?? 'Creator & Lead Engineer'
 
   return (
     <div className="cs-root" id="main-content">
@@ -100,6 +110,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <h1 className="cs-title">{study.title}</h1>
 
           <p className="cs-lede">{study.subtitle}</p>
+
+          {study.themes && study.themes.length > 0 ? (
+            <ul className="cs-themes" aria-label="Project themes and tracks">
+              {study.themes.map((theme) => (
+                <li key={theme} className="cs-theme-pill">
+                  {theme}
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
           <div className="cs-actions">
             {study.liveUrl ? (
@@ -131,16 +151,21 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
         </header>
 
-        {/* ── PREVIEW ── */}
-        <section className="cs-shot" aria-label="Project preview">
-          <ProjectPreview project={rawProject} device="laptop" />
+        {/* ── PREVIEW (DESKTOP + MOBILE SIDE BY SIDE) ── */}
+        <section className="cs-shot cs-shot--pair" aria-label="Desktop and mobile project previews">
+          <div className="cs-shot-laptop">
+            <ProjectPreview project={previewProject} device="laptop" />
+          </div>
+          <div className="cs-shot-phone">
+            <ProjectPreview project={previewProject} device="phone" />
+          </div>
         </section>
 
         {/* ── META ROW ── */}
         <section className="cs-meta" aria-label="Project details">
           <div className="cs-meta-cell">
             <span className="cs-meta-label">CLIENT</span>
-            <span className="cs-meta-value">Independent / Open Source</span>
+            <span className="cs-meta-value">{clientLabel}</span>
           </div>
           <div className="cs-meta-cell">
             <span className="cs-meta-label">STACK</span>
@@ -152,9 +177,45 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
           <div className="cs-meta-cell">
             <span className="cs-meta-label">ROLE</span>
-            <span className="cs-meta-value">Creator &amp; Lead Engineer</span>
+            <span className="cs-meta-value">{roleLabel}</span>
           </div>
         </section>
+
+        {/* ── OVERVIEW & KEY FEATURES ── */}
+        {study.highlights && study.highlights.length > 0 ? (
+          <section className="cs-rows" aria-label="Overview and key features">
+            <div className="cs-row">
+              <span className="cs-row-label">
+                <span className="cs-dash" aria-hidden="true" />
+                OVERVIEW
+              </span>
+              <div className="cs-row-body">
+                <p className="cs-row-text">{study.overview}</p>
+                {study.statusNote ? (
+                  <p className="cs-status-note">{study.statusNote}</p>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="cs-row">
+              <span className="cs-row-label">
+                <span className="cs-dash" aria-hidden="true" />
+                KEY FEATURES
+              </span>
+              <div className="cs-highlights">
+                {study.highlights.map((item, i) => (
+                  <article key={item.title} className="cs-highlight">
+                    <span className="cs-step-num">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3 className="cs-step-title">{item.title}</h3>
+                      <p className="cs-step-desc">{item.detail}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {/* ── STORY ROWS ── */}
         <section className="cs-rows" aria-label="Case study">
@@ -181,6 +242,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </span>
             <div className="cs-row-body">
               <p className="cs-row-text">{study.architecture.overview}</p>
+              {study.slug === 'dispatchr' ? (
+                <DispatchrArchitecture />
+              ) : study.architecture.diagram ? (
+                <pre className="cs-diagram" aria-label="Architecture diagram">
+                  <code>{study.architecture.diagram}</code>
+                </pre>
+              ) : null}
               <ol className="cs-steps">
                 {study.architecture.steps.map((step) => (
                   <li key={step.number} className="cs-step">
@@ -192,15 +260,54 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   </li>
                 ))}
               </ol>
+              {study.architecture.monorepo && study.architecture.monorepo.length > 0 ? (
+                <div className="cs-monorepo">
+                  <span className="cs-sublabel">MONOREPO LAYOUT ({study.architecture.monorepo.length} PACKAGES / APPS)</span>
+                  <ul className="cs-mono-list">
+                    {study.architecture.monorepo.map((pkg) => (
+                      <li key={pkg.path} className="cs-mono-item">
+                        <code className="cs-mono-path">{pkg.path}</code>
+                        <span className="cs-mono-desc">{pkg.description}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
           </div>
+
+          {study.engineeringChallenges && study.engineeringChallenges.length > 0 ? (
+            <div className="cs-row">
+              <span className="cs-row-label">
+                <span className="cs-dash" aria-hidden="true" />
+                CHALLENGES &amp; SOLUTIONS
+              </span>
+              <div className="cs-challenges">
+                {study.engineeringChallenges.map((item, i) => (
+                  <div key={i} className="cs-challenge-row">
+                    <strong className="cs-challenge-title">{item.challenge}</strong>
+                    <p className="cs-challenge-solution">{item.solution}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <div className="cs-row">
             <span className="cs-row-label">
               <span className="cs-dash" aria-hidden="true" />
               OUTCOME
             </span>
-            <p className="cs-row-text">{study.results}</p>
+            <div className="cs-row-body">
+              <p className="cs-row-text">{study.results}</p>
+              {study.outcomes && study.outcomes.length > 0 ? (
+                <ul className="cs-bullet-list">
+                  {study.outcomes.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
           </div>
         </section>
 
@@ -221,11 +328,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
               )
             })}
           </div>
-        </section>
-
-        {/* ── SECOND PREVIEW ── */}
-        <section className="cs-shot cs-shot--phone" aria-label="Project preview">
-          <ProjectPreview project={rawProject} device="phone" />
         </section>
 
         {/* ── STACK ── */}
@@ -262,6 +364,40 @@ export default async function CaseStudyPage({ params }: PageProps) {
             ))}
           </div>
         </section>
+
+        {/* ── LEARNINGS & ROADMAP ── */}
+        {(study.lessonsLearned && study.lessonsLearned.length > 0) ||
+        (study.roadmap && study.roadmap.length > 0) ? (
+          <section className="cs-rows" aria-label="Learnings and roadmap">
+            {study.lessonsLearned && study.lessonsLearned.length > 0 ? (
+              <div className="cs-row">
+                <span className="cs-row-label">
+                  <span className="cs-dash" aria-hidden="true" />
+                  KEY LEARNINGS
+                </span>
+                <ul className="cs-bullet-list">
+                  {study.lessonsLearned.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {study.roadmap && study.roadmap.length > 0 ? (
+              <div className="cs-row">
+                <span className="cs-row-label">
+                  <span className="cs-dash" aria-hidden="true" />
+                  WHAT&apos;S NEXT
+                </span>
+                <ul className="cs-bullet-list">
+                  {study.roadmap.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
         {/* ── NEXT BUILD ── */}
         <section className="cs-next" aria-label="Next project">
@@ -321,7 +457,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
           justify-content: space-between;
           gap: 1rem;
           padding: 22px clamp(1.25rem, 4vw, 3.5rem);
-          padding-right: clamp(150px, 16vw, 190px);
           background: linear-gradient(to bottom, rgba(5, 5, 5, 0.92), rgba(5, 5, 5, 0));
           font-family: var(--font-mono), monospace;
           font-size: 10px;
@@ -334,6 +469,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           display: inline-flex;
           align-items: center;
           gap: 8px;
+          flex-shrink: 0;
           color: rgba(242, 240, 236, 0.82);
           text-decoration: none;
           transition: color 200ms ease;
@@ -345,6 +481,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
         .cs-topbar-title {
           color: rgba(242, 240, 236, 0.72);
+          text-align: right;
+          white-space: nowrap;
         }
 
         /* ── MAIN SHELL ── */
@@ -382,21 +520,179 @@ export default async function CaseStudyPage({ params }: PageProps) {
         }
 
         .cs-title {
-          margin: 0 0 clamp(1.25rem, 3vh, 2rem);
+          margin: 0 0 clamp(1.75rem, 4.2vh, 2.75rem);
           font-family: var(--font-display), var(--font-sans), sans-serif;
           font-size: clamp(3.5rem, 11vw, 9rem);
           font-weight: 700;
-          line-height: 0.92;
+          line-height: 1.02;
           letter-spacing: -0.035em;
           color: #ffffff;
         }
 
         .cs-lede {
-          margin: 0 0 clamp(1.75rem, 4vh, 2.5rem);
+          margin: 0 0 clamp(1.25rem, 3vh, 1.75rem);
           max-width: 62ch;
           font-size: clamp(1rem, 1.35vw, 1.2rem);
           line-height: 1.6;
           color: rgba(242, 240, 236, 0.72);
+        }
+
+        .cs-themes {
+          list-style: none;
+          margin: 0 0 clamp(1.75rem, 4vh, 2.5rem);
+          padding: 0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .cs-theme-pill {
+          padding: 6px 12px;
+          border: 1px solid rgba(242, 240, 236, 0.16);
+          border-radius: 999px;
+          background: rgba(242, 240, 236, 0.03);
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
+          font-weight: 500;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: rgba(242, 240, 236, 0.78);
+        }
+
+        .cs-status-note {
+          margin: 0;
+          padding: 0.9rem 1.1rem;
+          border-left: 2px solid #ff5a2e;
+          background: rgba(255, 90, 46, 0.06);
+          font-family: var(--font-mono), monospace;
+          font-size: 10.5px;
+          line-height: 1.6;
+          letter-spacing: 0.04em;
+          color: rgba(242, 240, 236, 0.8);
+        }
+
+        .cs-highlights {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .cs-highlight {
+          display: flex;
+          gap: 16px;
+          padding: 1.25rem 1.35rem;
+          border: 1px solid rgba(242, 240, 236, 0.12);
+          border-radius: 10px;
+          background: rgba(242, 240, 236, 0.02);
+        }
+
+        .cs-diagram {
+          margin: 0;
+          padding: 1.25rem 1.4rem;
+          border: 1px solid rgba(242, 240, 236, 0.14);
+          border-radius: 10px;
+          background: #0b0b0e;
+          overflow-x: auto;
+          font-family: var(--font-mono), monospace;
+          font-size: 11.5px;
+          line-height: 1.65;
+          color: rgba(242, 240, 236, 0.86);
+        }
+
+        .cs-monorepo {
+          display: flex;
+          flex-direction: column;
+          gap: 0.85rem;
+        }
+
+        .cs-sublabel {
+          font-family: var(--font-mono), monospace;
+          font-size: 9.5px;
+          font-weight: 600;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: rgba(242, 240, 236, 0.5);
+        }
+
+        .cs-mono-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          border-top: 1px solid rgba(242, 240, 236, 0.1);
+        }
+
+        .cs-mono-item {
+          display: grid;
+          grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+          gap: 8px 20px;
+          padding: 0.85rem 0;
+          border-bottom: 1px solid rgba(242, 240, 236, 0.1);
+          align-items: baseline;
+        }
+
+        .cs-mono-path {
+          font-family: var(--font-mono), monospace;
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #ff5a2e;
+        }
+
+        .cs-mono-desc {
+          font-size: 0.9rem;
+          line-height: 1.5;
+          color: rgba(242, 240, 236, 0.7);
+        }
+
+        .cs-challenges {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .cs-challenge-row {
+          display: grid;
+          grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+          gap: 8px 28px;
+          padding: 1.15rem 0;
+          border-bottom: 1px solid rgba(242, 240, 236, 0.1);
+          align-items: baseline;
+        }
+
+        .cs-challenge-row:first-child {
+          padding-top: 0.25rem;
+        }
+
+        .cs-challenge-row:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+
+        .cs-challenge-title {
+          font-size: 0.95rem;
+          font-weight: 600;
+          line-height: 1.45;
+          color: #ffffff;
+        }
+
+        .cs-challenge-solution {
+          margin: 0;
+          font-size: 0.9rem;
+          line-height: 1.62;
+          color: rgba(242, 240, 236, 0.68);
+        }
+
+        .cs-bullet-list {
+          margin: 0;
+          padding: 0 0 0 1.2rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          font-size: 0.95rem;
+          line-height: 1.62;
+          color: rgba(242, 240, 236, 0.76);
+        }
+
+        .cs-bullet-list li::marker {
+          color: #ff5a2e;
         }
 
         .cs-actions {
@@ -462,10 +758,20 @@ export default async function CaseStudyPage({ params }: PageProps) {
           overflow: hidden;
         }
 
-        .cs-shot--phone {
-          display: flex;
-          justify-content: center;
+        .cs-shot--pair {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(190px, 235px);
+          align-items: center;
+          gap: clamp(1rem, 2.5vw, 2rem);
           background: #08080a;
+        }
+
+        .cs-shot-laptop,
+        .cs-shot-phone {
+          min-width: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         /* ── META ROW ── */
@@ -796,6 +1102,17 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
         /* ── RESPONSIVE ── */
         @media (max-width: 900px) {
+          .cs-shot--pair {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+          }
+
+          .cs-shot-phone {
+            max-width: 240px;
+            margin: 0 auto;
+            width: 100%;
+          }
+
           .cs-meta {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
@@ -827,6 +1144,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
           .cs-steps,
           .cs-caps-grid {
             grid-template-columns: 1fr;
+          }
+
+          .cs-mono-item,
+          .cs-challenge-row {
+            grid-template-columns: 1fr;
+            gap: 6px;
           }
 
           .cs-footer {
