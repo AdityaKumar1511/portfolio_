@@ -6,7 +6,6 @@ import Magnetic from '@/components/Magnetic'
 import SmoothScroll from '@/components/SmoothScroll'
 import DraftingBackground from '@/components/DraftingBackground'
 import Preloader from '@/components/Preloader'
-import RouteTransition from '@/components/RouteTransition'
 import meta from '@/data/meta.json'
 import 'lenis/dist/lenis.css'
 import './globals.css'
@@ -68,13 +67,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body style={{ fontFamily: 'var(--font-sans), system-ui, sans-serif' }}>
         <Preloader />
-        <RouteTransition />
         <DraftingBackground />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
         <noscript>
-          <style>{`.fade-in { opacity: 1 !important; transform: none !important; clip-path: none !important; }`}</style>
+          <style>{`.monument-preloader { display: none !important; } .fade-in { opacity: 1 !important; transform: none !important; clip-path: none !important; }`}</style>
         </noscript>
         <CustomCursor />
         <Magnetic />

@@ -45,7 +45,15 @@ export default function Hero() {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (reduced) return
 
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 0.08 })
+      const preloaderActive =
+        Boolean(document.querySelector('.monument-preloader')) &&
+        !(window as Window & { __akPreloaderDone?: boolean }).__akPreloaderDone
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'power4.out' },
+        delay: preloaderActive ? 0.12 : 0.08,
+        paused: preloaderActive,
+      })
 
       tl.fromTo(
         '.hr-nav',
@@ -82,6 +90,26 @@ export default function Hero() {
           { opacity: 1, y: 0, duration: 0.55, stagger: 0.06 },
           '-=0.5'
         )
+
+      if (!preloaderActive) return
+
+      const startReveal = () => {
+        tl.play()
+      }
+
+      window.addEventListener('ak:preloader-reveal', startReveal, { once: true })
+
+      // Safety fallback in case the preloader unmounts before event delivery
+      const fallbackTimer = window.setTimeout(() => {
+        if (!document.querySelector('.monument-preloader')) {
+          tl.play()
+        }
+      }, 5000)
+
+      return () => {
+        window.removeEventListener('ak:preloader-reveal', startReveal)
+        window.clearTimeout(fallbackTimer)
+      }
     },
     { scope: containerRef }
   )
