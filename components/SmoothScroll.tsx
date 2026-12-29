@@ -1,16 +1,48 @@
 'use client'
 
-import { ReactNode, useEffect, useRef } from 'react'
-import { ReactLenis, type LenisRef } from 'lenis/react'
+import { ReactNode, useEffect, useRef, useSyncExternalStore } from 'react'
+import { ReactLenis, useLenis, type LenisRef } from 'lenis/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function SmoothScroll({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null)
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+
+function subscribeReducedMotion(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches
+}
+
+function LenisScrollTriggerSync() {
+  const lenis = useLenis(() => {
+    ScrollTrigger.update()
+  })
 
   useEffect(() => {
+    if (!lenis) return
+    ScrollTrigger.refresh()
+  }, [lenis])
+
+  return null
+}
+
+export default function SmoothScroll({ children }: { children: ReactNode }) {
+  const lenisRef = useRef<LenisRef>(null)
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  )
+
+  useEffect(() => {
+    if (prefersReducedMotion) return
+
     const update = (time: number) => {
       lenisRef.current?.lenis?.raf(time * 1000)
     }
@@ -21,20 +53,11 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     return () => {
       gsap.ticker.remove(update)
     }
-  }, [])
+  }, [prefersReducedMotion])
 
-  useEffect(() => {
-    const lenis = lenisRef.current?.lenis
-    if (!lenis) return
-
-    const onScroll = () => ScrollTrigger.update()
-    lenis.on('scroll', onScroll)
-    ScrollTrigger.refresh()
-
-    return () => {
-      lenis.off('scroll', onScroll)
-    }
-  }, [])
+  if (prefersReducedMotion) {
+    return <>{children}</>
+  }
 
   return (
     <ReactLenis
@@ -47,6 +70,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
         autoRaf: false,
       }}
     >
+      <LenisScrollTriggerSync />
       {children}
     </ReactLenis>
   )

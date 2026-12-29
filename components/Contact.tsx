@@ -38,7 +38,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact-section">
+    <section id="contact" className="contact-section" aria-label="Contact information">
       <VectorGrid color="rgba(2, 2, 2, 0.08)" breaks={3} xGap={28} interactive />
 
       <div className="contact-shell">

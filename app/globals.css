@@ -382,6 +382,50 @@ body.has-custom-cursor * {
   opacity: 0 !important;
 }
 
+/* ── SCROLL-SCRUBBED POLYGON SECTION CURTAIN ── */
+.section-curtain {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: clamp(76px, 10.5vw, 148px);
+  margin-top: -1px;
+  margin-bottom: -1px;
+  background: var(--curtain-from);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.section-curtain__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  bottom: -2px;
+  background: var(--curtain-to);
+  --y1: 0.84;
+  --y2: 0.24;
+  --y3: 0.62;
+  --y4: 0.36;
+  --y5: 0.76;
+  clip-path: polygon(
+    0% calc(var(--y1) * 100%),
+    25% calc(var(--y2) * 100%),
+    55% calc(var(--y3) * 100%),
+    75% calc(var(--y4) * 100%),
+    100% calc(var(--y5) * 100%),
+    100% 100%,
+    0% 100%
+  );
+  will-change: clip-path;
+}
+
+@media (max-width: 1024px) {
+  .section-curtain {
+    background: var(--curtain-from-mobile);
+    height: clamp(56px, 12vw, 96px);
+  }
+}
+
 /* Section height rhythm */
 .experience-section,
 .projects-section,

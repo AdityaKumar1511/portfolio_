@@ -662,7 +662,7 @@ export default function CP({ initialData }: { initialData?: CPData }) {
     : 'OFFLINE SNAPSHOT'
 
   return (
-    <section id="leetcode" className="cp-section">
+    <section id="leetcode" className="cp-section" aria-label="Competitive programming stats">
       <div className="cp-shell">
       <FadeIn>
         <div className="cp-header">

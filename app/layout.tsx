@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable}`}
     >
-      <body style={{ fontFamily: 'var(--font-sans), system-ui, sans-serif' }}>
+      <body>
         <Preloader />
         <DraftingBackground />
         <a href="#main-content" className="skip-link">

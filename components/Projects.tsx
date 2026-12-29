@@ -357,7 +357,7 @@ function SitePreview({ project, device }: { project: Project; device: 'desktop' 
                 ? '(max-width: 980px) 92vw, 640px'
                 : '(max-width: 980px) 26vw, 155px'
             }
-            className="ps-real-img--cover"
+            className={device === 'desktop' ? 'ps-real-img--contain' : 'ps-real-img--cover'}
           />
         </div>
       </div>
@@ -432,13 +432,11 @@ function SitePreview({ project, device }: { project: Project; device: 'desktop' 
 }
 
 function Mockups({ project }: { project: Project }) {
-  const desktopOnly = Boolean(project.desktopOnly)
-
   return (
     <div className="ps-mockups">
-      <div className={`ps-mockup-group${desktopOnly ? ' ps-mockup-group--single' : ''}`}>
-        {/* Laptop */}
-        <figure className={`ps-laptop${desktopOnly ? ' ps-laptop--full' : ''}`}>
+      <div className="ps-mockup-group ps-mockup-group--single">
+        {/* Desktop-only laptop frame across all project cards for consistent height */}
+        <figure className="ps-laptop ps-laptop--full">
           <div className="ps-laptop-screen">
             <div className="ps-browser-chrome">
               <span className="ps-dots" aria-hidden="true">
@@ -448,7 +446,7 @@ function Mockups({ project }: { project: Project }) {
               </span>
               <span className="ps-url-pill">{displayUrl(project.url, project.slug)}</span>
             </div>
-            <div className={`ps-screen-area${desktopOnly ? ' ps-screen-area--fit' : ''}`}>
+            <div className={`ps-screen-area${project.desktopImage ? ' ps-screen-area--image' : ''}`}>
               <SitePreview project={project} device="desktop" />
             </div>
           </div>
@@ -456,19 +454,6 @@ function Mockups({ project }: { project: Project }) {
             <span className="ps-laptop-notch" />
           </div>
         </figure>
-
-        {/* Phone */}
-        {!desktopOnly ? (
-          <figure className="ps-phone">
-            <div className="ps-phone-frame">
-              <span className="ps-island" aria-hidden="true" />
-              <div className="ps-phone-screen">
-                <SitePreview project={project} device="mobile" />
-              </div>
-              <span className="ps-home-indicator" aria-hidden="true" />
-            </div>
-          </figure>
-        ) : null}
       </div>
     </div>
   )
@@ -1218,8 +1203,7 @@ export default function Projects() {
           overflow: hidden;
         }
 
-        .ps-screen-area--fit {
-          aspect-ratio: 1920 / 893;
+        .ps-screen-area--image {
           background: #ffffff;
           border: 0;
         }
@@ -1253,6 +1237,11 @@ export default function Projects() {
         .ps-real-img--cover {
           object-fit: cover;
           object-position: top center;
+        }
+
+        .ps-real-img--contain {
+          object-fit: contain;
+          object-position: center;
         }
 
         .ps-laptop-base {

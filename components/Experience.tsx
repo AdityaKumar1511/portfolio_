@@ -48,7 +48,7 @@ export default function Experience() {
   )
 
   return (
-    <section id="experience" ref={sectionRef} className="experience-section">
+    <section id="experience" ref={sectionRef} className="experience-section" aria-label="Track record and achievements">
       <div className="experience-shell">
         <div className="experience-grid">
           <div className="experience-left">

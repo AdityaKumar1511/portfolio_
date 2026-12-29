@@ -7,6 +7,7 @@ import GitHub from '@/components/GitHub'
 import CP from '@/components/CP'
 import Experience from '@/components/Experience'
 import Contact from '@/components/Contact'
+import SectionCurtain from '@/components/SectionCurtain'
 import { getCPData } from '@/lib/cp'
 import { getGithubData } from '@/lib/github'
 
@@ -33,32 +34,41 @@ export default function Page() {
     <main id="main-content">
       <Hero />
       <About />
+      <SectionCurtain
+        fromBg="linear-gradient(to right, #0d0d0c 0% 33.333%, #d84005 33.333% 66.666%, #0d0d0c 66.666% 100%)"
+        fromBgMobile="#0d0d0c"
+        toBg="var(--black)"
+      />
       <Projects />
+      <SectionCurtain fromBg="var(--black)" toBg="var(--aths-special)" flip />
       <Experience />
+      <SectionCurtain fromBg="var(--aths-special)" toBg="var(--ming)" />
       <Suspense
         fallback={
           <section
             id="github"
             data-streaming-section="github"
             aria-hidden="true"
-            style={{ minHeight: '100vh' }}
+            style={{ minHeight: '100vh', background: 'var(--ming)' }}
           />
         }
       >
         <GitHubSection />
       </Suspense>
+      <SectionCurtain fromBg="var(--ming)" toBg="var(--black)" flip />
       <Suspense
         fallback={
           <section
             id="leetcode"
             data-streaming-section="cp"
             aria-hidden="true"
-            style={{ minHeight: '100vh' }}
+            style={{ minHeight: '100vh', background: 'var(--black)' }}
           />
         }
       >
         <CPSection />
       </Suspense>
+      <SectionCurtain fromBg="var(--black)" toBg="var(--aths-special)" />
       <Contact />
     </main>
   )

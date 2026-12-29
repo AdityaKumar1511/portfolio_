@@ -242,7 +242,7 @@ export default function GitHub({ initialData }: { initialData?: GithubData | nul
   }
 
   return (
-    <section id="github" ref={sectionRef} className="github-redesign-section">
+    <section id="github" ref={sectionRef} className="github-redesign-section" aria-label="GitHub activity and contributions">
       <CursorDots color="rgba(238, 227, 209, 0.85)" radius={160} gap={26} />
       <div className="github-shell">
       {/* Upper header segment */}
